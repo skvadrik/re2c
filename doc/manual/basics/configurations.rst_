@@ -313,6 +313,9 @@ Here is a full list of configurations supported by |re2c|:
 ``re2c:YYPEEK``, ``re2c:define:YYPEEK``
     Defines generic API primitive ``YYPEEK``.
 
+``re2c:YYPTYPE``, ``re2c:define:YYPTYPE``
+    Defines API primitive ``YYPTYPE``.
+
 ``re2c:YYRESTORE``, ``re2c:define:YYRESTORE``
     Defines generic API primitive ``YYRESTORE``.
 

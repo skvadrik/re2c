@@ -76,6 +76,12 @@ order to interface with the outer program.
     It should be defined as an r-value of type ``YYCTYPE`` that is equal to the
     character at the current input position.
 
+``YYPTYPE``
+    The type of input positions (``YYCURSOR``, ``YYMARKER``, ``YYCTXMARKER``,
+    ``YYLIMIT`` and tag variables) in APIs where positions are indices into the
+    input rather than pointers. Usually an unsigned integer type; the generated
+    code uses it when it needs to spell out the type of a position.
+
 ``YYSKIP``
     A generic API primitive that should advance the current input position by
     one code unit.
