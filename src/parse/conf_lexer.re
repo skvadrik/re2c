@@ -217,6 +217,8 @@ Ret Input::lex_conf(Opt& opts) {
     "define:"? "YYMTAGN"                     { RET_CONF_CODE(api_mtag_neg); }
     "define:"? "YYMTAGP"                     { RET_CONF_CODE(api_mtag_pos); }
     "define:"? "YYPEEK"                      { RET_CONF_CODE(api_peek); }
+    "define:"? "YYPEEK16"                    { RET_CONF_CODE(api_peek16); }
+    "define:"? "YYPEEK32"                    { RET_CONF_CODE(api_peek32); }
     "define:"? "YYPTYPE"                     { RET_CONF_CODE(api_pos_type); }
     "define:"? "YYRESTORE"                   { RET_CONF_CODE(api_restore); }
     "define:"? "YYRESTORECTX"                { RET_CONF_CODE(api_restore_ctx); }
@@ -284,6 +286,8 @@ Ret Input::lex_conf(Opt& opts) {
     "flags:"? "unsafe"                        { RET_CONF_BOOL(unsafe); }
     "flags:"? "monadic"                       { RET_CONF_BOOL(monadic); }
     "flags:"? "arch"                          { goto arch; }
+    "flags:"? "vectorize:loops"               { RET_CONF_FEAT(vectorize_loops, "vectorize-loops"); }
+    "flags:"? "vectorize:size"                { RET_CONF_NUM_NONNEG(vectorize_size); }
 
     "encoding:ebcdic" | "flags:ecb"        | "flags:e" { RET_CONF_ENC(Enc::Type::EBCDIC); }
     "encoding:utf32"  | "flags:unicode"    | "flags:u" { RET_CONF_ENC(Enc::Type::UTF32); }
@@ -616,6 +620,10 @@ start:
     "code:array_elem"             { RET_CODE(code_array_elem); }
     "code:type_int"               { RET_CODE(code_type_int); }
     "code:type_uint"              { RET_CODE(code_type_uint); }
+    "code:type_vec16"             { RET_CODE(code_type_vec16); }
+    "code:type_vec32"             { RET_CODE(code_type_vec32); }
+    "code:type_vec16_mask"        { RET_CODE(code_type_vec16_mask); }
+    "code:type_vec32_mask"        { RET_CODE(code_type_vec32_mask); }
     "code:type_yybm"              { RET_CODE(code_type_yybm); }
     "code:type_yytarget"          { RET_CODE(code_type_yytarget); }
     "code:type_yyctable"          { RET_CODE(code_type_yyctable); }
@@ -635,6 +643,7 @@ start:
     "code:switch_case_default"    { RET_CODE(code_switch_case_default); }
     "code:loop"                   { RET_CODE(code_loop); }
     "code:continue"               { RET_CODE(code_continue); }
+    "code:break"                  { RET_CODE(code_break); }
     "code:goto"                   { RET_CODE(code_goto); }
     "code:cgoto"                  { RET_CODE(code_cgoto); }
     "code:cgoto_data"             { RET_CODE(code_cgoto_data); }
@@ -683,6 +692,25 @@ start:
     "code:yybm_filter"            { RET_CODE(code_yybm_filter); }
     "code:yybm_match"             { RET_CODE(code_yybm_match); }
     "code:yytarget_filter"        { RET_CODE(code_yytarget_filter); }
+    "code:yypeek16"               { RET_CODE(code_yypeek16); }
+    "code:yypeek32"               { RET_CODE(code_yypeek32); }
+    "code:bool_not"               { RET_CODE(code_bool_not); }
+    "code:vec16_splat"            { RET_CODE(code_vec16_splat); }
+    "code:vec32_splat"            { RET_CODE(code_vec32_splat); }
+    "code:vec16_sub"              { RET_CODE(code_vec16_sub); }
+    "code:vec32_sub"              { RET_CODE(code_vec32_sub); }
+    "code:vec16_cmpeq"            { RET_CODE(code_vec16_cmpeq); }
+    "code:vec32_cmpeq"            { RET_CODE(code_vec32_cmpeq); }
+    "code:vec16_cmpgt"            { RET_CODE(code_vec16_cmpgt); }
+    "code:vec32_cmpgt"            { RET_CODE(code_vec32_cmpgt); }
+    "code:vec16_or"               { RET_CODE(code_vec16_or); }
+    "code:vec32_or"               { RET_CODE(code_vec32_or); }
+    "code:vec16_movemask"         { RET_CODE(code_vec16_movemask); }
+    "code:vec32_movemask"         { RET_CODE(code_vec32_movemask); }
+    "code:vec16_ctz"              { RET_CODE(code_vec16_ctz); }
+    "code:vec32_ctz"              { RET_CODE(code_vec32_ctz); }
+    "code:vec16_cleanup"          { RET_CODE(code_vec16_cleanup); }
+    "code:vec32_cleanup"          { RET_CODE(code_vec32_cleanup); }
 
     "code:" [a-z0-9_]+ {
         RET_FAIL(error_at_tok("unknown code template: '%.*s'", int(cur - tok), tok));
@@ -749,6 +777,8 @@ start:
     "YYMTAGN"      { RET_VAR(StxVarId::MTAGN); }
     "YYMTAGP"      { RET_VAR(StxVarId::MTAGP); }
     "YYPEEK"       { RET_VAR(StxVarId::PEEK); }
+    "YYPEEK16"     { RET_VAR(StxVarId::PEEK16); }
+    "YYPEEK32"     { RET_VAR(StxVarId::PEEK32); }
     "YYPTYPE"      { RET_VAR(StxVarId::PTYPE); }
     "yyrecord"     { RET_VAR(StxVarId::RECORD); }
     "YYRESTORE"    { RET_VAR(StxVarId::RESTORE); }
@@ -781,9 +811,18 @@ start:
     //
     // These options are part of the syntax file API.
 
-    ".code_model.goto_label"          { RET_COND(globopts->code_model == CodeModel::GOTO_LABEL); }
-    ".code_model.loop_switch"         { RET_COND(globopts->code_model == CodeModel::LOOP_SWITCH); }
-    ".code_model.recursive_functions" { RET_COND(globopts->code_model == CodeModel::REC_FUNC); }
+    ".code_model.goto_label" {
+        if (allow_raw_nl) RET_COND(globopts->code_model == CodeModel::GOTO_LABEL);
+        RET_GOPT(StxGOpt::CODE_MODEL_GOTO_LABEL);
+    }
+    ".code_model.loop_switch" {
+        if (allow_raw_nl) RET_COND(globopts->code_model == CodeModel::LOOP_SWITCH);
+        RET_GOPT(StxGOpt::CODE_MODEL_LOOP_SWITCH);
+    }
+    ".code_model.recursive_functions" {
+        if (allow_raw_nl) RET_COND(globopts->code_model == CodeModel::REC_FUNC);
+        RET_GOPT(StxGOpt::CODE_MODEL_REC_FUNC);
+    }
 
     // Global (mutable) conditionals.
     //
@@ -826,6 +865,7 @@ start:
     ".retval"              { RET_LOPT(StxLOpt::RETVAL); }
     ".type"                { RET_LOPT(StxLOpt::TYPE); }
     ".many"                { RET_LOPT(StxLOpt::MANY); }
+    ".backward"            { RET_LOPT(StxLOpt::BACKWARD); }
     ".nested"              { RET_LOPT(StxLOpt::NESTED); }
 
     "." [a-z0-9_.]+ {

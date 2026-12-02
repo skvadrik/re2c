@@ -144,6 +144,7 @@ enum class CodeKind: uint32_t {
     GOTO,
     CGOTO,
     CONTINUE,
+    BREAK,
     LOOP,
     TEXT,
     TEXT_RAW,
@@ -160,7 +161,11 @@ enum class CodeKind: uint32_t {
 enum class VarType: uint32_t {
     INT,
     UINT,
-    YYCTYPE
+    YYCTYPE,
+    VEC16,
+    VEC32,
+    VEC16_MASK,
+    VEC32_MASK
 };
 
 // Bit flags for configurations used in re2c blocks.
@@ -227,6 +232,7 @@ enum class StxLOpt {
     TYPE,
     RETVAL,
     MANY,
+    BACKWARD,
     NESTED
 };
 
