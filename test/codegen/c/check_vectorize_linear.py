@@ -23,11 +23,20 @@ GO_MULTIBYTE_SHIFT_RE = re.compile(r"<<\s*\(?8")
 
 
 def run(cmd, cwd=None, env=None):
+    """Return the output of the command, or None (after printing the output) if it fails."""
     p = subprocess.run(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if p.returncode != 0:
         sys.stdout.write(p.stdout)
-        raise SystemExit("command failed: %s" % " ".join(str(x) for x in cmd))
+        print("command failed: %s" % " ".join(str(x) for x in cmd))
+        return None
     return p.stdout
+
+
+def describe_exit(p):
+    """Return a short description of a non-zero exit, naming the signal when there is one."""
+    if p.returncode < 0:
+        return "killed by signal %d" % -p.returncode
+    return "exit code %d" % p.returncode
 
 
 def expect_failure(label, cmd, want_substr, cwd=None):
@@ -214,7 +223,12 @@ def main():
     here = Path(__file__).resolve().parent
     test_root = here.parents[1]
     root = here.parents[2]
-    failures = 0
+    # Every failed check is reported as it happens and listed again at the end.
+    failed = []
+
+    def fail(msg):
+        print(msg)
+        failed.append(msg)
 
     with tempfile.TemporaryDirectory(prefix="re2c-linear-") as tmp:
         tmp_path = Path(tmp)
@@ -226,7 +240,7 @@ def main():
             [re2c_bin, "--vectorize-linear", "--skeleton", str(skel_re), "-o", str(tmp_path / "skel.c")],
             "re2c: error: `vectorize:linear` is not supported with --skeleton",
         ):
-            failures += 1
+            failed.append("skeleton rejection")
 
         # 2. Explicit rejection (-Werror) when bounds guard configuration is missing in C and Go.
         c_gen_nofill = tmp_path / "c_gen_nofill.re"
@@ -303,7 +317,7 @@ def main():
         ]
         for label, cmd, want in disabled_checks:
             if not expect_failure(label, cmd, want):
-                failures += 1
+                failed.append(label)
 
         # 3. Rejection of --vectorize-linear (CLI and config) on unsupported backends via supported_features.
         want_feat_err = "`vectorize-linear` feature is not supported for this backend"
@@ -341,7 +355,91 @@ def main():
         ]
         for label, cmd, want in unsupported_checks:
             if not expect_failure(label, cmd, want):
-                failures += 1
+                failed.append(label)
+
+        # 4. Arch independence: --vectorize-linear depends neither on --arch nor on the .x86
+        # condition, so --arch none, no --arch and --arch x86 must give three identical outputs.
+        arch_sources = [
+            ("c", here / "vectorize_linear_arch.re"),
+            ("c", here / "vectorize_linear_basic.re"),
+            ("c", here / "vectorize_linear_fill.re"),
+            ("go", test_root / "codegen/go/vectorize_linear_basic.re"),
+        ]
+        for lang, src in arch_sources:
+            label = f"arch independence {lang} {src.name}"
+            first = src.read_text().splitlines()[0]
+            prefix = "// re2c $INPUT -o $OUTPUT" if lang == "c" else "//go:generate re2go $INPUT -o $OUTPUT"
+            base = parse_switches(first, prefix)
+            while "--arch" in base:  # drop any --arch given by the source itself
+                i = base.index("--arch")
+                del base[i:i + 2]
+            outs = {}
+            ok = True
+            for arch in ("none", "default", "x86"):
+                out = tmp_path / f"arch_{lang}_{src.stem}_{arch}.{lang}"
+                cmd = [re2c_bin, "-I", str(src.parent), str(src), "-o", str(out),
+                       "--no-version", "--no-generation-date", "--vectorize-linear"] + base
+                if lang == "go":
+                    cmd += ["--lang", "go"]
+                if arch != "default":
+                    cmd += ["--arch", arch]
+                if run(cmd) is None:
+                    ok = False
+                    break
+                outs[arch] = out.read_bytes()
+            if not ok:
+                fail(label + ": FAIL (re2c)")
+            elif not (outs["none"] == outs["default"] == outs["x86"]):
+                fail(label + ": FAIL (outputs differ between --arch none, no --arch and --arch x86)")
+            elif not GO_MULTIBYTE_SHIFT_RE.search(outs["x86"].decode()):
+                fail(label + ": FAIL (no wide read emitted, the comparison proves nothing)")
+            else:
+                print(label + ": ok")
+
+        # 5. The guard of wide reads goes through code:bool_not; if it is undefined the option is
+        # disabled with a warning and no wide read is emitted.
+        bool_not_cases = [
+            ("c", here / "vectorize_linear_bool_not.re", "vectorize_linear_bool_not.inc",
+             "(0 == ((YYLIMIT - YYCURSOR) <", "!((YYLIMIT"),
+            ("go", test_root / "codegen/go/vectorize_linear_bool_not.re", "vectorize_linear_bool_not_go.inc",
+             "(false == ((len(yyinput) - yycursor) <", "!((len(yyinput)"),
+        ]
+        for lang, src, inc, want, forbidden in bool_not_cases:
+            label = f"code:bool_not guard {lang} {src.name}"
+            out = tmp_path / f"bool_not_{lang}.{lang}"
+            cmd = [re2c_bin, "-I", str(src.parent), str(src), "-o", str(out), "-i",
+                   "--vectorize-linear", "--syntax", inc]
+            if lang == "go":
+                cmd += ["--lang", "go"]
+            if run(cmd) is None:
+                fail(label + ": FAIL (re2c)")
+                continue
+            text = out.read_text()
+            if want not in text:
+                fail(label + f": FAIL (guard not rendered by code:bool_not, missing {want!r})")
+            elif forbidden in text:
+                fail(label + f": FAIL (hard-coded negation {forbidden!r} in the guard)")
+            else:
+                print(label + ": ok")
+
+        for lang, src, inc in [("c", here / "vectorize_linear_bool_not_undefined.re",
+                                "vectorize_linear_bool_not_undefined.inc")]:
+            label = f"code:bool_not undefined {lang} {src.name}"
+            out = tmp_path / f"bool_not_undefined_{lang}.{lang}"
+            p = subprocess.run(
+                [re2c_bin, "-I", str(src.parent), str(src), "-o", str(out), "-i",
+                 "--vectorize-linear", "--syntax", inc],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            warn = ("linear vectorization is disabled: code:bool_not is undefined"
+                    " [-Wvectorize-linear-disabled]")
+            if p.returncode != 0:
+                fail(label + f": FAIL (re2c exit code {p.returncode}: {p.stdout.strip()})")
+            elif warn not in p.stdout:
+                fail(label + f": FAIL (missing warning {warn!r}; got {p.stdout.strip()!r})")
+            elif "<< 8" in out.read_text() or "!(" in out.read_text():
+                fail(label + ": FAIL (wide read or hard-coded negation emitted)")
+            else:
+                print(label + ": ok")
 
         if args.language in ("all", "c"):
             compilers = discover_c_compilers(args.cc)
@@ -404,18 +502,20 @@ def main():
                 first = src.read_text().splitlines()[0]
                 switches = parse_switches(first, "// re2c $INPUT -o $OUTPUT")
                 gen = tmp_path / f"{tag}.c"
-                run([re2c_bin, "-I", str(src.parent), str(src), "-o", str(gen)] + switches)
+                cmd = [re2c_bin, "-I", str(src.parent), str(src), "-o", str(gen)]
+                if run(cmd + switches) is None:
+                    fail(f"c {rel}: re2c failed")
+                    continue
                 text = gen.read_text()
 
                 if "sizeof(*(" in text:
-                    print(f"c {rel}: unexpected sizeof(*(YYCURSOR)) guard in generated code")
-                    failures += 1
+                    fail(f"c {rel}: unexpected sizeof(*(YYCURSOR)) guard in generated code")
 
                 if src.name == "vectorize_linear_generic_api.re":
                     m = FORBIDDEN_GENERIC_IDENT_RE.search(text)
                     if m:
-                        print(f"c {rel}: forbidden identifier {m.group(0)!r} leaked in generic API output")
-                        failures += 1
+                        fail(f"c {rel}: forbidden identifier {m.group(0)!r} leaked in generic API"
+                             " output")
                     for needle in (
                         "YYPEEK2()",
                         "YYPEEK4()",
@@ -429,23 +529,20 @@ def main():
                         "s.idx +=",
                     ):
                         if needle not in text:
-                            print(f"c {rel}: missing generic API pattern {needle!r}")
-                            failures += 1
+                            fail(f"c {rel}: missing generic API pattern {needle!r}")
                 elif "encoding_" not in src.name and "-Wno-vectorize-linear-disabled" not in switches:
                     if "<< 8" not in text:
-                        print(f"c {rel}: missing multi-byte read shift in generated code")
-                        failures += 1
+                        fail(f"c {rel}: missing multi-byte read shift in generated code")
 
                 if src.name == "vectorize_linear_global_vars.re":
                     for needle in ("<< 8", "<< 16", "<< 56"):
                         if needle not in text:
-                            print(f"c {rel}: missing overridden global-vars wide peek shift {needle!r}")
-                            failures += 1
+                            fail(f"c {rel}: missing overridden global-vars wide peek shift"
+                                 f" {needle!r}")
 
                 if src.name == "vectorize_linear_parity_computed_gotos.re":
                     if "yytarget[" not in text:
-                        print(f"c {rel}: missing computed-goto yytarget table in generated code")
-                        failures += 1
+                        fail(f"c {rel}: missing computed-goto yytarget table in generated code")
 
                 if src.name == "vectorize_linear_rules_reuse.re":
                     fn_markers = [
@@ -463,23 +560,19 @@ def main():
                         start_pat = f"static int {fn_name}("
                         end_pat = f"static int {next_name}("
                         if start_pat not in text or end_pat not in text:
-                            print(f"c {rel}: missing function marker {fn_name}")
-                            failures += 1
+                            fail(f"c {rel}: missing function marker {fn_name}")
                             continue
                         fn_body = text.split(start_pat, 1)[1].split(end_pat, 1)[0]
                         if want_wide and "<< 8" not in fn_body:
-                            print(f"c {rel}: missing wide read in {fn_name}")
-                            failures += 1
+                            fail(f"c {rel}: missing wide read in {fn_name}")
                         if want_wide is False and "<< 8" in fn_body:
-                            print(f"c {rel}: unexpected wide read in {fn_name}")
-                            failures += 1
+                            fail(f"c {rel}: unexpected wide read in {fn_name}")
 
                 if src.name == "vectorize_linear_parity.re" and "static int tagged_1(" in text:
                     tagged_body = text.split("static int tagged_1(", 1)[1]
                     for needle in ("yyt1 = YYCURSOR;", "<< 8"):
                         if needle not in tagged_body:
-                            print(f"c {rel}: missing {needle!r} in tagged_1")
-                            failures += 1
+                            fail(f"c {rel}: missing {needle!r} in tagged_1")
 
                 for idx, cc in enumerate(compilers):
                     flag_sets = [["-O2"]]
@@ -487,7 +580,11 @@ def main():
                         flag_sets.append(["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=all"])
                     for f in flag_sets:
                         exe = tmp_path / f"{tag}_{idx}_{Path(cc).name}_{f[0].lstrip('-')}"
-                        run([cc, "-std=c11", "-Wall", "-Wextra", "-Werror"] + f + ["-o", str(exe), str(gen)])
+                        verdict = "c %-48s %-6s %-50s " % (rel, Path(cc).name, " ".join(f))
+                        cmd = [cc, "-std=c11", "-Wall", "-Wextra", "-Werror"] + f
+                        if run(cmd + ["-o", str(exe), str(gen)]) is None:
+                            fail(verdict + "FAIL (compilation)")
+                            continue
                         out = subprocess.run(
                             [str(exe)],
                             stdout=subprocess.PIPE,
@@ -495,11 +592,11 @@ def main():
                             text=True,
                             env=dict(os.environ, ASAN_OPTIONS="detect_leaks=0"),
                         )
-                        status = "ok" if out.returncode == 0 else "FAIL"
-                        if status == "FAIL":
-                            failures += 1
+                        if out.returncode == 0:
+                            print(verdict + "ok")
+                        else:
                             sys.stdout.write(out.stdout)
-                        print("c %-48s %-6s %-50s %s" % (rel, Path(cc).name, " ".join(f), status))
+                            fail(verdict + "FAIL (%s)" % describe_exit(out))
 
                 # DT-07: prove at runtime that emitted code:yypeek{2,4,8} templates actually execute
                 # on every runnable non-generic C fixture where linear vectorization is active.
@@ -525,10 +622,13 @@ def main():
                         hit_switches = switches + ["--syntax", default_hits_stx_name]
 
                     gen_hits = tmp_path / f"{tag}_hits.c"
-                    run(
+                    hits_verdict = "c %-48s %-6s %-50s " % (rel, "re2c", "wide-hits-rt")
+                    if run(
                         [re2c_bin, "-I", str(tmp_path), "-I", str(src.parent), str(src), "-o", str(gen_hits)]
                         + hit_switches
-                    )
+                    ) is None:
+                        fail(hits_verdict + "FAIL (re2c)")
+                        continue
                     hits_text = gen_hits.read_text()
                     expect_defs = [
                         f"-DRE2C_EXPECT_WIDE{w}=1"
@@ -536,11 +636,12 @@ def main():
                         if f"++re2c_wide{w}_hits" in hits_text
                     ]
                     if not expect_defs:
-                        print(f"c {rel}: DT-07 FAIL (no wide peek counters emitted)")
-                        failures += 1
+                        fail(f"c {rel}: DT-07 FAIL (no wide peek counters emitted)")
                     else:
                         hits_exe = tmp_path / f"{tag}_wide_hits_exe"
-                        run(
+                        hits_verdict = "c %-48s %-6s %-50s " % (
+                            rel, Path(compilers[0]).name, "wide-hits-rt")
+                        if run(
                             [
                                 compilers[0],
                                 "-std=c11",
@@ -555,20 +656,25 @@ def main():
                             ]
                             + expect_defs
                             + ["-o", str(hits_exe), str(gen_hits), str(wide_hits_rt)]
-                        )
+                        ) is None:
+                            fail(hits_verdict + "FAIL (compilation)")
+                            continue
                         hits_out = subprocess.run(
                             [str(hits_exe)],
                             stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT,
                             text=True,
                         )
-                        hits_status = "ok" if hits_out.returncode == 0 else "FAIL"
-                        if hits_status == "FAIL":
-                            failures += 1
+                        if hits_out.returncode == 0:
+                            print(hits_verdict + "ok")
+                        else:
                             sys.stdout.write(hits_out.stdout)
-                        print("c %-48s %-6s %-50s %s" % (rel, Path(compilers[0]).name, "wide-hits-rt", hits_status))
+                            fail(hits_verdict + "FAIL (%s)" % describe_exit(hits_out))
 
-        if args.language in ("all", "go") and go_resolved:
+        go_skipped = args.language == "all" and not go_resolved
+        if go_skipped:
+            print("go: not found, Go cases skipped")
+        elif args.language in ("all", "go") and go_resolved:
             go_dir = tmp_path / "go"
             go_dir.mkdir(exist_ok=True)
             (go_dir / "go.mod").write_text("module re2c.local/check-linear\n\ngo 1.18\n")
@@ -584,18 +690,20 @@ def main():
                 first = src.read_text().splitlines()[0]
                 switches = parse_switches(first, "//go:generate re2go $INPUT -o $OUTPUT")
                 gen = go_dir / f"{src.stem}.go"
-                run([re2c_bin, "--lang", "go", "-I", str(src.parent), str(src), "-o", str(gen)] + switches)
+                cmd = [re2c_bin, "--lang", "go", "-I", str(src.parent), str(src), "-o", str(gen)]
+                if run(cmd + switches) is None:
+                    fail("go %-47s %s" % (src.name, "FAIL (re2c)"))
+                    continue
                 text = gen.read_text()
 
                 if "Sizeof" in text or "int(^uint8(0))" in text:
-                    print(f"go {src.name}: unexpected width check in generated code")
-                    failures += 1
+                    fail(f"go {src.name}: unexpected width check in generated code")
 
                 if src.name == "vectorize_linear_generic_api.re":
                     m = FORBIDDEN_GENERIC_IDENT_RE.search(text)
                     if m:
-                        print(f"go {src.name}: forbidden identifier {m.group(0)!r} leaked in generic API output")
-                        failures += 1
+                        fail(f"go {src.name}: forbidden identifier {m.group(0)!r} leaked in generic"
+                             " API output")
                     for needle in (
                         "YYPEEK2()",
                         "YYPEEK4()",
@@ -609,12 +717,10 @@ def main():
                         "s.idx +=",
                     ):
                         if needle not in text:
-                            print(f"go {src.name}: missing generic API pattern {needle!r}")
-                            failures += 1
+                            fail(f"go {src.name}: missing generic API pattern {needle!r}")
                 elif "encoding_" not in src.name:
                     if not GO_MULTIBYTE_SHIFT_RE.search(text):
-                        print(f"go {src.name}: missing multi-byte read shift in generated code")
-                        failures += 1
+                        fail(f"go {src.name}: missing multi-byte read shift in generated code")
 
                 out = subprocess.run(
                     [go_resolved, "run", str(gen)],
@@ -624,13 +730,22 @@ def main():
                     stderr=subprocess.STDOUT,
                     text=True,
                 )
-                status = "ok" if out.returncode == 0 else "FAIL"
-                if status == "FAIL":
-                    failures += 1
+                if out.returncode == 0:
+                    print("go %-47s %s" % (src.name, "ok"))
+                else:
                     sys.stdout.write(out.stdout)
-                print("go %-47s %s" % (src.name, status))
+                    fail("go %-47s %s" % (src.name, "FAIL (%s)" % describe_exit(out)))
 
-    return 1 if failures else 0
+    if failed:
+        print("%d check(s) failed:" % len(failed))
+        for msg in failed:
+            print("  " + msg)
+        return 1
+    if go_skipped:
+        print("all checks passed (Go cases skipped)")
+    else:
+        print("all checks passed")
+    return 0
 
 
 if __name__ == "__main__":
