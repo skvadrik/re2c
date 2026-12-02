@@ -1632,6 +1632,25 @@ SELFTEST_C_MSG = '''lexer.c:3:9: error: use of undeclared identifier 'yybm'
 %s1 error generated.
 '''
 
+# Probe 2: synthetic known-failure fixtures for the self-test, independent of
+# the production OPAQUE_KNOWN_FAILURES table.
+SELFTEST_GO_KNOWN_FAILURE = {
+    'reason': '`code:array_global` has no type',
+    'diagnostics': [
+        (r'^syntax error: unexpected \{, expected expression$',
+            r'^var yybm = \{$'),
+        (r'^syntax error: unexpected \} after top level declaration$',
+            r'^\}$'),
+    ],
+}
+SELFTEST_C_KNOWN_FAILURE = {
+    'reason': '`yybm` is defined after its uses',
+    'diagnostics': [
+        (r"^'yybm' undeclared \(first use in this function\)$"
+            r"|^use of undeclared identifier 'yybm'$", r'\byybm\['),
+    ],
+}
+
 SELFTEST_OPT_H = """
 #define RE2C_CODE_TEMPLATES \\
     CODE_TEMPLATE(foo, ({}), ({}), ({})) \\
@@ -1767,8 +1786,8 @@ def self_test(opts, tmp):
     # Probe 2: a known failure is accepted only if the generated code does
     # not use a state identifier (outside of comments and strings), and if
     # every line of the compiler output that mentions an error is parsed.
-    go_entry = OPAQUE_KNOWN_FAILURES[('go', 'recursive-functions', '-b')]
-    c_entry = OPAQUE_KNOWN_FAILURES[('c', 'recursive-functions', '-b')]
+    go_entry = SELFTEST_GO_KNOWN_FAILURE
+    c_entry = SELFTEST_C_KNOWN_FAILURE
     for name, entry, msg, gen, expected in (
             ('opaque known failure, positive', go_entry, SELFTEST_GO_MSG,
                 SELFTEST_GO_GEN % '', None),
