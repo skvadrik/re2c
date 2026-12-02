@@ -25,6 +25,41 @@ static const char* arch_name(Arch arch) {
     return nullptr;
 }
 
+// Check if a code template uses the given local conditional.
+static bool stx_opt_uses_lopt(const StxOpt* opt, StxLOpt target) {
+    if (opt == nullptr) return false;
+    switch (opt->kind) {
+    case StxOptKind::LOC:
+        return opt->lopt == target;
+    case StxOptKind::NEG:
+        return stx_opt_uses_lopt(opt->neg, target);
+    case StxOptKind::AND:
+    case StxOptKind::OR:
+        return stx_opt_uses_lopt(opt->op.lhs, target) || stx_opt_uses_lopt(opt->op.rhs, target);
+    case StxOptKind::GLOB:
+    case StxOptKind::IMM:
+        return false;
+    }
+    UNREACHABLE();
+    return false;
+}
+
+static bool stx_codes_use_lopt(const StxCodes* codes, StxLOpt target) {
+    if (codes == nullptr) return false;
+    for (const StxCode* x = codes->head; x != nullptr; x = x->next) {
+        if (x->type == StxCodeType::COND) {
+            if (stx_opt_uses_lopt(x->cond.opt, target)
+                    || stx_codes_use_lopt(x->cond.then_code, target)
+                    || stx_codes_use_lopt(x->cond.else_code, target)) {
+                return true;
+            }
+        } else if (x->type == StxCodeType::LIST) {
+            if (stx_codes_use_lopt(x->list.code, target)) return true;
+        }
+    }
+    return false;
+}
+
 // This function should only change global options.
 LOCAL_NODISCARD(Ret fix_conopt(conopt_t& glob)) {
     if (glob.target == Target::DOT) {
@@ -73,6 +108,14 @@ LOCAL_NODISCARD(Ret fix_conopt(conopt_t& glob)) {
                 "`supported_archs` must be empty unless `arch_dependent_vectorization` is set"));
     }
 
+    // Vector loops shift the cursor forward. The offset in `code:yyshift` is a distance, so
+    // the template has to tell the two directions apart.
+    if (glob.supported_features_contains("vectorize-loops")
+            && !stx_codes_use_lopt(glob.code_yyshift, StxLOpt::BACKWARD)) {
+        RET_FAIL(error("`vectorize-loops` feature requires conditional `.backward` in "
+                       "`code:yyshift`"));
+    }
+
     if (glob.target == Target::SKELETON) {
         if (!glob.supported_targets_contains("skeleton")) {
             RET_FAIL(error("skeleton is not supported for this backend"));
@@ -114,6 +157,8 @@ LOCAL_NODISCARD(Ret fix_mutopt(
         real.api_ctxmarker = defaults.api_ctxmarker;
         real.api_limit = defaults.api_limit;
         real.api_peek = defaults.api_peek;
+        real.api_peek16 = defaults.api_peek16;
+        real.api_peek32 = defaults.api_peek32;
         real.api_skip = defaults.api_skip;
         real.api_backup = defaults.api_backup;
         real.api_backup_ctx = defaults.api_backup_ctx;
@@ -331,6 +376,37 @@ LOCAL_NODISCARD(Ret fix_mutopt(
         RET_FAIL(error("`%s` architecture is not supported for this backend",
                        arch_name(real.arch)));
     }
+    if (!is_default.vectorize_loops && !glob.supported_features_contains("vectorize-loops")) {
+        RET_FAIL(error("`vectorize-loops` feature is not supported for this backend"));
+    }
+    if ((!is_default.vectorize_size || real.vectorize_loops)
+            && real.vectorize_size != 16 && real.vectorize_size != 32) {
+        RET_FAIL(error("unsupported vector size %u (expected 16 or 32)", real.vectorize_size));
+    }
+    if (real.vectorize_loops && glob.target == Target::DOT) {
+        // The DOT target only dumps the DFA graph and does not generate vector loops.
+        real.vectorize_loops = false;
+    }
+    if (real.vectorize_loops) {
+        // Every unsupported option combination is an error rather than a silent fallback.
+        if (glob.arch_dependent_vectorization && real.arch == Arch::NONE) {
+            RET_FAIL(error("`vectorize:loops` requires target architecture (`--arch` / `re2c:arch`)"));
+        }
+        if (glob.target == Target::SKELETON) {
+            RET_FAIL(error("`vectorize:loops` is not supported with --skeleton"));
+        }
+        if (!real.fill_enable || !real.fill_check) {
+            RET_FAIL(error("`vectorize:loops` requires YYFILL with bounds checking "
+                           "(`re2c:yyfill:enable` and `re2c:yyfill:check`)"));
+        }
+        if (real.fill_eof != NOEOF) {
+            RET_FAIL(error("`vectorize:loops` is not supported with the end-of-input rule "
+                           "(`re2c:eof`)"));
+        }
+        if (real.encoding.cunit_size() != 1) {
+            RET_FAIL(error("`vectorize:loops` requires single-byte code units"));
+        }
+    }
     if (!is_default.tags && !glob.supported_features_contains("tags")) {
         RET_FAIL(error("`tags` feature is not supported for this backend"));
     }
@@ -430,9 +506,138 @@ Ret Opt::sync() {
     return Ret::OK;
 }
 
+// Vectorized loops declare local variables with fixed names: `yysimd0`, `yysimd1`, `yym`, `yyn`
+// and numbered constants `yys<N>`, `yyb<N>`, `yyu<N>`. If a configuration or a code template in
+// the syntax file used one of these names (alone or as part of an expression), the generated
+// code would silently refer to the local variable instead, so such a clash is an error. All
+// string configurations, all configurable API primitives and the literal text of all code
+// templates are checked, as they may be expanded in the scope of the locals. A name that
+// follows a member access (`.` or `->`) cannot be shadowed by a local, so it is allowed.
+// Names hidden behind user-defined macros or functions cannot be checked.
+static bool is_vectorize_local(const std::string& name) {
+    if (name == "yysimd0" || name == "yysimd1" || name == "yym" || name == "yyn") return true;
+    if (name.length() <= 3 || name.compare(0, 2, "yy") != 0) return false;
+    if (name[2] != 's' && name[2] != 'b' && name[2] != 'u') return false;
+    return name.find_first_not_of("0123456789", 3) == std::string::npos;
+}
+
+static bool is_vectorize_local_prefix(const std::string& prefix) {
+    return prefix == "yys" || prefix == "yyb" || prefix == "yyu" || prefix == "yysimd";
+}
+
+static bool is_ident_char(char c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+}
+
+// Returns the first identifier in the text that is a vectorized loop local (or an empty string
+// if there is none).
+static std::string find_vectorize_local(const std::string& text) {
+    const size_t n = text.length();
+    for (size_t i = 0; i < n; ) {
+        if (!is_ident_char(text[i])) {
+            ++i;
+            continue;
+        }
+        size_t j = i;
+        while (j < n && is_ident_char(text[j])) ++j;
+        size_t k = i;
+        while (k > 0 && (text[k - 1] == ' ' || text[k - 1] == '\t')) --k;
+        const bool member = (k >= 1 && text[k - 1] == '.' && !(k >= 2 && text[k - 2] == '.'))
+                || (k >= 2 && text[k - 2] == '-' && text[k - 1] == '>'
+                    && !(k >= 3 && text[k - 3] == '-'));
+        const std::string ident = text.substr(i, j - i);
+        if (!member && is_vectorize_local(ident)) return ident;
+        i = j;
+    }
+    return std::string();
+}
+
+// Configurations that are not strings cannot contain identifiers.
+template<typename T>
+static bool check_vectorize_value(const T&) {
+    return true;
+}
+
+static bool check_vectorize_value(const std::string& value) {
+    const std::string ident = find_vectorize_local(value);
+    if (ident.empty()) return true;
+    error("configuration value `%s` uses name `%s` reserved for local variables of vectorized "
+          "loops", value.c_str(), ident.c_str());
+    return false;
+}
+
+static bool check_vectorize_value(const std::vector<std::string>& values) {
+    for (const std::string& v : values) {
+        if (!check_vectorize_value(v)) return false;
+    }
+    return true;
+}
+
+static bool check_vectorize_template(const char* name, const StxCodes* codes) {
+    if (codes == nullptr) return true;
+    for (const StxCode* x = codes->head; x != nullptr; x = x->next) {
+        if (x->type == StxCodeType::STR) {
+            const std::string ident = find_vectorize_local(x->str);
+            if (!ident.empty()) {
+                error("syntax file template `code:%s` uses name `%s` reserved for local "
+                      "variables of vectorized loops", name, ident.c_str());
+                return false;
+            }
+        } else if (x->type == StxCodeType::COND) {
+            if (!check_vectorize_template(name, x->cond.then_code)
+                    || !check_vectorize_template(name, x->cond.else_code)) {
+                return false;
+            }
+        } else if (x->type == StxCodeType::LIST) {
+            if (!check_vectorize_template(name, x->list.code)) return false;
+        }
+    }
+    return true;
+}
+
+LOCAL_NODISCARD(Ret check_vectorize_names(const opt_t* opts)) {
+    if (!opts->vectorize_loops) return Ret::OK;
+
+    // The header file name is not a part of the generated code.
+    static const std::string header_file_conf = "header_file";
+#define MUTOPT(type, name, value) \
+    if (header_file_conf != #name && !check_vectorize_value(opts->name)) return Ret::FAIL;
+    RE2C_MUTOPTS
+#undef MUTOPT
+    // Function parameters are lists of fields with a configurable separator, which may itself be
+    // an identifier character: check each field separately.
+    if (!opts->fn_sep.empty()) {
+        for (const std::string& param : opts->api_fn) {
+            for (size_t b = 0, e; b <= param.length(); b = e + opts->fn_sep.length()) {
+                e = param.find(opts->fn_sep, b);
+                if (e == std::string::npos) e = param.length();
+                if (!check_vectorize_value(param.substr(b, e - b))) return Ret::FAIL;
+            }
+        }
+    }
+#define MUTCODE(name) if (!check_vectorize_value(opts->name)) return Ret::FAIL;
+    RE2C_MUTCODES
+#undef MUTCODE
+#define CODE_TEMPLATE(name, vars, list_vars, conds) \
+    if (!check_vectorize_template(#name, opts->code_##name)) return Ret::FAIL;
+    RE2C_CODE_TEMPLATES
+#undef CODE_TEMPLATE
+
+    if (is_vectorize_local_prefix(opts->tags_prefix)) {
+        RET_FAIL(error("`re2c:tags:prefix` value `%s` clashes with local variables of "
+                       "vectorized loops", opts->tags_prefix.c_str()));
+    }
+    if (opts->code_model == CodeModel::REC_FUNC && is_vectorize_local_prefix(opts->label_prefix)) {
+        RET_FAIL(error("`re2c:label:prefix` value `%s` clashes with local variables of "
+                       "vectorized loops", opts->label_prefix.c_str()));
+    }
+    return Ret::OK;
+}
+
 Ret Opt::snapshot(const opt_t** opts) {
     CHECK_RET(sync());
     *opts = new opt_t(glob, real, is_default, symtab);
+    CHECK_RET(check_vectorize_names(*opts));
     return Ret::OK;
 }
 
@@ -632,7 +837,7 @@ Ret Opt::check_var(
 
     // is this a known configuration-specific variable?
     const std::unordered_set<StxVarId>& v = is_list_var ? list_vars : vars;
-    if (std::find(v.begin(), v.end(), var) != v.end()) return Ret::OK;
+    if (v.find(var) != v.end()) return Ret::OK;
 
     RET_FAIL(error("unknown variable `%s` in configuration `%s`", var_name(var), conf));
 }
@@ -693,6 +898,10 @@ Ret Opt::validate_conf_code(
             break;
         case StxCodeType::LIST:
             if (n == 0) { // recurse into list body
+                if (list_vars.find(x->list.var) == list_vars.end()) {
+                    RET_FAIL(error("unknown list `%s` in configuration `%s`",
+                                   var_name(x->list.var), conf));
+                }
                 stack_code_list.push_back(x);
                 CHECK_RET(check_var(x->list.var, conf, vars, list_vars));
                 stack.push_back({x, 1});
@@ -844,65 +1053,70 @@ static bool eval_cond(
     case StxOptKind::LOC:
         DCHECK(callback != nullptr);
         return callback->eval_cond(cond->lopt);
-    case StxOptKind::GLOB:
+    case StxOptKind::GLOB: {
+        bool res = false;
         switch (cond->gopt) {
         case StxGOpt::API_SIMPLE:
-            return opts->api == Api::SIMPLE;
+            res = opts->api == Api::SIMPLE; break;
         case StxGOpt::API_GENERIC:
-            return opts->api == Api::GENERIC;
+            res = opts->api == Api::GENERIC; break;
         case StxGOpt::API_RECORD:
-            return opts->api == Api::RECORD;
+            res = opts->api == Api::RECORD; break;
         case StxGOpt::API_STYLE_FUNCTIONS:
             switch (id) {
-                case StxCodeId::STX_yygetcond: return !opts->cond_get_naked;
-                case StxCodeId::STX_yysetcond: return !opts->cond_set_naked;
-                case StxCodeId::STX_yygetstate: return !opts->state_get_naked;
-                case StxCodeId::STX_yysetstate: return !opts->state_set_naked;
-                default: return opts->api_style == ApiStyle::FUNCTIONS;
+                case StxCodeId::STX_yygetcond: res = !opts->cond_get_naked; break;
+                case StxCodeId::STX_yysetcond: res = !opts->cond_set_naked; break;
+                case StxCodeId::STX_yygetstate: res = !opts->state_get_naked; break;
+                case StxCodeId::STX_yysetstate: res = !opts->state_set_naked; break;
+                default: res = opts->api_style == ApiStyle::FUNCTIONS; break;
             }
+            break;
         case StxGOpt::API_STYLE_FREEFORM:
             switch (id) {
-                case StxCodeId::STX_yygetcond: return opts->cond_get_naked;
-                case StxCodeId::STX_yysetcond: return opts->cond_set_naked;
-                case StxCodeId::STX_yygetstate: return opts->state_get_naked;
-                case StxCodeId::STX_yysetstate: return opts->state_set_naked;
-                default: return opts->api_style == ApiStyle::FREEFORM;
+                case StxCodeId::STX_yygetcond: res = opts->cond_get_naked; break;
+                case StxCodeId::STX_yysetcond: res = opts->cond_set_naked; break;
+                case StxCodeId::STX_yygetstate: res = opts->state_get_naked; break;
+                case StxCodeId::STX_yysetstate: res = opts->state_set_naked; break;
+                default: res = opts->api_style == ApiStyle::FREEFORM; break;
             }
+            break;
         case StxGOpt::CODE_MODEL_GOTO_LABEL:
-            return opts->code_model == CodeModel::GOTO_LABEL;
+            res = opts->code_model == CodeModel::GOTO_LABEL; break;
         case StxGOpt::CODE_MODEL_LOOP_SWITCH:
-            return opts->code_model == CodeModel::LOOP_SWITCH;
+            res = opts->code_model == CodeModel::LOOP_SWITCH; break;
         case StxGOpt::CODE_MODEL_REC_FUNC:
-            return opts->code_model == CodeModel::REC_FUNC;
+            res = opts->code_model == CodeModel::REC_FUNC; break;
         case StxGOpt::COMPUTED_CONTINUE:
-            return opts->computed_continue;
+            res = opts->computed_continue; break;
         case StxGOpt::START_CONDITIONS:
-            return opts->start_conditions;
+            res = opts->start_conditions; break;
         case StxGOpt::STORABLE_STATE:
-            return opts->storable_state;
+            res = opts->storable_state; break;
         case StxGOpt::DATE:
-            return opts->date;
+            res = opts->date; break;
         case StxGOpt::VER:
-            return opts->version;
+            res = opts->version; break;
         case StxGOpt::CASE_RANGES:
-            return opts->case_ranges;
+            res = opts->case_ranges; break;
         case StxGOpt::UNSAFE:
-            return opts->unsafe;
+            res = opts->unsafe; break;
         case StxGOpt::MONADIC:
-            return opts->monadic;
+            res = opts->monadic; break;
         case StxGOpt::LOOP_LABEL:
-            return !opts->label_loop.empty();
+            res = !opts->label_loop.empty(); break;
         case StxGOpt::CGOTO_RELATIVE:
-            return opts->computed_gotos_relative;
+            res = opts->computed_gotos_relative; break;
         case StxGOpt::FILL_ENABLE:
-            return opts->fill_enable;
+            res = opts->fill_enable; break;
         case StxGOpt::FN_THROW:
-            return !opts->fn_throw.empty();
+            res = !opts->fn_throw.empty(); break;
         case StxGOpt::SHIFT_CONVERSION:
-            return opts->shift_conversion;
+            res = opts->shift_conversion; break;
         case StxGOpt::ARCH_X86:
-            return opts->arch_dependent_vectorization && opts->arch == Arch::X86;
+            res = opts->arch_dependent_vectorization && opts->arch == Arch::X86; break;
         }
+        return callback != nullptr ? callback->eval_glob_cond(cond->gopt, res) : res;
+    }
     }
     UNREACHABLE();
     return false;
@@ -1063,6 +1277,10 @@ bool RenderCallback::next_in_list(StxVarId /*var*/) {
 bool RenderCallback::eval_cond(StxLOpt /*opt*/) {
     UNREACHABLE();
     return false;
+}
+
+bool RenderCallback::eval_glob_cond(StxGOpt /*opt*/, bool defval) {
+    return defval;
 }
 
 } // namespace re2c

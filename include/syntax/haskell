@@ -97,6 +97,8 @@ re2c:case-ranges = 0;
 re2c:unsafe = 0;
 re2c:monadic = 0;
 re2c:arch = none;
+re2c:vectorize:loops = 0;
+re2c:vectorize:size = 32;
 re2c:encoding:ebcdic = 0;
 re2c:encoding:utf32 = 0;
 re2c:encoding:ucs2 = 0;
@@ -138,6 +140,8 @@ re2c:YYMAXNMATCH = "yymaxnmatch";
 re2c:YYMTAGN = "yymtagn";
 re2c:YYMTAGP = "yymtagp";
 re2c:YYPEEK = (.api.record ? "index" : "yypeek");
+re2c:YYPEEK16 = "yypeek16";
+re2c:YYPEEK32 = "yypeek32";
 re2c:YYPTYPE = "Int";
 re2c:YYRESTORE = "yyrestore";
 re2c:YYRESTORECTX = "yyrestorectx";
@@ -187,6 +191,10 @@ code:assign = <undefined>;
 
 code:type_int = <undefined>;
 code:type_uint = <undefined>;
+code:type_vec16 = <undefined>;
+code:type_vec32 = <undefined>;
+code:type_vec16_mask = <undefined>;
+code:type_vec32_mask = <undefined>;
 code:type_yybm = "Word8";
 code:type_yytarget = <undefined>;
 code:type_yyctable = <undefined>;
@@ -228,6 +236,7 @@ code:switch_case_default = "True";
 
 code:loop = <undefined>;
 code:continue = <undefined>;
+code:break = <undefined>;
 code:goto = <undefined>;
 code:cgoto = <undefined>;
 code:cgoto_data = <undefined>;
@@ -414,6 +423,8 @@ code:yysetstate =
         : YYSETSTATE
     ) nl;
 
+code:bool_not = <undefined>;
+
 code:yylessthan =
     (.api.record
         ? YYCURSOR " >= " YYLIMIT // YYFILL check can only be used with EOF rule $
@@ -429,3 +440,22 @@ code:yybm_filter = "(" yych " .&. complement 0xFF) /= 0";
 code:yybm_match = "(" yybm " ! (" offset " + fromIntegral " yych ") .&. " mask ") /= 0";
 
 code:yytarget_filter = <undefined>;
+
+code:yypeek16 = <undefined>;
+code:yypeek32 = <undefined>;
+code:vec16_splat = <undefined>;
+code:vec32_splat = <undefined>;
+code:vec16_sub = <undefined>;
+code:vec32_sub = <undefined>;
+code:vec16_cmpeq = <undefined>;
+code:vec32_cmpeq = <undefined>;
+code:vec16_cmpgt = <undefined>;
+code:vec32_cmpgt = <undefined>;
+code:vec16_or = <undefined>;
+code:vec32_or = <undefined>;
+code:vec16_movemask = <undefined>;
+code:vec32_movemask = <undefined>;
+code:vec16_ctz = <undefined>;
+code:vec32_ctz = <undefined>;
+code:vec16_cleanup = <undefined>;
+code:vec32_cleanup = <undefined>;
