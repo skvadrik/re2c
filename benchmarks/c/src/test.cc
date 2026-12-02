@@ -9,6 +9,16 @@ enum Engine {
 bool quick = false;
 bool verbose = false;
 
+#ifdef RE2C_BENCH_X86
+#define TEST_VECTORIZED(name, data, count1, count2) \
+    if (have_avx2) { \
+        ok &= re2c_##name::test_buffered_vectorized("data/" #data "/small", count1); \
+        if (!quick) ok &= re2c_##name::test_buffered_vectorized("data/" #data "/big", count2); \
+    }
+#else
+#define TEST_VECTORIZED(name, data, count1, count2)
+#endif
+
 #define TEST(name, data, count1, count2, except) do { \
     fprintf(stderr, "checking %s...\n", #name); \
     if ((except & E_RE2C) == 0) { \
@@ -18,6 +28,7 @@ bool verbose = false;
         if (!quick) ok &= re2c_##name::test_buffered_eof("data/" #data "/big", count2); \
         ok &= re2c_##name::test_buffered_scc("data/" #data "/small", count1); \
         if (!quick) ok &= re2c_##name::test_buffered_scc("data/" #data "/big", count2); \
+        TEST_VECTORIZED(name, data, count1, count2) \
     } \
     if ((except & E_RAGEL) == 0) { \
         ok &= ragel_##name::test_simple("data/" #data "/small", count1); \
@@ -45,6 +56,10 @@ int main(int argc, char** argv) {
     }
 
     bool ok = true;
+    const bool have_avx2 = re2c_bench_have_avx2();
+    if (!have_avx2) {
+        fprintf(stderr, "skipping vectorized variants (AVX2 not available)\n");
+    }
 
     TEST(lex_00__numbers1, numbers1, 230, 16777350, 0);
     TEST(lex_01__numbers2, numbers2, 5237, 76669680, 0);

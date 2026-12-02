@@ -45,7 +45,7 @@ def merge(combined, input_gcc, input_clang, output):
 
     filtered = []
     for k, v in combined.items():
-        if not 'error' in v:
+        if not 'error' in v and 'cpu_time' in v:
             filtered.append(v)
 
     with open(output, 'w') as f:
@@ -81,6 +81,10 @@ def bench_size():
             benchmarks[name + "_re2c-buffered-scc"] = { "bin_size": get_sym_size(
                 os.path.join(builddir, "gen", "re2c", fname),
                 b"([0-9a-f]{16}) [tT] .*::(lex|bench|fill)_buffered_scc") }
+
+            benchmarks[name + "_re2c-buffered-vectorized"] = { "bin_size": get_sym_size(
+                os.path.join(builddir, "gen", "re2c", fname),
+                b"([0-9a-f]{16}) [tT] .*::((lex|bench)_buffered_vectorized|fill_buffered_scc)") }
 
             benchmarks[name + "_ragel-simple"] = { "bin_size": get_sym_size(
                 os.path.join(builddir, "gen", "ragel", fname),
