@@ -106,6 +106,11 @@ int main(int argc, char** argv) {
     TEST(submatch_37__rep_13_rep_11_rep_7, rep, 18290, 16790220, 0);
     TEST(submatch_38__rep_23_rep_19_rep_17, rep, 18290, 16790220, E_RAGEL);
 
+    fprintf(stderr, "checking lin_00__http on http and synthetic regimes...\n");
+    ok &= re2c_lin_00__http::test("data/http/small", 35640);
+    if (!quick) ok &= re2c_lin_00__http::test("data/http/big", 158455440);
+    ok &= re2c_lin_00__http::test_regimes();
+
     // Test that Ragel lexers still fail in the same way.
     TEST_RAGEL_ERROR(simple, submatch_30__rep_cat_5_3_2, rep, 18290, 16791137);
     TEST_RAGEL_ERROR(simple, submatch_31__rep_cat_13_11_7, rep, 18290, 16791137);
