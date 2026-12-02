@@ -79,6 +79,8 @@
     re2c:define:YYMTAGP = "";
     re2c:YYPEEK = "";
     re2c:define:YYPEEK = "";
+    re2c:YYPTYPE = "";
+    re2c:define:YYPTYPE = "";
     re2c:YYRESTORE = "";
     re2c:define:YYRESTORE = "";
     re2c:YYRESTORECTX = "";
