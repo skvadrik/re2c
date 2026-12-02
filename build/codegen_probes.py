@@ -98,17 +98,12 @@ REGISTRY_ALLOWLIST = {
     # compatibility, even though re2c never renders them.
     'var_global': 'released configuration, kept for compatibility',
     'const_local': 'released configuration, kept for compatibility',
-    # No code generator emits CodeKind::SHIFTMTAG yet.
-    'yyshiftmtag': 'no generator emits CodeKind::SHIFTMTAG',
 }
 
 # Render cases known to call a template not named after their kind: a pair
 # of (CodeKind value, called template) and the reason. The pair must match
 # exactly; any other mismatch in the same case is a failure.
-REGISTRY_KNOWN_MISMATCHES = {
-    ('SHIFTMTAG', 'yyshiftstag'): 'copy-paste bug, the case should call '
-        'render_code_yyshiftmtag',
-}
+REGISTRY_KNOWN_MISMATCHES = {}
 
 # Render cases that call a template whose name is not the name of their
 # kind (names are compared after dropping the `yy` prefixes, so SKIP_PEEK
@@ -160,28 +155,7 @@ REGISTRY_MIN_CASES = 30
 # OPAQUE_STATE_NAMES, and every error reported by the compiler matches one of
 # the expected diagnostics: a pair of a message and the generated line that
 # the error points to. Every expected diagnostic must occur.
-OPAQUE_KNOWN_FAILURES = {
-    # The bitmap array is emitted after the functions that use it (GCC and
-    # Clang messages).
-    ('c', 'recursive-functions', '-b'): {
-        'reason': '`yybm` is defined after its uses',
-        'diagnostics': [
-            (r"^'yybm' undeclared \(first use in this function\)$"
-                r"|^use of undeclared identifier 'yybm'$", r'\byybm\['),
-        ],
-    },
-    # `code:array_global` lacks the array type: `var yybm = {`; the second
-    # error is the closing brace of the array.
-    ('go', 'recursive-functions', '-b'): {
-        'reason': '`code:array_global` has no type',
-        'diagnostics': [
-            (r'^syntax error: unexpected \{, expected expression$',
-                r'^var yybm = \{$'),
-            (r'^syntax error: unexpected \} after top level declaration$',
-                r'^\}$'),
-        ],
-    },
-}
+OPAQUE_KNOWN_FAILURES = {}
 
 OPAQUE_STATE_NAMES = ['YYCURSOR', 'YYLIMIT', 'YYMARKER', 'YYCTXMARKER',
     'YYINPUT']
