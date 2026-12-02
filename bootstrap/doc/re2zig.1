@@ -768,6 +768,13 @@ Specifies separator used in \fBYYFN\fP elements (defaults to semicolon).
 .B \fBre2c:yyfn:throw\fP
 Specifies exceptions thrown by \fBYYFN\fP function (defaults to empty, which
 means no exceptions).
+.TP
+.B \fBre2c:yyshift:conversion\fP
+If set to non\-zero, re2zig automatically generates a conversion of the
+shift offset to \fBYYPTYPE\fP in \fBYYSHIFT\fP operations (useful in languages
+that have no implicit conversion between integer types). This is supported
+by the syntax files of Go and Rust only, with APIs other than generic
+(other backends ignore it). The default is zero (no conversion).
 .UNINDENT
 .SS Regular expressions
 .sp
@@ -2109,9 +2116,9 @@ variable used to restore position).
 .TP
 .B \fBcode:yyshift\fP
 \fBYYSHIFT\fP statement, possibly specialized for different APIs.
-Supported variables: \fBYYSHIFT\fP, \fBYYCURSOR\fP, \fByyrecord\fP (map to the
-corresponding \fBre2c:\fP configurations), \fBoffset\fP (the number of code
-units to shift the current position).
+Supported variables: \fBYYSHIFT\fP, \fBYYCURSOR\fP, \fBYYPTYPE\fP, \fByyrecord\fP
+(map to the corresponding \fBre2c:\fP configurations), \fBoffset\fP (the
+number of code units to shift the current position).
 .TP
 .B \fBcode:yyshiftstag\fP
 \fBYYSHIFTSTAG\fP statement, possibly specialized for different APIs.
@@ -2321,6 +2328,9 @@ True if \fBYYFILL\fP is enabled (\fBre2c:yyfill:enable = 1\fP).
 .TP
 .B \fB\&.yyfn.throw\fP
 True if \fBre2c:yyfn:throw\fP configuration is defined to a nonempty string.
+.TP
+.B \fB\&.yyshift.conversion\fP
+True if \fBre2c:yyshift:conversion\fP is set to non\-zero.
 .UNINDENT
 .UNINDENT
 .UNINDENT
