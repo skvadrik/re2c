@@ -211,6 +211,12 @@ in->yyt9 = 0;
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -6340,6 +6346,2293 @@ yy80:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    const char* f1;const char* f2;const char* h1;const char* h2;const char* p1;const char* p2;const char* q1;const char* q2;const char* r1;const char* r2;const char* s1;const char* s2;const char* u1;const char* u2;
+    
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 7) if (fill_buffered_scc(in, 7) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy82;
+		case '+':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+			in->yyt1 = YYCURSOR;
+			goto yy85;
+		default: goto yy83;
+	}
+yy82:
+	++YYCURSOR;
+	{ return count; }
+yy83:
+	++YYCURSOR;
+yy84:
+	{ return -1; }
+yy85:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case '+':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z': goto yy87;
+		default: goto yy84;
+	}
+yy86:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 6) if (fill_buffered_scc(in, 6) != 0) return -2;
+	yych = *YYCURSOR;
+yy87:
+	switch (yych) {
+		case '+':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+			if (!((YYLIMIT - YYCURSOR) < 38)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-85);
+				const __m256i yys1 = _mm256_set1_epi8((char)44);
+				const __m256i yys2 = _mm256_set1_epi8((char)47);
+				const __m256i yyb3 = _mm256_set1_epi8((char)-70);
+				const __m256i yyu3 = _mm256_set1_epi8((char)-121);
+				const __m256i yyb4 = _mm256_set1_epi8((char)-37);
+				const __m256i yyu4 = _mm256_set1_epi8((char)-122);
+				const __m256i yyb5 = _mm256_set1_epi8((char)-5);
+				const __m256i yyu5 = _mm256_set1_epi8((char)5);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys1));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys2));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu3, _mm256_sub_epi8(yysimd0, yyb3)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu4, _mm256_sub_epi8(yysimd0, yyb4)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu5, _mm256_sub_epi8(yysimd0, yyb5)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 38) break;
+				}
+				yych = *YYCURSOR;
+				goto yy87;
+			}
+			goto yy86;
+		case ':':
+			in->yyt2 = YYCURSOR;
+			goto yy89;
+		default: goto yy88;
+	}
+yy88:
+	YYCURSOR = YYMARKER;
+	goto yy84;
+yy89:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt11 = NULL;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = NULL;
+			in->yyt11 = NULL;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = NULL;
+			in->yyt9 = NULL;
+			in->yyt11 = NULL;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '/':
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = NULL;
+			in->yyt11 = NULL;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy94;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = NULL;
+			in->yyt11 = NULL;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		default: goto yy88;
+	}
+yy90:
+	++YYCURSOR;
+	s1 = in->yyt1;
+	s2 = in->yyt2;
+	u1 = in->yyt6;
+	u2 = in->yyt7;
+	h1 = in->yyt8;
+	h2 = in->yyt11;
+	r1 = in->yyt12;
+	r2 = in->yyt13;
+	p1 = in->yyt14;
+	p2 = in->yyt3;
+	q1 = in->yyt9;
+	q2 = in->yyt4;
+	f1 = in->yyt10;
+	f2 = in->yyt5;
+	{
+        OUT("scheme: ", s1, s2);
+        if (u1) OUT("user: ", u1, u2);
+        if (h1) OUT("host: ", h1, h2);
+        if (r1) OUT("port: ", r1, r2);
+        OUT("path: ", p1, p2);
+        if (q1) OUT("query: ", q1, q2);
+        if (f1) OUT("fragment: ", f1, f2);
+        OUTC('\n');
+        goto loop;
+    }
+yy91:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 3) if (fill_buffered_scc(in, 3) != 0) return -2;
+	yych = *YYCURSOR;
+yy92:
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			if (!((YYLIMIT - YYCURSOR) < 35)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-95);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-94);
+				const __m256i yyu1 = _mm256_set1_epi8((char)-126);
+				const __m256i yys2 = _mm256_set1_epi8((char)60);
+				const __m256i yyb3 = _mm256_set1_epi8((char)-66);
+				const __m256i yyu3 = _mm256_set1_epi8((char)-126);
+				const __m256i yyb4 = _mm256_set1_epi8((char)-37);
+				const __m256i yyu4 = _mm256_set1_epi8((char)-124);
+				const __m256i yys5 = _mm256_set1_epi8((char)96);
+				const __m256i yyb6 = _mm256_set1_epi8((char)-5);
+				const __m256i yyu6 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb7 = _mm256_set1_epi8((char)-1);
+				const __m256i yyu7 = _mm256_set1_epi8((char)1);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys2));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu3, _mm256_sub_epi8(yysimd0, yyb3)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu4, _mm256_sub_epi8(yysimd0, yyb4)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys5));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu6, _mm256_sub_epi8(yysimd0, yyb6)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu7, _mm256_sub_epi8(yysimd0, yyb7)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 35) break;
+				}
+				yych = *YYCURSOR;
+				goto yy92;
+			}
+			goto yy91;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			goto yy93;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			goto yy95;
+		default: goto yy88;
+	}
+yy93:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt5 = YYCURSOR;
+			in->yyt10 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case '?':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt10 = YYCURSOR;
+			goto yy96;
+		default: goto yy88;
+	}
+yy94:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '/': goto yy98;
+		default: goto yy92;
+	}
+yy95:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt4 = YYCURSOR;
+			in->yyt5 = NULL;
+			in->yyt9 = YYCURSOR;
+			in->yyt10 = NULL;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case '?':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt9 = YYCURSOR;
+			goto yy99;
+		case '#':
+			in->yyt4 = YYCURSOR;
+			in->yyt9 = YYCURSOR;
+			goto yy93;
+		default: goto yy88;
+	}
+yy96:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+yy97:
+	switch (yych) {
+		case '\n':
+			in->yyt5 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case '?':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			if (!((YYLIMIT - YYCURSOR) < 33)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-95);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-94);
+				const __m256i yyu1 = _mm256_set1_epi8((char)-126);
+				const __m256i yys2 = _mm256_set1_epi8((char)60);
+				const __m256i yys3 = _mm256_set1_epi8((char)62);
+				const __m256i yyb4 = _mm256_set1_epi8((char)-37);
+				const __m256i yyu4 = _mm256_set1_epi8((char)-124);
+				const __m256i yys5 = _mm256_set1_epi8((char)96);
+				const __m256i yyb6 = _mm256_set1_epi8((char)-5);
+				const __m256i yyu6 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb7 = _mm256_set1_epi8((char)-1);
+				const __m256i yyu7 = _mm256_set1_epi8((char)1);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys2));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys3));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu4, _mm256_sub_epi8(yysimd0, yyb4)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys5));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu6, _mm256_sub_epi8(yysimd0, yyb6)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu7, _mm256_sub_epi8(yysimd0, yyb7)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 33) break;
+				}
+				yych = *YYCURSOR;
+				goto yy97;
+			}
+			goto yy96;
+		default: goto yy88;
+	}
+yy98:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt3 = YYCURSOR;
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = YYCURSOR;
+			goto yy101;
+		case ':':
+			in->yyt3 = YYCURSOR;
+			goto yy102;
+		case '[':
+			in->yyt6 = NULL;
+			in->yyt7 = NULL;
+			in->yyt8 = YYCURSOR;
+			goto yy104;
+		default: goto yy92;
+	}
+yy99:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 2) if (fill_buffered_scc(in, 2) != 0) return -2;
+	yych = *YYCURSOR;
+yy100:
+	switch (yych) {
+		case '\n':
+			in->yyt4 = YYCURSOR;
+			in->yyt5 = NULL;
+			in->yyt10 = NULL;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case '?':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			if (!((YYLIMIT - YYCURSOR) < 34)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-95);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-94);
+				const __m256i yyu1 = _mm256_set1_epi8((char)-126);
+				const __m256i yys2 = _mm256_set1_epi8((char)60);
+				const __m256i yys3 = _mm256_set1_epi8((char)62);
+				const __m256i yyb4 = _mm256_set1_epi8((char)-37);
+				const __m256i yyu4 = _mm256_set1_epi8((char)-124);
+				const __m256i yys5 = _mm256_set1_epi8((char)96);
+				const __m256i yyb6 = _mm256_set1_epi8((char)-5);
+				const __m256i yyu6 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb7 = _mm256_set1_epi8((char)-1);
+				const __m256i yyu7 = _mm256_set1_epi8((char)1);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys2));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys3));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu4, _mm256_sub_epi8(yysimd0, yyb4)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys5));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu6, _mm256_sub_epi8(yysimd0, yyb6)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu7, _mm256_sub_epi8(yysimd0, yyb7)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 34) break;
+				}
+				yych = *YYCURSOR;
+				goto yy100;
+			}
+			goto yy99;
+		case '#':
+			in->yyt4 = YYCURSOR;
+			goto yy93;
+		default: goto yy88;
+	}
+yy101:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 5) if (fill_buffered_scc(in, 5) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~': goto yy101;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '/':
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case ':':
+			in->yyt11 = YYCURSOR;
+			goto yy106;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		case '@':
+			in->yyt4 = YYCURSOR;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy107;
+		case '[': goto yy104;
+		default: goto yy88;
+	}
+yy102:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 4) if (fill_buffered_scc(in, 4) != 0) return -2;
+	yych = *YYCURSOR;
+yy103:
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			if (!((YYLIMIT - YYCURSOR) < 36)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-95);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-94);
+				const __m256i yyu1 = _mm256_set1_epi8((char)-126);
+				const __m256i yys2 = _mm256_set1_epi8((char)47);
+				const __m256i yys3 = _mm256_set1_epi8((char)60);
+				const __m256i yyb4 = _mm256_set1_epi8((char)-66);
+				const __m256i yyu4 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb5 = _mm256_set1_epi8((char)-37);
+				const __m256i yyu5 = _mm256_set1_epi8((char)-124);
+				const __m256i yys6 = _mm256_set1_epi8((char)96);
+				const __m256i yyb7 = _mm256_set1_epi8((char)-5);
+				const __m256i yyu7 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb8 = _mm256_set1_epi8((char)-1);
+				const __m256i yyu8 = _mm256_set1_epi8((char)1);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys2));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys3));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu4, _mm256_sub_epi8(yysimd0, yyb4)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu5, _mm256_sub_epi8(yysimd0, yyb5)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys6));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu7, _mm256_sub_epi8(yysimd0, yyb7)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu8, _mm256_sub_epi8(yysimd0, yyb8)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 36) break;
+				}
+				yych = *YYCURSOR;
+				goto yy103;
+			}
+			goto yy102;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			goto yy93;
+		case '/': goto yy91;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			goto yy95;
+		case '@':
+			in->yyt4 = YYCURSOR;
+			goto yy107;
+		default: goto yy88;
+	}
+yy104:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+yy105:
+	switch (yych) {
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ':':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			if (!((YYLIMIT - YYCURSOR) < 33)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-95);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-94);
+				const __m256i yyu1 = _mm256_set1_epi8((char)-126);
+				const __m256i yys2 = _mm256_set1_epi8((char)47);
+				const __m256i yys3 = _mm256_set1_epi8((char)60);
+				const __m256i yyb4 = _mm256_set1_epi8((char)-66);
+				const __m256i yyu4 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb5 = _mm256_set1_epi8((char)-37);
+				const __m256i yyu5 = _mm256_set1_epi8((char)-124);
+				const __m256i yys6 = _mm256_set1_epi8((char)96);
+				const __m256i yyb7 = _mm256_set1_epi8((char)-5);
+				const __m256i yyu7 = _mm256_set1_epi8((char)-125);
+				const __m256i yyb8 = _mm256_set1_epi8((char)-1);
+				const __m256i yyu8 = _mm256_set1_epi8((char)1);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys2));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys3));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu4, _mm256_sub_epi8(yysimd0, yyb4)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu5, _mm256_sub_epi8(yysimd0, yyb5)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpeq_epi8(yysimd0, yys6));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu7, _mm256_sub_epi8(yysimd0, yyb7)));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu8, _mm256_sub_epi8(yysimd0, yyb8)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 33) break;
+				}
+				yych = *YYCURSOR;
+				goto yy105;
+			}
+			goto yy104;
+		case ']': goto yy108;
+		default: goto yy88;
+	}
+yy106:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case ':':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy102;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '/':
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt12 = YYCURSOR;
+			goto yy109;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		case '@':
+			in->yyt4 = YYCURSOR;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy107;
+		default: goto yy88;
+	}
+yy107:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt6 = in->yyt3;
+			in->yyt7 = in->yyt4;
+			in->yyt8 = YYCURSOR;
+			goto yy108;
+		case '[':
+			in->yyt6 = in->yyt3;
+			in->yyt7 = in->yyt4;
+			in->yyt8 = YYCURSOR;
+			goto yy104;
+		default: goto yy92;
+	}
+yy108:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 4) if (fill_buffered_scc(in, 4) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~': goto yy108;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '/':
+		case '@':
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case ':':
+			in->yyt11 = YYCURSOR;
+			goto yy111;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt11 = YYCURSOR;
+			in->yyt12 = NULL;
+			in->yyt13 = NULL;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		case '[': goto yy104;
+		default: goto yy88;
+	}
+yy109:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 4) if (fill_buffered_scc(in, 4) != 0) return -2;
+	yych = *YYCURSOR;
+yy110:
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case ':':
+		case ';':
+		case '=':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy102;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '/':
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			if (!((YYLIMIT - YYCURSOR) < 36)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-80);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-70);
+				const __m256i yyu1 = _mm256_set1_epi8((char)70);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 36) break;
+				}
+				yych = *YYCURSOR;
+				goto yy110;
+			}
+			goto yy109;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		case '@':
+			in->yyt4 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy107;
+		default: goto yy88;
+	}
+yy111:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case ':':
+		case ';':
+		case '=':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt12 = YYCURSOR;
+			goto yy112;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt12 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		default: goto yy88;
+	}
+yy112:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 3) if (fill_buffered_scc(in, 3) != 0) return -2;
+	yych = *YYCURSOR;
+yy113:
+	switch (yych) {
+		case '\n':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt5 = NULL;
+			in->yyt9 = NULL;
+			in->yyt10 = NULL;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy90;
+		case '!':
+		case '$':
+		case '%':
+		case '&':
+		case '\'':
+		case '(':
+		case ')':
+		case '*':
+		case '+':
+		case ',':
+		case '-':
+		case '.':
+		case '/':
+		case ':':
+		case ';':
+		case '=':
+		case '@':
+		case 'A':
+		case 'B':
+		case 'C':
+		case 'D':
+		case 'E':
+		case 'F':
+		case 'G':
+		case 'H':
+		case 'I':
+		case 'J':
+		case 'K':
+		case 'L':
+		case 'M':
+		case 'N':
+		case 'O':
+		case 'P':
+		case 'Q':
+		case 'R':
+		case 'S':
+		case 'T':
+		case 'U':
+		case 'V':
+		case 'W':
+		case 'X':
+		case 'Y':
+		case 'Z':
+		case '_':
+		case 'a':
+		case 'b':
+		case 'c':
+		case 'd':
+		case 'e':
+		case 'f':
+		case 'g':
+		case 'h':
+		case 'i':
+		case 'j':
+		case 'k':
+		case 'l':
+		case 'm':
+		case 'n':
+		case 'o':
+		case 'p':
+		case 'q':
+		case 'r':
+		case 's':
+		case 't':
+		case 'u':
+		case 'v':
+		case 'w':
+		case 'x':
+		case 'y':
+		case 'z':
+		case '~':
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy91;
+		case '#':
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = NULL;
+			in->yyt9 = NULL;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy93;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			if (!((YYLIMIT - YYCURSOR) < 35)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-80);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-70);
+				const __m256i yyu1 = _mm256_set1_epi8((char)70);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 35) break;
+				}
+				yych = *YYCURSOR;
+				goto yy113;
+			}
+			goto yy112;
+		case '?':
+			in->yyt3 = YYCURSOR;
+			in->yyt13 = YYCURSOR;
+			in->yyt14 = YYCURSOR;
+			goto yy95;
+		default: goto yy88;
+	}
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -6361,6 +8654,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -6387,6 +8683,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 

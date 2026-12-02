@@ -9,6 +9,16 @@ enum Engine {
 bool quick = false;
 bool verbose = false;
 
+#ifdef RE2C_BENCH_X86
+#define TEST_VECTORIZED(name, data, count1, count2) \
+    if (have_avx2) { \
+        ok &= re2c_##name::test_buffered_vectorized("data/" #data "/small", count1); \
+        if (!quick) ok &= re2c_##name::test_buffered_vectorized("data/" #data "/big", count2); \
+    }
+#else
+#define TEST_VECTORIZED(name, data, count1, count2)
+#endif
+
 #define TEST(name, data, count1, count2, except) do { \
     fprintf(stderr, "checking %s...\n", #name); \
     if ((except & E_RE2C) == 0) { \
@@ -18,6 +28,7 @@ bool verbose = false;
         if (!quick) ok &= re2c_##name::test_buffered_eof("data/" #data "/big", count2); \
         ok &= re2c_##name::test_buffered_scc("data/" #data "/small", count1); \
         if (!quick) ok &= re2c_##name::test_buffered_scc("data/" #data "/big", count2); \
+        TEST_VECTORIZED(name, data, count1, count2) \
     } \
     if ((except & E_RAGEL) == 0) { \
         ok &= ragel_##name::test_simple("data/" #data "/small", count1); \
@@ -45,6 +56,10 @@ int main(int argc, char** argv) {
     }
 
     bool ok = true;
+    const bool have_avx2 = re2c_bench_have_avx2();
+    if (!have_avx2) {
+        fprintf(stderr, "skipping vectorized variants (AVX2 not available)\n");
+    }
 
     TEST(lex_00__numbers1, numbers1, 230, 16777350, 0);
     TEST(lex_01__numbers2, numbers2, 5237, 76669680, 0);
@@ -90,6 +105,11 @@ int main(int argc, char** argv) {
     TEST(submatch_36__rep_5_rep_3_rep_2, rep, 18290, 16790220, 0);
     TEST(submatch_37__rep_13_rep_11_rep_7, rep, 18290, 16790220, 0);
     TEST(submatch_38__rep_23_rep_19_rep_17, rep, 18290, 16790220, E_RAGEL);
+
+    fprintf(stderr, "checking lin_00__http on http and synthetic regimes...\n");
+    ok &= re2c_lin_00__http::test("data/http/small", 35640);
+    if (!quick) ok &= re2c_lin_00__http::test("data/http/big", 158455440);
+    ok &= re2c_lin_00__http::test_regimes();
 
     // Test that Ragel lexers still fail in the same way.
     TEST_RAGEL_ERROR(simple, submatch_30__rep_cat_5_3_2, rep, 18290, 16791137);

@@ -169,6 +169,12 @@ in->yytm7 = 0;
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -998,6 +1004,259 @@ yy59:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    
+    taglist_t* t1;taglist_t* t2;taglist_t* t3;
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 10) if (fill_buffered_scc(in, 10) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy61;
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm2, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm2, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			goto yy65;
+		default: goto yy62;
+	}
+yy61:
+	++YYCURSOR;
+	{ return count; }
+yy62:
+	++YYCURSOR;
+yy63:
+	{ return -1; }
+yy64:
+	++YYCURSOR;
+	t1 = in->yytm2;
+	t2 = in->yytm3;
+	t3 = in->yytm4;
+	{
+        const char *p = YYTOKEN;
+        p = print(count, YYTOKEN, p, t1);
+        p = print(count, YYTOKEN, p, t2);
+        p = print(count, YYTOKEN, p, t3);
+        OUTC('\n');
+        TLP_CLEAR();
+        goto loop;
+    }
+yy65:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'a': goto yy66;
+		default: goto yy63;
+	}
+yy66:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm7 = in->yytm4;
+			taglist(&in->yytm7, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy68;
+		default: goto yy67;
+	}
+yy67:
+	YYCURSOR = YYMARKER;
+	goto yy63;
+yy68:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm5 = in->yytm1;
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy69;
+		default: goto yy67;
+	}
+yy69:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm4 = in->yytm7;
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a': goto yy70;
+		default: goto yy67;
+	}
+yy70:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			taglist(&in->yytm6, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy71;
+		default: goto yy67;
+	}
+yy71:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm5;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a': goto yy72;
+		default: goto yy67;
+	}
+yy72:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm5 = in->yytm4;
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy73;
+		default: goto yy67;
+	}
+yy73:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm7 = in->yytm1;
+			taglist(&in->yytm7, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy74;
+		default: goto yy67;
+	}
+yy74:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm2 = in->yytm6;
+			in->yytm4 = in->yytm5;
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a': goto yy75;
+		default: goto yy67;
+	}
+yy75:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy76;
+		default: goto yy67;
+	}
+yy76:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm2 = in->yytm6;
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm7;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a': goto yy77;
+		default: goto yy67;
+	}
+yy77:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm5 = in->yytm4;
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy78;
+		default: goto yy67;
+	}
+yy78:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm4, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm7 = in->yytm1;
+			taglist(&in->yytm7, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy79;
+		default: goto yy67;
+	}
+yy79:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm4 = in->yytm5;
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy64;
+		case 'a':
+			in->yytm6 = in->yytm2;
+			goto yy75;
+		default: goto yy67;
+	}
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -1019,6 +1278,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -1045,6 +1307,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 

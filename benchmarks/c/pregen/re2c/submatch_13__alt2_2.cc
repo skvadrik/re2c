@@ -175,6 +175,12 @@ in->yyt8 = 0;
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -697,6 +703,261 @@ yy41:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    const char* a1;const char* a2;const char* a3;const char* a4;const char* b1;const char* b2;const char* b3;const char* b4;
+    
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 2) if (fill_buffered_scc(in, 2) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy43;
+		case '\n':
+			in->yyt1 = YYCURSOR;
+			in->yyt2 = NULL;
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = YYCURSOR;
+			in->yyt5 = NULL;
+			in->yyt6 = NULL;
+			in->yyt7 = YYCURSOR;
+			in->yyt8 = NULL;
+			goto yy46;
+		case 'a':
+			in->yyt3 = YYCURSOR;
+			goto yy47;
+		case 'b':
+			in->yyt1 = YYCURSOR;
+			in->yyt3 = YYCURSOR;
+			in->yyt4 = YYCURSOR;
+			in->yyt5 = NULL;
+			in->yyt6 = NULL;
+			in->yyt8 = YYCURSOR;
+			goto yy48;
+		default: goto yy44;
+	}
+yy43:
+	++YYCURSOR;
+	{ return count; }
+yy44:
+	++YYCURSOR;
+yy45:
+	{ return -1; }
+yy46:
+	++YYCURSOR;
+	a1 = in->yyt3;
+	a2 = in->yyt4;
+	b1 = in->yyt5;
+	b2 = in->yyt6;
+	a3 = in->yyt7;
+	a4 = in->yyt1;
+	b3 = in->yyt8;
+	b4 = in->yyt2;
+	{
+        if (a1)      { OUTC('A'); OUTS(a1, a2); }
+        else if (b1) { OUTC('B'); OUTS(b1, b2); }
+        if (a3)      { OUTC('A'); OUTS(a3, a4); }
+        else if (b3) { OUTC('B'); OUTS(b3, b4); }
+        OUTC('\n');
+        goto loop;
+    }
+yy47:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case '\n':
+		case 'a':
+		case 'b': goto yy50;
+		default: goto yy45;
+	}
+yy48:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case '\n':
+		case 'a':
+		case 'b': goto yy57;
+		default: goto yy45;
+	}
+yy49:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+yy50:
+	switch (yych) {
+		case '\n':
+			in->yyt1 = YYCURSOR;
+			in->yyt2 = NULL;
+			in->yyt4 = YYCURSOR;
+			in->yyt5 = NULL;
+			in->yyt6 = NULL;
+			in->yyt7 = YYCURSOR;
+			in->yyt8 = NULL;
+			goto yy46;
+		case 'a':
+			if (!((YYLIMIT - YYCURSOR) < 33)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-31);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-30);
+				const __m256i yyu1 = _mm256_set1_epi8((char)30);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 33) break;
+				}
+				yych = *YYCURSOR;
+				goto yy50;
+			}
+			goto yy49;
+		case 'b':
+			in->yyt4 = YYCURSOR;
+			in->yyt5 = NULL;
+			in->yyt6 = NULL;
+			in->yyt8 = YYCURSOR;
+			goto yy52;
+		default: goto yy51;
+	}
+yy51:
+	YYCURSOR = YYMARKER;
+	goto yy45;
+yy52:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+yy53:
+	switch (yych) {
+		case '\n':
+			in->yyt1 = NULL;
+			in->yyt2 = YYCURSOR;
+			in->yyt7 = NULL;
+			goto yy46;
+		case 'b':
+			if (!((YYLIMIT - YYCURSOR) < 33)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-30);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-29);
+				const __m256i yyu1 = _mm256_set1_epi8((char)29);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 33) break;
+				}
+				yych = *YYCURSOR;
+				goto yy53;
+			}
+			goto yy52;
+		default: goto yy51;
+	}
+yy54:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+yy55:
+	switch (yych) {
+		case '\n':
+			in->yyt5 = in->yyt1;
+			in->yyt1 = YYCURSOR;
+			in->yyt2 = NULL;
+			in->yyt8 = NULL;
+			goto yy46;
+		case 'a':
+			if (!((YYLIMIT - YYCURSOR) < 33)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-31);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-30);
+				const __m256i yyu1 = _mm256_set1_epi8((char)30);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 33) break;
+				}
+				yych = *YYCURSOR;
+				goto yy55;
+			}
+			goto yy54;
+		default: goto yy51;
+	}
+yy56:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+yy57:
+	switch (yych) {
+		case '\n':
+			in->yyt1 = NULL;
+			in->yyt2 = YYCURSOR;
+			in->yyt7 = NULL;
+			goto yy46;
+		case 'a':
+			in->yyt3 = NULL;
+			in->yyt4 = NULL;
+			in->yyt6 = YYCURSOR;
+			in->yyt7 = YYCURSOR;
+			goto yy54;
+		case 'b':
+			if (!((YYLIMIT - YYCURSOR) < 33)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-30);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-29);
+				const __m256i yyu1 = _mm256_set1_epi8((char)29);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 33) break;
+				}
+				yych = *YYCURSOR;
+				goto yy57;
+			}
+			goto yy56;
+		default: goto yy51;
+	}
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -718,6 +979,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -744,6 +1008,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 

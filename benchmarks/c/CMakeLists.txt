@@ -48,6 +48,11 @@ set(BENCHMARKS
     "submatch_38__rep_23_rep_19_rep_17"
 )
 
+# Benchmarks for `--vectorize-linear` (portable C, see src/re2c/lin_base.re).
+set(LIN_BENCHMARKS
+    "lin_00__http"
+)
+
 set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src")
 set(ENG_DIR "${CMAKE_CURRENT_BINARY_DIR}/engines")
 set(GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/gen")
@@ -107,6 +112,23 @@ foreach(bench ${BENCHMARKS})
     )
     list(APPEND GEN "${gen_file}")
 endforeach()
+set(LIN_GEN "")
+foreach(bench ${LIN_BENCHMARKS})
+    set(src_file "${SRC_DIR}/re2c/${bench}.re")
+    set(gen_file "${GEN_DIR}/re2c/${bench}.cc")
+    set(pregen_file "${PREGEN_DIR}/re2c/${bench}.cc")
+    file(RELATIVE_PATH rel_src_file "${CMAKE_CURRENT_BINARY_DIR}" "${src_file}")
+    file(RELATIVE_PATH rel_gen_file "${CMAKE_CURRENT_BINARY_DIR}" "${gen_file}")
+    add_custom_command(
+        OUTPUT "${gen_file}"
+        COMMAND "${RE2C}" ${RE2C_FLAGS} "${rel_src_file}" -o "${rel_gen_file}"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${gen_file}" "${pregen_file}"
+        DEPENDS "${src_file}" "${SRC_DIR}/re2c/lin_base.re" "${SRC_DIR}/re2c/lin_http_rules.re"
+            "${RE2C}"
+    )
+    list(APPEND GEN "${gen_file}")
+    list(APPEND LIN_GEN "${gen_file}")
+endforeach()
 
 # binaries
 if("${GBENCHMARK_INCLUDE_DIR}" STREQUAL "")
@@ -124,10 +146,14 @@ foreach(compiler IN ZIP_LISTS COMPILERS COMPNAMES)
     foreach(gen_file ${GEN})
         string(REGEX REPLACE
             "^${GEN_DIR}(.+)\.cc$" "${GEN_DIR}\\1-${compiler_1}.o" obj_file "${gen_file}")
+        set(obj_deps "${gen_file}" "${SRC_DIR}/common.h")
+        if("${gen_file}" IN_LIST LIN_GEN)
+            list(APPEND obj_deps "${SRC_DIR}/re2c/lin_regimes.h" "${SRC_DIR}/re2c/base.h")
+        endif()
         add_custom_command(
             OUTPUT "${obj_file}"
             COMMAND "${compiler_0}" ${flags} -c "${gen_file}" -o "${obj_file}"
-            DEPENDS "${gen_file}" "${SRC_DIR}/common.h"
+            DEPENDS ${obj_deps}
         )
         list(APPEND objects "${obj_file}")
     endforeach()
