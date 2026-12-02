@@ -283,6 +283,7 @@ Ret Input::lex_conf(Opt& opts) {
     "flags:"? "case-ranges"                   { RET_CONF_FEAT(case_ranges, "case-ranges"); }
     "flags:"? "unsafe"                        { RET_CONF_BOOL(unsafe); }
     "flags:"? "monadic"                       { RET_CONF_BOOL(monadic); }
+    "flags:"? "arch"                          { goto arch; }
 
     "encoding:ebcdic" | "flags:ecb"        | "flags:e" { RET_CONF_ENC(Enc::Type::EBCDIC); }
     "encoding:utf32"  | "flags:unicode"    | "flags:u" { RET_CONF_ENC(Enc::Type::UTF32); }
@@ -396,6 +397,22 @@ char_lit:
     "char"        { SETOPT(char_literals, CharLit::CHAR);        goto end; }
     "hex"         { SETOPT(char_literals, CharLit::HEX);         goto end; }
     "char-or-hex" { SETOPT(char_literals, CharLit::CHAR_OR_HEX); goto end; }
+*/
+
+arch:
+    CHECK_RET(lex_conf_assign());
+/*!local:re2c
+    * {
+        RET_FAIL(error_at_cur("bad configuration value (expected: 'none', 'x86')"));
+    }
+    "none" { SETOPT(arch, Arch::NONE); goto end; }
+    "x86"  {
+        if (!in_syntax_file && !opts.glob.supported_archs_contains("x86")) {
+            RET_FAIL(error_at_cur("`x86` architecture is not supported for this backend"));
+        }
+        SETOPT(arch, Arch::X86);
+        goto end;
+    }
 */
 
 end:
@@ -794,6 +811,7 @@ start:
     ".yyfill.enable"       { RET_GOPT(StxGOpt::FILL_ENABLE); }
     ".yyfn.throw"          { RET_GOPT(StxGOpt::FN_THROW); }
     ".yyshift.conversion"  { RET_GOPT(StxGOpt::SHIFT_CONVERSION); }
+    ".x86"                 { RET_GOPT(StxGOpt::ARCH_X86); }
 
     // Local conditionals (specific to each code template in syntax file).
     //
@@ -876,6 +894,7 @@ start:
     "supported_api_styles"  { SAVE_CONF_LIST(supported_api_styles); }
     "supported_code_models" { SAVE_CONF_LIST(supported_code_models); }
     "supported_targets"     { SAVE_CONF_LIST(supported_targets); }
+    "supported_archs"       { SAVE_CONF_LIST(supported_archs); }
     "supported_features"    { SAVE_CONF_LIST(supported_features); }
 
     "semicolons"              { SAVE_CONF_BOOL(semicolons); }
@@ -883,6 +902,7 @@ start:
     "single_quoted_strings"   { SAVE_CONF_BOOL(single_quoted_strings); }
     "indentation_sensitive"   { SAVE_CONF_BOOL(indentation_sensitive); }
     "wrap_blocks_in_braces"   { SAVE_CONF_BOOL(wrap_blocks_in_braces); }
+    "arch_dependent_vectorization" { SAVE_CONF_BOOL(arch_dependent_vectorization); }
     "special_escapes"         { SAVE_CONF_STR(special_escapes); }
 
     * { RET_FAIL(error_at_tok("unexpected character: '%c'", cur[-1])); }

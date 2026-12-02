@@ -34,6 +34,11 @@ language configurations, inplace configurations and code templates.
       A list of supported codegen targets with possible elements ``code``,
       ``dot``, ``skeleton``.
 
+  ``supported_archs``
+      A list of supported target architectures with possible element ``x86``.
+      Must be nonempty if ``arch_dependent_vectorization`` is non-zero, and
+      empty otherwise.
+
   ``supported_features``
       A list of supported features with possible elements ``nested-ifs``,
       ``bitmaps``, ``computed-gotos``, ``case-ranges``, ``monadic``, ``unsafe``,
@@ -58,6 +63,14 @@ language configurations, inplace configurations and code templates.
 
   ``wrap_blocks_in_braces``
       Non-zero if compound statements must be wrapped in curly braces.
+
+  ``arch_dependent_vectorization``
+      Non-zero if vectorization in this language relies on
+      architecture-specific primitives. If set to non-zero,
+      ``supported_archs`` must be nonempty and code templates may be
+      specialized with architecture conditionals (``.x86``). If set to zero,
+      ``supported_archs`` must be empty and architecture conditionals are
+      always false.
 
 **Inplace configurations**
 
@@ -620,6 +633,10 @@ language configurations, inplace configurations and code templates.
 
   ``.version``
       True if the generated fingerprint should contain |re2c| version.
+
+  ``.x86``
+      True if ``arch_dependent_vectorization`` is non-zero and the block's
+      target architecture is ``x86`` (``--arch x86`` or ``re2c:arch = x86``).
 
   ``.yyfill.enable``
       True if ``YYFILL`` is enabled (``re2c:yyfill:enable = 1``).

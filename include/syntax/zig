@@ -4,6 +4,7 @@ supported_apis = ["simple", "generic", "record"];
 supported_api_styles = ["free-form"];
 supported_code_models = ["loop-switch", "recursive-functions"];
 supported_targets = ["code", "dot"];
+supported_archs = [];
 supported_features = ["nested-ifs", "bitmaps", "case-ranges",
     "tags", "captures", "captvars", "computed-continue"];
 
@@ -16,6 +17,7 @@ single_quoted_strings = 0;
 indentation_sensitive = 0;
 wrap_blocks_in_braces = 0;
 special_escapes = "\n\r\t\\'\"";
+arch_dependent_vectorization = 0;
 
 
 // immutable configurations (command-line only options) ------------------------
@@ -95,6 +97,7 @@ re2c:case-inverted = 0;
 re2c:case-ranges = 1;
 re2c:unsafe = 0;
 re2c:monadic = 0;
+re2c:arch = none;
 re2c:encoding:ebcdic = 0;
 re2c:encoding:utf32 = 0;
 re2c:encoding:ucs2 = 0;
