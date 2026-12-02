@@ -139,6 +139,12 @@ in->yyt2 = 0;
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -1747,6 +1753,498 @@ yy119:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    const char* M1;const char* M2;const char* d1;const char* d2;const char* h1;const char* h2;const char* m1;const char* m2;const char* s1;const char* s2;const char* y1;const char* y2;const char* z1;const char* z2;
+    
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 26) if (fill_buffered_scc(in, 26) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy121;
+		case '0':
+			in->yyt1 = YYCURSOR;
+			goto yy124;
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt1 = YYCURSOR;
+			goto yy125;
+		default: goto yy122;
+	}
+yy121:
+	++YYCURSOR;
+	{ return count; }
+yy122:
+	++YYCURSOR;
+yy123:
+	{ return -1; }
+yy124:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy126;
+		default: goto yy123;
+	}
+yy125:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy128;
+		default: goto yy123;
+	}
+yy126:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy129;
+		default: goto yy127;
+	}
+yy127:
+	YYCURSOR = YYMARKER;
+	goto yy123;
+yy128:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy130;
+		default: goto yy127;
+	}
+yy129:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy131;
+		default: goto yy127;
+	}
+yy130:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy132;
+		default: goto yy127;
+	}
+yy131:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '-': goto yy134;
+		default: goto yy127;
+	}
+yy132:
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 22) if (fill_buffered_scc(in, 22) != 0) return -2;
+	yych = *YYCURSOR;
+yy133:
+	switch (yych) {
+		case '-': goto yy134;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			if (!((YYLIMIT - YYCURSOR) < 54)) {
+				const __m256i yyb0 = _mm256_set1_epi8((char)-128);
+				const __m256i yyu0 = _mm256_set1_epi8((char)-80);
+				const __m256i yyb1 = _mm256_set1_epi8((char)-70);
+				const __m256i yyu1 = _mm256_set1_epi8((char)70);
+				for (;;) {
+					__m256i yysimd0 = _mm256_loadu_si256((const __m256i*)(YYCURSOR));
+					__m256i yysimd1 = _mm256_cmpgt_epi8(yyu0, _mm256_sub_epi8(yysimd0, yyb0));
+					yysimd1 = _mm256_or_si256(yysimd1, _mm256_cmpgt_epi8(yyu1, _mm256_sub_epi8(yysimd0, yyb1)));
+					unsigned int yym = (unsigned int)_mm256_movemask_epi8(yysimd1);
+					if (yym != 0) {
+						int yyn = __builtin_ctz(yym);
+						YYCURSOR += yyn;
+						break;
+					}
+					YYCURSOR += 32;
+					if ((YYLIMIT - YYCURSOR) < 54) break;
+				}
+				yych = *YYCURSOR;
+				goto yy133;
+			}
+			goto yy132;
+		default: goto yy127;
+	}
+yy134:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0': goto yy135;
+		case '1': goto yy136;
+		default: goto yy127;
+	}
+yy135:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy137;
+		default: goto yy127;
+	}
+yy136:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2': goto yy137;
+		default: goto yy127;
+	}
+yy137:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '-': goto yy138;
+		default: goto yy127;
+	}
+yy138:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0': goto yy139;
+		case '1':
+		case '2': goto yy140;
+		case '3': goto yy141;
+		default: goto yy127;
+	}
+yy139:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy142;
+		default: goto yy127;
+	}
+yy140:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy142;
+		default: goto yy127;
+	}
+yy141:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1': goto yy142;
+		default: goto yy127;
+	}
+yy142:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'T': goto yy143;
+		default: goto yy127;
+	}
+yy143:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1': goto yy144;
+		case '2': goto yy145;
+		default: goto yy127;
+	}
+yy144:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy146;
+		default: goto yy127;
+	}
+yy145:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3': goto yy146;
+		default: goto yy127;
+	}
+yy146:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case ':': goto yy147;
+		default: goto yy127;
+	}
+yy147:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5': goto yy148;
+		default: goto yy127;
+	}
+yy148:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy149;
+		default: goto yy127;
+	}
+yy149:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case ':': goto yy150;
+		default: goto yy127;
+	}
+yy150:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5': goto yy151;
+		default: goto yy127;
+	}
+yy151:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy152;
+		default: goto yy127;
+	}
+yy152:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '+':
+		case '-':
+			in->yyt2 = YYCURSOR;
+			goto yy153;
+		case 'Z':
+			in->yyt2 = YYCURSOR;
+			goto yy154;
+		default: goto yy127;
+	}
+yy153:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1': goto yy155;
+		case '2': goto yy156;
+		default: goto yy127;
+	}
+yy154:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n': goto yy157;
+		default: goto yy127;
+	}
+yy155:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy158;
+		default: goto yy127;
+	}
+yy156:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3': goto yy158;
+		default: goto yy127;
+	}
+yy157:
+	++YYCURSOR;
+	y1 = in->yyt1;
+	z1 = in->yyt2;
+	y2 = in->yyt2;
+	y2 -= 15;
+	m1 = in->yyt2;
+	m1 -= 14;
+	m2 = in->yyt2;
+	m2 -= 12;
+	d1 = in->yyt2;
+	d1 -= 11;
+	d2 = in->yyt2;
+	d2 -= 9;
+	h1 = in->yyt2;
+	h1 -= 8;
+	h2 = in->yyt2;
+	h2 -= 6;
+	M1 = in->yyt2;
+	M1 -= 5;
+	M2 = in->yyt2;
+	M2 -= 3;
+	s1 = in->yyt2;
+	s1 -= 2;
+	s2 = in->yyt2;
+	z2 = YYCURSOR;
+	z2 -= 1;
+	{
+        OUT("year: ",    y1, y2);
+        OUT("month: ",   m1, m2);
+        OUT("day: ",     d1, d2);
+        OUT("hours: ",   h1, h2);
+        OUT("minutes: ", M1, M2);
+        OUT("seconds: ", s1, s2);
+        OUT("tz: ",      z1, z2);
+        OUTC('\n');
+        goto loop;
+    }
+yy158:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case ':': goto yy159;
+		default: goto yy127;
+	}
+yy159:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5': goto yy160;
+		default: goto yy127;
+	}
+yy160:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy154;
+		default: goto yy127;
+	}
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -1768,6 +2266,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -1794,6 +2295,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 

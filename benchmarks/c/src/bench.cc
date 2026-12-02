@@ -3,6 +3,16 @@
 #include "re2c/base.h"
 #include "ragel/base.h"
 
+#ifdef RE2C_BENCH_X86
+#define GROUP_VECTORIZED(qual, name, data, count2) \
+    if (have_avx2) { \
+        benchmark::RegisterBenchmark(name "-" CXX "_re2c-buffered-vectorized", \
+            re2c_##qual::bench_buffered_vectorized(), "data/" #data "/big", count2); \
+    }
+#else
+#define GROUP_VECTORIZED(qual, name, data, count2)
+#endif
+
 #define GROUP(qual, name, data, count1, count2) \
     benchmark::RegisterBenchmark(name "-" CXX "_re2c-simple", \
         re2c_##qual::bench_simple(), "data/" #data "/big", count2); \
@@ -10,6 +20,7 @@
         re2c_##qual::bench_buffered_eof(), "data/" #data "/big", count2); \
     benchmark::RegisterBenchmark(name "-" CXX "_re2c-buffered-scc", \
         re2c_##qual::bench_buffered_scc(), "data/" #data "/big", count2); \
+    GROUP_VECTORIZED(qual, name, data, count2) \
     benchmark::RegisterBenchmark(name "-" CXX "_ragel-simple", \
         ragel_##qual::bench_simple(), "data/" #data "/big", count2); \
     benchmark::RegisterBenchmark(name "-" CXX "_ragel-buffered", \
@@ -18,6 +29,9 @@
 int main(int argc, char** argv) {
     benchmark::Initialize(&argc, argv);
     benchmark::SetDefaultTimeUnit(benchmark::kMillisecond);
+#ifdef RE2C_BENCH_X86
+    const bool have_avx2 = re2c_bench_have_avx2();
+#endif
 
     GROUP(lex_00__numbers1, "numbers1", numbers1, 230, 16777350);
     GROUP(lex_01__numbers2, "numbers2", numbers2, 5237, 76669680);
