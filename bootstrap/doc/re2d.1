@@ -321,6 +321,12 @@ function\-like style).
 This configuration may be overridden for individual API primitives, see for
 example \fBre2c:YYFILL:naked\fP configuration for \fBYYFILL\fP\&.
 .TP
+.B \fBre2c:arch\fP
+Same as the \fB\-\-arch\fP option, but can be configured on per\-block basis.
+Possible values are \fBnone\fP (the default) and \fBx86\fP\&. Setting \fBnone\fP
+clears an architecture specified earlier on the command line or in a
+preceding block.
+.TP
 .B \fBre2c:bit\-vectors\fP, \fBre2c:flags:bit\-vectors\fP, \fBre2c:flags:b\fP
 Same as the \fB\-\-bit\-vectors\fP option, but can be configured on per\-block
 basis.
@@ -1208,6 +1214,13 @@ used when lexer state needs to be stored in a record (struct, class, etc.).
 Option \fBgeneric\fP should be used in complex cases when the other two APIs
 are not flexible enough.
 .TP
+.B \fB\-\-arch <none | x86>\fP
+Specify the target hardware architecture. The default is \fBnone\fP (no
+target architecture selected). An architecture other than \fBnone\fP must
+be supported by the backend (currently C and Go support \fBx86\fP). Code
+templates in syntax files can be specialized for the selected
+architecture.
+.TP
 .B \fB\-\-bit\-vectors \-b\fP
 Optimize conditional jumps using bit masks.
 This option implies \fB\-\-nested\-ifs\fP\&.
@@ -1679,6 +1692,11 @@ A list of supported code models with possible elements \fBgoto\-label\fP,
 A list of supported codegen targets with possible elements \fBcode\fP,
 \fBdot\fP, \fBskeleton\fP\&.
 .TP
+.B \fBsupported_archs\fP
+A list of supported target architectures with possible element \fBx86\fP\&.
+Must be nonempty if \fBarch_dependent_vectorization\fP is non\-zero, and
+empty otherwise.
+.TP
 .B \fBsupported_features\fP
 A list of supported features with possible elements \fBnested\-ifs\fP,
 \fBbitmaps\fP, \fBcomputed\-gotos\fP, \fBcase\-ranges\fP, \fBmonadic\fP, \fBunsafe\fP,
@@ -1708,6 +1726,14 @@ Non\-zero if the language is indentation sensitive.
 .TP
 .B \fBwrap_blocks_in_braces\fP
 Non\-zero if compound statements must be wrapped in curly braces.
+.TP
+.B \fBarch_dependent_vectorization\fP
+Non\-zero if vectorization in this language relies on
+architecture\-specific primitives. If set to non\-zero,
+\fBsupported_archs\fP must be nonempty and code templates may be
+specialized with architecture conditionals (\fB\&.x86\fP). If set to zero,
+\fBsupported_archs\fP must be empty and architecture conditionals are
+always false.
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2300,6 +2326,10 @@ languages that have \(dqunsafe\(dq feature.
 .TP
 .B \fB\&.version\fP
 True if the generated fingerprint should contain re2d version.
+.TP
+.B \fB\&.x86\fP
+True if \fBarch_dependent_vectorization\fP is non\-zero and the block\(aqs
+target architecture is \fBx86\fP (\fB\-\-arch x86\fP or \fBre2c:arch = x86\fP).
 .TP
 .B \fB\&.yyfill.enable\fP
 True if \fBYYFILL\fP is enabled (\fBre2c:yyfill:enable = 1\fP).

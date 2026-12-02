@@ -64,6 +64,8 @@ using StxCodes = list_t<StxCode>;
             ({"goto-label", "loop-switch", "recursive-functions"})) \
     CHECKED_LIST(supported_targets, \
             ({"code", "dot", "skeleton"})) \
+    CHECKED_LIST(supported_archs, \
+            ({"x86"})) \
     CHECKED_LIST(supported_features, \
             ({"nested-ifs", "bitmaps", "computed-gotos", "case-ranges", "unsafe", "monadic", \
                 "tags", "captures", "captvars", "computed-continue"}))
@@ -74,6 +76,7 @@ using StxCodes = list_t<StxCode>;
     STX_OPT(bool, single_quoted_strings, false) \
     STX_OPT(bool, indentation_sensitive, false) \
     STX_OPT(bool, wrap_blocks_in_braces, false) \
+    STX_OPT(bool, arch_dependent_vectorization, false) \
     STX_OPT(std::string, special_escapes, "")
 
 #define RE2C_CODE_TEMPLATES \
@@ -498,6 +501,7 @@ enum class StxVarId : uint32_t {
     MUTOPT(bool, nested_ifs, false) \
     MUTOPT(bool, unsafe, true) \
     MUTOPT(bool, monadic, false) \
+    MUTOPT(Arch, arch, Arch::NONE) \
     MUTOPT(bool, shift_conversion, false) \
     /* YYFILL */ \
     MUTOPT(uint32_t, fill_eof, NOEOF) \

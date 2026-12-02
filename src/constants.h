@@ -28,6 +28,11 @@ enum class Lang: uint32_t {
     NONE // no language (no default syntax config will be loaded)
 };
 
+enum class Arch: uint32_t {
+    NONE,
+    X86
+};
+
 enum class Api: uint32_t {
     SIMPLE,
     GENERIC,
@@ -208,7 +213,8 @@ enum class StxGOpt {
     CGOTO_RELATIVE,
     FILL_ENABLE,
     FN_THROW,
-    SHIFT_CONVERSION
+    SHIFT_CONVERSION,
+    ARCH_X86
 };
 
 enum class StxLOpt {

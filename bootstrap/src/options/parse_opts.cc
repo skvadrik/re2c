@@ -1288,846 +1288,848 @@ yy246:
 yy247:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych == 'p') goto yy266;
+	if (yych == 'r') goto yy268;
 	goto yy246;
 yy248:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'i') goto yy268;
+	if (yych == 'i') goto yy269;
 	goto yy246;
 yy249:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy269;
-	if (yych == 'o') goto yy270;
+	if (yych == 'a') goto yy270;
+	if (yych == 'o') goto yy271;
 	goto yy246;
 yy250:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'f') {
 		if (yych <= 'd') goto yy246;
-		if (yych <= 'e') goto yy271;
-		goto yy272;
+		if (yych <= 'e') goto yy272;
+		goto yy273;
 	} else {
-		if (yych == 'u') goto yy273;
+		if (yych == 'u') goto yy274;
 		goto yy246;
 	}
 yy251:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'c') {
 		if (yych <= '`') goto yy246;
-		if (yych <= 'a') goto yy274;
-		if (yych <= 'b') goto yy275;
-		goto yy276;
+		if (yych <= 'a') goto yy275;
+		if (yych <= 'b') goto yy276;
+		goto yy277;
 	} else {
 		if (yych <= 'l') goto yy246;
-		if (yych <= 'm') goto yy277;
-		if (yych <= 'n') goto yy278;
+		if (yych <= 'm') goto yy278;
+		if (yych <= 'n') goto yy279;
 		goto yy246;
 	}
 yy252:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'i') goto yy279;
-	if (yych == 'l') goto yy280;
+	if (yych == 'i') goto yy280;
+	if (yych == 'l') goto yy281;
 	goto yy246;
 yy253:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy281;
+	if (yych == 'o') goto yy282;
 	goto yy246;
 yy254:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy282;
+	if (yych == 'e') goto yy283;
 	goto yy246;
 yy255:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'n') goto yy283;
+	if (yych == 'n') goto yy284;
 	goto yy246;
 yy256:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'd') {
-		if (yych == 'a') goto yy284;
+		if (yych == 'a') goto yy285;
 		goto yy246;
 	} else {
-		if (yych <= 'e') goto yy285;
-		if (yych == 'o') goto yy286;
+		if (yych <= 'e') goto yy286;
+		if (yych == 'o') goto yy287;
 		goto yy246;
 	}
 yy257:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy287;
-	if (yych == 'o') goto yy288;
+	if (yych == 'e') goto yy288;
+	if (yych == 'o') goto yy289;
 	goto yy246;
 yy258:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'u') goto yy289;
+	if (yych == 'u') goto yy290;
 	goto yy246;
 yy259:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy290;
+	if (yych == 'o') goto yy291;
 	goto yy246;
 yy260:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy291;
+	if (yych == 'e') goto yy292;
 	goto yy246;
 yy261:
 	yych = *(YYMARKER = ++YYCURSOR);
 	switch (yych) {
-		case 'i': goto yy292;
-		case 'k': goto yy293;
-		case 't': goto yy294;
-		case 'y': goto yy295;
+		case 'i': goto yy293;
+		case 'k': goto yy294;
+		case 't': goto yy295;
+		case 'y': goto yy296;
 		default: goto yy246;
 	}
 yy262:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy296;
-	if (yych == 'y') goto yy297;
+	if (yych == 'a') goto yy297;
+	if (yych == 'y') goto yy298;
 	goto yy246;
 yy263:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'm') {
-		if (yych == 'c') goto yy298;
+		if (yych == 'c') goto yy299;
 		goto yy246;
 	} else {
-		if (yych <= 'n') goto yy299;
-		if (yych == 't') goto yy300;
+		if (yych <= 'n') goto yy300;
+		if (yych == 't') goto yy301;
 		goto yy246;
 	}
 yy264:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy301;
+	if (yych == 'e') goto yy302;
 	goto yy246;
 yy265:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'i') goto yy302;
+	if (yych == 'i') goto yy303;
 	goto yy246;
 yy266:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy303;
+	if (yych == 'i') goto yy304;
 yy267:
 	YYCURSOR = YYMARKER;
 	goto yy246;
 yy268:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy304;
+	if (yych == 'c') goto yy305;
 	goto yy267;
 yy269:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy305;
-	if (yych == 's') goto yy306;
+	if (yych == 't') goto yy306;
 	goto yy267;
 yy270:
 	yych = *++YYCURSOR;
-	if (yych <= 'l') goto yy267;
-	if (yych <= 'm') goto yy307;
-	if (yych <= 'n') goto yy308;
+	if (yych == 'p') goto yy307;
+	if (yych == 's') goto yy308;
 	goto yy267;
 yy271:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy309;
-	if (yych == 'p') goto yy310;
+	if (yych <= 'l') goto yy267;
+	if (yych <= 'm') goto yy309;
+	if (yych <= 'n') goto yy310;
 	goto yy267;
 yy272:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy311;
+	if (yych == 'b') goto yy311;
+	if (yych == 'p') goto yy312;
 	goto yy267;
 yy273:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy312;
+	if (yych == 'a') goto yy313;
 	goto yy267;
 yy274:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy313;
+	if (yych == 'm') goto yy314;
 	goto yy267;
 yy275:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy314;
+	if (yych == 'g') goto yy315;
 	goto yy267;
 yy276:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy315;
+	if (yych == 'c') goto yy316;
 	goto yy267;
 yy277:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy316;
-	if (yych == 'p') goto yy317;
+	if (yych == 'b') goto yy317;
 	goto yy267;
 yy278:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy318;
+	if (yych == 'i') goto yy318;
+	if (yych == 'p') goto yy319;
 	goto yy267;
 yy279:
 	yych = *++YYCURSOR;
-	if (yych == 'x') goto yy319;
+	if (yych == 'c') goto yy320;
 	goto yy267;
 yy280:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy320;
+	if (yych == 'x') goto yy321;
 	goto yy267;
 yy281:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy321;
+	if (yych == 'e') goto yy322;
 	goto yy267;
 yy282:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy322;
-	if (yych == 'l') goto yy323;
+	if (yych == 't') goto yy323;
 	goto yy267;
 yy283:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy324;
-	if (yych == 'v') goto yy325;
+	if (yych == 'a') goto yy324;
+	if (yych == 'l') goto yy325;
 	goto yy267;
 yy284:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy326;
+	if (yych == 'p') goto yy326;
+	if (yych == 'v') goto yy327;
 	goto yy267;
 yy285:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy327;
+	if (yych == 'n') goto yy328;
 	goto yy267;
 yy286:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy328;
-	if (yych == 'o') goto yy329;
+	if (yych == 'f') goto yy329;
 	goto yy267;
 yy287:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy330;
+	if (yych == 'c') goto yy330;
+	if (yych == 'o') goto yy331;
 	goto yy267;
 yy288:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy331;
+	if (yych == 's') goto yy332;
 	goto yy267;
 yy289:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy332;
+	if (yych == '-') goto yy333;
 	goto yy267;
 yy290:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy333;
+	if (yych == 't') goto yy334;
 	goto yy267;
 yy291:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy334;
-	if (yych == 'u') goto yy335;
+	if (yych == 's') goto yy335;
 	goto yy267;
 yy292:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy336;
+	if (yych == 'c') goto yy336;
+	if (yych == 'u') goto yy337;
 	goto yy267;
 yy293:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy337;
+	if (yych == 'n') goto yy338;
 	goto yy267;
 yy294:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy338;
-	if (yych == 'o') goto yy339;
+	if (yych == 'e') goto yy339;
 	goto yy267;
 yy295:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy340;
+	if (yych == 'a') goto yy340;
+	if (yych == 'o') goto yy341;
 	goto yy267;
 yy296:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy341;
+	if (yych == 'n') goto yy342;
 	goto yy267;
 yy297:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy342;
+	if (yych == 'g') goto yy343;
 	goto yy267;
 yy298:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy343;
+	if (yych == 'p') goto yy344;
 	goto yy267;
 yy299:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy344;
+	if (yych == 's') goto yy345;
 	goto yy267;
 yy300:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy345;
+	if (yych == 'i') goto yy346;
 	goto yy267;
 yy301:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy346;
+	if (yych == 'f') goto yy347;
 	goto yy267;
 yy302:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy347;
+	if (yych == 'r') goto yy348;
 	goto yy267;
 yy303:
-	++YYCURSOR;
-#line 207 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--api, --input",     opt_input); }
-#line 1561 "src/options/parse_opts.cc"
-yy304:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy348;
+	if (yych == 'd') goto yy349;
 	goto yy267;
+yy304:
+	++YYCURSOR;
+#line 208 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--api, --input",     opt_input); }
+#line 1566 "src/options/parse_opts.cc"
 yy305:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy349;
+	if (yych == 'h') goto yy350;
 	goto yy267;
 yy306:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy350;
+	if (yych == '-') goto yy351;
 	goto yy267;
 yy307:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy351;
+	if (yych == 't') goto yy352;
 	goto yy267;
 yy308:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy352;
+	if (yych == 'e') goto yy353;
 	goto yy267;
 yy309:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy353;
+	if (yych == 'p') goto yy354;
 	goto yy267;
 yy310:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy354;
+	if (yych == 'd') goto yy355;
 	goto yy267;
 yy311:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy355;
+	if (yych == 'u') goto yy356;
 	goto yy267;
 yy312:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy356;
+	if (yych == 'f') goto yy357;
 	goto yy267;
 yy313:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy357;
+	if (yych == '-') goto yy358;
 	goto yy267;
 yy314:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy358;
+	if (yych == 'p') goto yy359;
 	goto yy267;
 yy315:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy359;
+	if (yych == 'e') goto yy360;
 	goto yy267;
 yy316:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy360;
+	if (yych == 'd') goto yy361;
 	goto yy267;
 yy317:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy361;
+	if (yych <= 0x00) goto yy362;
 	goto yy267;
 yy318:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy362;
+	if (yych == 't') goto yy363;
 	goto yy267;
 yy319:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy363;
+	if (yych == 't') goto yy364;
 	goto yy267;
 yy320:
 	yych = *++YYCURSOR;
-	if (yych == 'x') goto yy364;
+	if (yych == 'o') goto yy365;
 	goto yy267;
 yy321:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy365;
+	if (yych == 'e') goto yy366;
 	goto yy267;
 yy322:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy366;
+	if (yych == 'x') goto yy367;
 	goto yy267;
 yy323:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy367;
+	if (yych == 'o') goto yy368;
 	goto yy267;
 yy324:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy368;
+	if (yych == 'd') goto yy369;
 	goto yy267;
 yy325:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy369;
+	if (yych == 'p') goto yy370;
 	goto yy267;
 yy326:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy370;
+	if (yych == 'u') goto yy371;
 	goto yy267;
 yy327:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy371;
+	if (yych == 'e') goto yy372;
 	goto yy267;
 yy328:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy372;
+	if (yych == 'g') goto yy373;
 	goto yy267;
 yy329:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy373;
+	if (yych == 't') goto yy374;
 	goto yy267;
 yy330:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy374;
+	if (yych == 'a') goto yy375;
 	goto yy267;
 yy331:
 	yych = *++YYCURSOR;
-	switch (yych) {
-		case 'd': goto yy375;
-		case 'g': goto yy376;
-		case 'l': goto yy377;
-		case 'o': goto yy378;
-		case 'u': goto yy379;
-		case 'v': goto yy380;
-		default: goto yy267;
-	}
+	if (yych == 'p') goto yy376;
+	goto yy267;
 yy332:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy381;
+	if (yych == 't') goto yy377;
 	goto yy267;
 yy333:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy382;
-	goto yy267;
+	switch (yych) {
+		case 'd': goto yy378;
+		case 'g': goto yy379;
+		case 'l': goto yy380;
+		case 'o': goto yy381;
+		case 'u': goto yy382;
+		case 'v': goto yy383;
+		default: goto yy267;
+	}
 yy334:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy383;
+	if (yych == 'p') goto yy384;
 	goto yy267;
 yy335:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy384;
+	if (yych == 'i') goto yy385;
 	goto yy267;
 yy336:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy385;
+	if (yych == 'u') goto yy386;
 	goto yy267;
 yy337:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy386;
+	if (yych == 's') goto yy387;
 	goto yy267;
 yy338:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy387;
-	if (yych == 'r') goto yy388;
+	if (yych == 'g') goto yy388;
 	goto yy267;
 yy339:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy389;
+	if (yych == 'l') goto yy389;
 	goto yy267;
 yy340:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy390;
+	if (yych == 'd') goto yy390;
+	if (yych == 'r') goto yy391;
 	goto yy267;
 yy341:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy391;
+	if (yych == 'r') goto yy392;
 	goto yy267;
 yy342:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy392;
+	if (yych == 't') goto yy393;
 	goto yy267;
 yy343:
 	yych = *++YYCURSOR;
-	if (yych == '2') goto yy393;
+	if (yych == 's') goto yy394;
 	goto yy267;
 yy344:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy394;
+	if (yych == 'e') goto yy395;
 	goto yy267;
 yy345:
 	yych = *++YYCURSOR;
-	switch (yych) {
-		case '-': goto yy395;
-		case '1': goto yy396;
-		case '3': goto yy397;
-		case '8': goto yy398;
-		default: goto yy267;
-	}
+	if (yych == '2') goto yy396;
+	goto yy267;
 yy346:
 	yych = *++YYCURSOR;
-	if (yych <= 'm') {
-		if (yych == 'b') goto yy399;
-		goto yy267;
-	} else {
-		if (yych <= 'n') goto yy400;
-		if (yych == 's') goto yy401;
-		goto yy267;
-	}
+	if (yych == 'c') goto yy397;
+	goto yy267;
 yy347:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy402;
-	goto yy267;
+	switch (yych) {
+		case '-': goto yy398;
+		case '1': goto yy399;
+		case '3': goto yy400;
+		case '8': goto yy401;
+		default: goto yy267;
+	}
 yy348:
 	yych = *++YYCURSOR;
-	if (yych == 'v') goto yy403;
-	goto yy267;
+	if (yych <= 'm') {
+		if (yych == 'b') goto yy402;
+		goto yy267;
+	} else {
+		if (yych <= 'n') goto yy403;
+		if (yych == 's') goto yy404;
+		goto yy267;
+	}
 yy349:
 	yych = *++YYCURSOR;
-	if (yych <= 't') goto yy267;
-	if (yych <= 'u') goto yy404;
-	if (yych <= 'v') goto yy405;
+	if (yych == 'e') goto yy405;
 	goto yy267;
 yy350:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy406;
+	if (yych <= 0x00) goto yy406;
 	goto yy267;
 yy351:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy407;
+	if (yych == 'v') goto yy407;
 	goto yy267;
 yy352:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy408;
+	if (yych <= 't') goto yy267;
+	if (yych <= 'u') goto yy408;
+	if (yych <= 'v') goto yy409;
 	goto yy267;
 yy353:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy409;
+	if (yych == '-') goto yy410;
 	goto yy267;
 yy354:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy410;
+	if (yych == 'u') goto yy411;
 	goto yy267;
 yy355:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy411;
+	if (yych == 'i') goto yy412;
 	goto yy267;
 yy356:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy412;
+	if (yych == 'g') goto yy413;
 	goto yy267;
 yy357:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy413;
+	if (yych == 'i') goto yy414;
 	goto yy267;
 yy358:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy414;
+	if (yych == 'm') goto yy415;
 	goto yy267;
 yy359:
-	++YYCURSOR;
-#line 172 "../src/options/parse_opts.re"
-	{ opts.set_encoding(Enc::Type::EBCDIC, true); goto opt; }
-#line 1807 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == '-') goto yy416;
+	goto yy267;
 yy360:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy415;
+	if (yych == 'r') goto yy417;
 	goto yy267;
 yy361:
 	yych = *++YYCURSOR;
-	if (yych == 'y') goto yy416;
+	if (yych == 'i') goto yy418;
 	goto yy267;
 yy362:
-	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy417;
-	goto yy267;
+	++YYCURSOR;
+#line 172 "../src/options/parse_opts.re"
+	{ opts.set_encoding(Enc::Type::EBCDIC, true); goto opt; }
+#line 1820 "src/options/parse_opts.cc"
 yy363:
-	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy418;
-	goto yy267;
-yy364:
 	yych = *++YYCURSOR;
 	if (yych == '-') goto yy419;
 	goto yy267;
+yy364:
+	yych = *++YYCURSOR;
+	if (yych == 'y') goto yy420;
+	goto yy267;
 yy365:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy420;
+	if (yych == 'd') goto yy421;
 	goto yy267;
 yy366:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy421;
+	if (yych == 'd') goto yy422;
 	goto yy267;
 yy367:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy422;
+	if (yych == '-') goto yy423;
 	goto yy267;
 yy368:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy423;
+	if (yych == '-') goto yy424;
 	goto yy267;
 yy369:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy424;
+	if (yych == 'e') goto yy425;
 	goto yy267;
 yy370:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy425;
+	if (yych <= 0x00) goto yy426;
 	goto yy267;
 yy371:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy426;
+	if (yych == 't') goto yy427;
 	goto yy267;
 yy372:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy427;
+	if (yych == 'r') goto yy428;
 	goto yy267;
 yy373:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy428;
+	if (yych <= 0x00) goto yy429;
 	goto yy267;
 yy374:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy429;
+	if (yych == 'm') goto yy430;
 	goto yy267;
 yy375:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy430;
+	if (yych == 't') goto yy431;
 	goto yy267;
 yy376:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy431;
+	if (yych == '-') goto yy432;
 	goto yy267;
 yy377:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy432;
+	if (yych == 'e') goto yy433;
 	goto yy267;
 yy378:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy433;
+	if (yych == 'e') goto yy434;
 	goto yy267;
 yy379:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy434;
+	if (yych == 'e') goto yy435;
 	goto yy267;
 yy380:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy435;
+	if (yych == 'o') goto yy436;
 	goto yy267;
 yy381:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy436;
+	if (yych == 'p') goto yy437;
 	goto yy267;
 yy382:
 	yych = *++YYCURSOR;
-	if (yych == 'x') goto yy437;
+	if (yych == 'n') goto yy438;
 	goto yy267;
 yy383:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy438;
+	if (yych == 'e') goto yy439;
 	goto yy267;
 yy384:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy439;
+	if (yych == 'u') goto yy440;
 	goto yy267;
 yy385:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy440;
+	if (yych == 'x') goto yy441;
 	goto yy267;
 yy386:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy441;
+	if (yych == 'r') goto yy442;
 	goto yy267;
 yy387:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy442;
+	if (yych == 'a') goto yy443;
 	goto yy267;
 yy388:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy443;
+	if (yych == 'l') goto yy444;
 	goto yy267;
 yy389:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy444;
+	if (yych == 'e') goto yy445;
 	goto yy267;
 yy390:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy445;
+	if (yych == 'f') goto yy446;
 	goto yy267;
 yy391:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy446;
+	if (yych == 't') goto yy447;
 	goto yy267;
 yy392:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy447;
+	if (yych == 'a') goto yy448;
 	goto yy267;
 yy393:
-	++YYCURSOR;
-#line 174 "../src/options/parse_opts.re"
-	{ opts.set_encoding(Enc::Type::UCS2, true);   goto opt; }
-#line 1944 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy449;
+	goto yy267;
 yy394:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy448;
+	if (yych <= 0x00) goto yy450;
 	goto yy267;
 yy395:
 	yych = *++YYCURSOR;
-	if (yych == '1') goto yy449;
-	if (yych == '8') goto yy450;
+	if (yych == '-') goto yy451;
 	goto yy267;
 yy396:
-	yych = *++YYCURSOR;
-	if (yych == '6') goto yy451;
-	goto yy267;
+	++YYCURSOR;
+#line 174 "../src/options/parse_opts.re"
+	{ opts.set_encoding(Enc::Type::UCS2, true);   goto opt; }
+#line 1957 "src/options/parse_opts.cc"
 yy397:
 	yych = *++YYCURSOR;
-	if (yych == '2') goto yy452;
+	if (yych == 'o') goto yy452;
 	goto yy267;
 yy398:
-	++YYCURSOR;
-#line 176 "../src/options/parse_opts.re"
-	{ opts.set_encoding(Enc::Type::UTF8, true);   goto opt; }
-#line 1966 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == '1') goto yy453;
+	if (yych == '8') goto yy454;
+	goto yy267;
 yy399:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy453;
+	if (yych == '6') goto yy455;
 	goto yy267;
 yy400:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy454;
+	if (yych == '2') goto yy456;
 	goto yy267;
 yy401:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy455;
-	goto yy267;
+	++YYCURSOR;
+#line 176 "../src/options/parse_opts.re"
+	{ opts.set_encoding(Enc::Type::UTF8, true);   goto opt; }
+#line 1979 "src/options/parse_opts.cc"
 yy402:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy456;
+	if (yych == 'o') goto yy457;
 	goto yy267;
 yy403:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy457;
+	if (yych == 'u') goto yy458;
 	goto yy267;
 yy404:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy458;
+	if (yych == 'i') goto yy459;
 	goto yy267;
 yy405:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy459;
+	if (yych == '-') goto yy460;
 	goto yy267;
 yy406:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy460;
-	if (yych == 'r') goto yy461;
-	goto yy267;
+	++YYCURSOR;
+#line 202 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--arch",             opt_arch); }
+#line 2000 "src/options/parse_opts.cc"
 yy407:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy462;
+	if (yych == 'e') goto yy461;
 	goto yy267;
 yy408:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy463;
+	if (yych == 'r') goto yy462;
 	goto yy267;
 yy409:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy464;
+	if (yych == 'a') goto yy463;
 	goto yy267;
 yy410:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy465;
+	if (yych == 'i') goto yy464;
+	if (yych == 'r') goto yy465;
 	goto yy267;
 yy411:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy466;
+	if (yych == 't') goto yy466;
 	goto yy267;
 yy412:
 	yych = *++YYCURSOR;
-	switch (yych) {
-		case 'a': goto yy467;
-		case 'c': goto yy468;
-		case 'd': goto yy469;
-		case 'i': goto yy470;
-		case 'n': goto yy471;
-		default: goto yy267;
-	}
+	if (yych == 't') goto yy467;
+	goto yy267;
 yy413:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy472;
+	if (yych == '-') goto yy468;
 	goto yy267;
 yy414:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy359;
+	if (yych == 'l') goto yy469;
 	goto yy267;
 yy415:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy473;
+	if (yych == 'i') goto yy470;
 	goto yy267;
 yy416:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy474;
-	goto yy267;
+	switch (yych) {
+		case 'a': goto yy471;
+		case 'c': goto yy472;
+		case 'd': goto yy473;
+		case 'i': goto yy474;
+		case 'n': goto yy475;
+		default: goto yy267;
+	}
 yy417:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy475;
-	goto yy267;
-yy418:
 	yych = *++YYCURSOR;
 	if (yych == '-') goto yy476;
 	goto yy267;
+yy418:
+	yych = *++YYCURSOR;
+	if (yych == 'c') goto yy362;
+	goto yy267;
 yy419:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy477;
+	if (yych == 'd') goto yy477;
 	goto yy267;
 yy420:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy478;
+	if (yych == '-') goto yy478;
 	goto yy267;
 yy421:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy479;
+	if (yych == 'i') goto yy479;
 	goto yy267;
 yy422:
-	++YYCURSOR;
-#line 141 "../src/options/parse_opts.re"
-	{ return usage(); }
-#line 2070 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == '-') goto yy480;
+	goto yy267;
 yy423:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy303;
-	if (yych == '-') goto yy480;
+	if (yych == 's') goto yy481;
 	goto yy267;
 yy424:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy481;
+	if (yych == 'l') goto yy482;
 	goto yy267;
 yy425:
-	++YYCURSOR;
-#line 201 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--lang",             opt_lang); }
-#line 2084 "src/options/parse_opts.cc"
-yy426:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy482;
+	if (yych == 'r') goto yy483;
 	goto yy267;
+yy426:
+	++YYCURSOR;
+#line 141 "../src/options/parse_opts.re"
+	{ return usage(); }
+#line 2088 "src/options/parse_opts.cc"
 yy427:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy483;
+	if (yych <= 0x00) goto yy304;
+	if (yych == '-') goto yy484;
 	goto yy267;
 yy428:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy484;
+	if (yych == 't') goto yy485;
 	goto yy267;
 yy429:
-	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy485;
-	goto yy267;
+	++YYCURSOR;
+#line 201 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--lang",             opt_lang); }
+#line 2102 "src/options/parse_opts.cc"
 yy430:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy486;
+	if (yych == 'o') goto yy486;
 	goto yy267;
 yy431:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy487;
+	if (yych == 'i') goto yy487;
 	goto yy267;
 yy432:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy488;
+	if (yych == 's') goto yy488;
 	goto yy267;
 yy433:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy489;
+	if (yych == 'd') goto yy489;
 	goto yy267;
 yy434:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy490;
+	if (yych == 'b') goto yy490;
 	goto yy267;
 yy435:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy491;
+	if (yych == 'n') goto yy491;
 	goto yy267;
 yy436:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy492;
+	if (yych == 'o') goto yy492;
 	goto yy267;
 yy437:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy493;
+	if (yych == 't') goto yy493;
 	goto yy267;
 yy438:
 	yych = *++YYCURSOR;
@@ -2135,98 +2137,98 @@ yy438:
 	goto yy267;
 yy439:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy495;
+	if (yych == 'r') goto yy495;
 	goto yy267;
 yy440:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy496;
+	if (yych == 't') goto yy496;
 	goto yy267;
 yy441:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy497;
+	if (yych == '-') goto yy497;
 	goto yy267;
 yy442:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy498;
+	if (yych == 's') goto yy498;
 	goto yy267;
 yy443:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy499;
+	if (yych == 'b') goto yy499;
 	goto yy267;
 yy444:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy500;
+	if (yych == 'e') goto yy500;
 	goto yy267;
 yy445:
 	yych = *++YYCURSOR;
-	if (yych == 'x') goto yy501;
+	if (yych == 't') goto yy501;
 	goto yy267;
 yy446:
-	++YYCURSOR;
-#line 168 "../src/options/parse_opts.re"
-	{ opts.set_tags(true);                    goto opt; }
-#line 2169 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy502;
+	goto yy267;
 yy447:
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy502;
+	if (yych == '-') goto yy503;
 	goto yy267;
 yy448:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy503;
+	if (yych == 'b') goto yy504;
 	goto yy267;
 yy449:
 	yych = *++YYCURSOR;
-	if (yych == '6') goto yy504;
+	if (yych == 'x') goto yy505;
 	goto yy267;
 yy450:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy398;
-	goto yy267;
+	++YYCURSOR;
+#line 168 "../src/options/parse_opts.re"
+	{ opts.set_tags(true);                    goto opt; }
+#line 2187 "src/options/parse_opts.cc"
 yy451:
-	++YYCURSOR;
-#line 175 "../src/options/parse_opts.re"
-	{ opts.set_encoding(Enc::Type::UTF16, true);  goto opt; }
-#line 2190 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'h') goto yy506;
+	goto yy267;
 yy452:
-	++YYCURSOR;
-#line 173 "../src/options/parse_opts.re"
-	{ opts.set_encoding(Enc::Type::UTF32, true);  goto opt; }
-#line 2195 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'd') goto yy507;
+	goto yy267;
 yy453:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy505;
+	if (yych == '6') goto yy508;
 	goto yy267;
 yy454:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy506;
+	if (yych <= 0x00) goto yy401;
 	goto yy267;
 yy455:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy507;
-	goto yy267;
+	++YYCURSOR;
+#line 175 "../src/options/parse_opts.re"
+	{ opts.set_encoding(Enc::Type::UTF16, true);  goto opt; }
+#line 2208 "src/options/parse_opts.cc"
 yy456:
-	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy508;
-	goto yy267;
+	++YYCURSOR;
+#line 173 "../src/options/parse_opts.re"
+	{ opts.set_encoding(Enc::Type::UTF32, true);  goto opt; }
+#line 2213 "src/options/parse_opts.cc"
 yy457:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy509;
+	if (yych == 's') goto yy509;
 	goto yy267;
 yy458:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy510;
+	if (yych == 'm') goto yy510;
 	goto yy267;
 yy459:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy511;
+	if (yych == 'o') goto yy511;
 	goto yy267;
 yy460:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy512;
+	if (yych == 'c') goto yy512;
 	goto yy267;
 yy461:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy513;
+	if (yych == 'c') goto yy513;
 	goto yy267;
 yy462:
 	yych = *++YYCURSOR;
@@ -2234,92 +2236,92 @@ yy462:
 	goto yy267;
 yy463:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy515;
+	if (yych == 'r') goto yy515;
 	goto yy267;
 yy464:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy516;
+	if (yych == 'n') goto yy516;
 	goto yy267;
 yy465:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy517;
+	if (yych == 'a') goto yy517;
 	goto yy267;
 yy466:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy518;
+	if (yych == 'e') goto yy518;
 	goto yy267;
 yy467:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy519;
+	if (yych == 'i') goto yy519;
 	goto yy267;
 yy468:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy520;
-	if (yych == 'l') goto yy521;
+	if (yych == 'o') goto yy520;
 	goto yy267;
 yy469:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy522;
+	if (yych == 'e') goto yy521;
 	goto yy267;
 yy470:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy523;
+	if (yych == 'n') goto yy522;
 	goto yy267;
 yy471:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy524;
+	if (yych == 'd') goto yy523;
 	goto yy267;
 yy472:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy525;
+	if (yych == 'f') goto yy524;
+	if (yych == 'l') goto yy525;
 	goto yy267;
 yy473:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy526;
+	if (yych == 'f') goto yy526;
 	goto yy267;
 yy474:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy527;
+	if (yych == 'n') goto yy527;
 	goto yy267;
 yy475:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy528;
+	if (yych == 'f') goto yy528;
 	goto yy267;
 yy476:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy529;
+	if (yych == 's') goto yy529;
 	goto yy267;
 yy477:
 	yych = *++YYCURSOR;
-	if (yych == 'y') goto yy530;
+	if (yych == 'o') goto yy530;
 	goto yy267;
 yy478:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy531;
+	if (yych == 'c') goto yy531;
 	goto yy267;
 yy479:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy532;
+	if (yych == 'n') goto yy532;
 	goto yy267;
 yy480:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy533;
+	if (yych == 't') goto yy533;
 	goto yy267;
 yy481:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy534;
+	if (yych == 'y') goto yy534;
 	goto yy267;
 yy482:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy535;
+	if (yych == 'a') goto yy535;
 	goto yy267;
 yy483:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy536;
+	if (yych <= 0x00) goto yy536;
 	goto yy267;
 yy484:
 	yych = *++YYCURSOR;
-	if (yych == 'w') goto yy537;
+	if (yych == 'e') goto yy537;
 	goto yy267;
 yy485:
 	yych = *++YYCURSOR;
@@ -2327,380 +2329,380 @@ yy485:
 	goto yy267;
 yy486:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy539;
+	if (yych == 's') goto yy539;
 	goto yy267;
 yy487:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy540;
+	if (yych == 'o') goto yy540;
 	goto yy267;
 yy488:
 	yych = *++YYCURSOR;
-	if (yych == 'k') goto yy541;
+	if (yych == 'w') goto yy541;
 	goto yy267;
 yy489:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy542;
+	if (yych == '-') goto yy542;
 	goto yy267;
 yy490:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy543;
+	if (yych == 'u') goto yy543;
 	goto yy267;
 yy491:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy544;
+	if (yych == 'e') goto yy544;
 	goto yy267;
 yy492:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy545;
+	if (yych == 'k') goto yy545;
 	goto yy267;
 yy493:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy546;
-	if (yych == 'p') goto yy547;
+	if (yych == 'i') goto yy546;
 	goto yy267;
 yy494:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy548;
+	if (yych == 'a') goto yy547;
 	goto yy267;
 yy495:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy549;
+	if (yych == 's') goto yy548;
 	goto yy267;
 yy496:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy550;
+	if (yych <= 0x00) goto yy549;
 	goto yy267;
 yy497:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy551;
+	if (yych == 'c') goto yy550;
+	if (yych == 'p') goto yy551;
 	goto yy267;
 yy498:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy552;
+	if (yych == 'i') goto yy552;
 	goto yy267;
 yy499:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy553;
+	if (yych == 'l') goto yy553;
 	goto yy267;
 yy500:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy554;
+	if (yych == '-') goto yy554;
 	goto yy267;
 yy501:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy555;
+	if (yych == 'o') goto yy555;
 	goto yy267;
 yy502:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy556;
+	if (yych <= 0x00) goto yy556;
 	goto yy267;
 yy503:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy557;
+	if (yych == 'c') goto yy557;
 	goto yy267;
 yy504:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy451;
+	if (yych == 'l') goto yy558;
 	goto yy267;
 yy505:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy558;
+	if (yych <= 0x00) goto yy559;
 	goto yy267;
 yy506:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy559;
+	if (yych == 'e') goto yy560;
 	goto yy267;
 yy507:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy560;
+	if (yych == 'e') goto yy561;
 	goto yy267;
 yy508:
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy561;
+	if (yych <= 0x00) goto yy455;
 	goto yy267;
 yy509:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy562;
+	if (yych == 'e') goto yy562;
 	goto yy267;
 yy510:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy563;
+	if (yych <= 0x00) goto yy563;
 	goto yy267;
 yy511:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy564;
+	if (yych == 'n') goto yy564;
 	goto yy267;
 yy512:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy565;
-	if (yych == 'v') goto yy566;
+	if (yych == 'h') goto yy565;
 	goto yy267;
 yy513:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy567;
+	if (yych == 't') goto yy566;
 	goto yy267;
 yy514:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy568;
+	if (yych == 's') goto yy567;
 	goto yy267;
 yy515:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy569;
+	if (yych == 's') goto yy568;
 	goto yy267;
 yy516:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy570;
+	if (yych == 's') goto yy569;
+	if (yych == 'v') goto yy570;
 	goto yy267;
 yy517:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy571;
+	if (yych == 'n') goto yy571;
 	goto yy267;
 yy518:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy572;
+	if (yych == 'd') goto yy572;
 	goto yy267;
 yy519:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy573;
+	if (yych == 'o') goto yy573;
 	goto yy267;
 yy520:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy574;
+	if (yych == 'u') goto yy574;
 	goto yy267;
 yy521:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy575;
+	if (yych <= 0x00) goto yy575;
 	goto yy267;
 yy522:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy576;
+	if (yych == 'i') goto yy576;
 	goto yy267;
 yy523:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy577;
+	if (yych == 'f') goto yy577;
 	goto yy267;
 yy524:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy578;
+	if (yych == 'g') goto yy578;
 	goto yy267;
 yy525:
 	yych = *++YYCURSOR;
-	if (yych == 'k') goto yy579;
+	if (yych == 'o') goto yy579;
 	goto yy267;
 yy526:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy580;
+	if (yych == 'a') goto yy580;
 	goto yy267;
 yy527:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy581;
+	if (yych == 't') goto yy581;
 	goto yy267;
 yy528:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy582;
+	if (yych == 'a') goto yy582;
 	goto yy267;
 yy529:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy583;
+	if (yych == 'k') goto yy583;
 	goto yy267;
 yy530:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy584;
+	if (yych == 't') goto yy584;
 	goto yy267;
 yy531:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy585;
+	if (yych == 'l') goto yy585;
 	goto yy267;
 yy532:
-	++YYCURSOR;
-#line 203 "../src/options/parse_opts.re"
-	{ NEXT_ARG("-t, --header, --type-header", opt_header); }
-#line 2519 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'g') goto yy586;
+	goto yy267;
 yy533:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy586;
+	if (yych == 'a') goto yy587;
 	goto yy267;
 yy534:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy587;
+	if (yych == 'n') goto yy588;
 	goto yy267;
 yy535:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy588;
+	if (yych == 'b') goto yy589;
 	goto yy267;
 yy536:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy589;
-	goto yy267;
+	++YYCURSOR;
+#line 204 "../src/options/parse_opts.re"
+	{ NEXT_ARG("-t, --header, --type-header", opt_header); }
+#line 2537 "src/options/parse_opts.cc"
 yy537:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy590;
+	if (yych == 'n') goto yy590;
 	goto yy267;
 yy538:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy591;
+	if (yych == 'c') goto yy591;
 	goto yy267;
 yy539:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy592;
+	if (yych == 't') goto yy592;
 	goto yy267;
 yy540:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy593;
+	if (yych == 'n') goto yy593;
 	goto yy267;
 yy541:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy594;
+	if (yych == 'i') goto yy594;
 	goto yy267;
 yy542:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy595;
+	if (yych == 'i') goto yy595;
 	goto yy267;
 yy543:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy596;
+	if (yych == 'g') goto yy596;
 	goto yy267;
 yy544:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy597;
+	if (yych == 'r') goto yy597;
 	goto yy267;
 yy545:
-	++YYCURSOR;
-#line 202 "../src/options/parse_opts.re"
-	{ NEXT_ARG("-o, --output",       opt_output); }
-#line 2572 "src/options/parse_opts.cc"
-yy546:
 	yych = *++YYCURSOR;
 	if (yych == 'a') goto yy598;
-	if (yych == 'l') goto yy599;
+	goto yy267;
+yy546:
+	yych = *++YYCURSOR;
+	if (yych == 'm') goto yy599;
 	goto yy267;
 yy547:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy600;
+	if (yych == 'f') goto yy600;
 	goto yy267;
 yy548:
 	yych = *++YYCURSOR;
-	if (yych == 'v') goto yy601;
+	if (yych == 'i') goto yy601;
 	goto yy267;
 yy549:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy602;
-	goto yy267;
+	++YYCURSOR;
+#line 203 "../src/options/parse_opts.re"
+	{ NEXT_ARG("-o, --output",       opt_output); }
+#line 2590 "src/options/parse_opts.cc"
 yy550:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy603;
+	if (yych == 'a') goto yy602;
+	if (yych == 'l') goto yy603;
 	goto yy267;
 yy551:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy604;
+	if (yych == 'r') goto yy604;
 	goto yy267;
 yy552:
-	++YYCURSOR;
-#line 225 "../src/options/parse_opts.re"
-	{ RET_FAIL(error("staDFA algorithm was deprecated and removed")); }
-#line 2602 "src/options/parse_opts.cc"
-yy553:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy605;
+	if (yych == 'v') goto yy605;
 	goto yy267;
-yy554:
+yy553:
 	yych = *++YYCURSOR;
 	if (yych == 'e') goto yy606;
 	goto yy267;
-yy555:
-	++YYCURSOR;
-#line 205 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--syntax",           opt_syntax); }
-#line 2615 "src/options/parse_opts.cc"
-yy556:
+yy554:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy322;
+	if (yych == 'p') goto yy607;
 	goto yy267;
+yy555:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy608;
+	goto yy267;
+yy556:
+	++YYCURSOR;
+#line 226 "../src/options/parse_opts.re"
+	{ RET_FAIL(error("staDFA algorithm was deprecated and removed")); }
+#line 2620 "src/options/parse_opts.cc"
 yy557:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy452;
+	if (yych == 'o') goto yy609;
 	goto yy267;
 yy558:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy607;
+	if (yych == 'e') goto yy610;
 	goto yy267;
 yy559:
 	++YYCURSOR;
-#line 143 "../src/options/parse_opts.re"
-	{ return vernum(); }
-#line 2632 "src/options/parse_opts.cc"
+#line 206 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--syntax",           opt_syntax); }
+#line 2633 "src/options/parse_opts.cc"
 yy560:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy608;
+	if (yych == 'a') goto yy324;
 	goto yy267;
 yy561:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy609;
+	if (yych <= 0x00) goto yy456;
 	goto yy267;
 yy562:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy610;
-	goto yy267;
-yy563:
-	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy611;
 	goto yy267;
+yy563:
+	++YYCURSOR;
+#line 143 "../src/options/parse_opts.re"
+	{ return vernum(); }
+#line 2650 "src/options/parse_opts.cc"
 yy564:
 	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy612;
 	goto yy267;
 yy565:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy613;
+	if (yych == 'a') goto yy613;
 	goto yy267;
 yy566:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy614;
+	if (yych == 'o') goto yy614;
 	goto yy267;
 yy567:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy615;
+	if (yych <= 0x00) goto yy615;
 	goto yy267;
 yy568:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy616;
+	if (yych <= 0x00) goto yy616;
 	goto yy267;
 yy569:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy617;
+	if (yych == 'e') goto yy617;
 	goto yy267;
 yy570:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy618;
+	if (yych == 'e') goto yy618;
 	goto yy267;
 yy571:
-	++YYCURSOR;
-#line 204 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--depfile",          opt_depfile); }
-#line 2681 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'g') goto yy619;
+	goto yy267;
 yy572:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy619;
+	if (yych == '-') goto yy620;
 	goto yy267;
 yy573:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy620;
+	if (yych == 'n') goto yy621;
 	goto yy267;
 yy574:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy621;
+	if (yych == 't') goto yy622;
 	goto yy267;
 yy575:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy622;
-	goto yy267;
+	++YYCURSOR;
+#line 205 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--depfile",          opt_depfile); }
+#line 2699 "src/options/parse_opts.cc"
 yy576:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy623;
+	if (yych == 'm') goto yy623;
 	goto yy267;
 yy577:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy624;
+	if (yych == 'a') goto yy624;
 	goto yy267;
 yy578:
 	yych = *++YYCURSOR;
@@ -2708,55 +2710,55 @@ yy578:
 	goto yy267;
 yy579:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy626;
+	if (yych == 's') goto yy626;
 	goto yy267;
 yy580:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy627;
+	if (yych == '-') goto yy627;
 	goto yy267;
 yy581:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy628;
+	if (yych == 'e') goto yy628;
 	goto yy267;
 yy582:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy629;
+	if (yych <= 0x00) goto yy629;
 	goto yy267;
 yy583:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy630;
+	if (yych == 'i') goto yy630;
 	goto yy267;
 yy584:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy631;
+	if (yych <= 0x00) goto yy631;
 	goto yy267;
 yy585:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy632;
+	if (yych == 'a') goto yy632;
 	goto yy267;
 yy586:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy633;
+	if (yych == '-') goto yy633;
 	goto yy267;
 yy587:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy634;
+	if (yych == 'g') goto yy634;
 	goto yy267;
 yy588:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy635;
+	if (yych == 't') goto yy635;
 	goto yy267;
 yy589:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy636;
+	if (yych == 'e') goto yy636;
 	goto yy267;
 yy590:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy637;
+	if (yych == 'c') goto yy637;
 	goto yy267;
 yy591:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy638;
+	if (yych == 'a') goto yy638;
 	goto yy267;
 yy592:
 	yych = *++YYCURSOR;
@@ -2764,31 +2766,31 @@ yy592:
 	goto yy267;
 yy593:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy640;
+	if (yych == '-') goto yy640;
 	goto yy267;
 yy594:
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy641;
+	if (yych == 't') goto yy641;
 	goto yy267;
 yy595:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy642;
+	if (yych == 'f') goto yy642;
 	goto yy267;
 yy596:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy643;
+	if (yych == '-') goto yy643;
 	goto yy267;
 yy597:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy644;
+	if (yych == 'a') goto yy644;
 	goto yy267;
 yy598:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy645;
+	if (yych == 'h') goto yy645;
 	goto yy267;
 yy599:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy646;
+	if (yych == 'i') goto yy646;
 	goto yy267;
 yy600:
 	yych = *++YYCURSOR;
@@ -2796,47 +2798,63 @@ yy600:
 	goto yy267;
 yy601:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy648;
+	if (yych == 'o') goto yy648;
 	goto yy267;
 yy602:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy649;
+	if (yych == 'p') goto yy649;
 	goto yy267;
 yy603:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy650;
+	if (yych == 'o') goto yy650;
 	goto yy267;
 yy604:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy651;
+	if (yych == 'e') goto yy651;
 	goto yy267;
 yy605:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy308;
+	if (yych == 'e') goto yy652;
 	goto yy267;
 yy606:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy652;
+	if (yych <= 0x00) goto yy653;
 	goto yy267;
 yy607:
-	++YYCURSOR;
-#line 149 "../src/options/parse_opts.re"
-	{ global.set_verbose(true);            goto opt; }
-#line 2826 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy654;
+	goto yy267;
 yy608:
-	++YYCURSOR;
-#line 142 "../src/options/parse_opts.re"
-	{ return version(); }
-#line 2831 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy655;
+	goto yy267;
 yy609:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy653;
+	if (yych == 'n') goto yy310;
 	goto yy267;
 yy610:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy654;
+	if (yych == '-') goto yy656;
 	goto yy267;
 yy611:
+	++YYCURSOR;
+#line 149 "../src/options/parse_opts.re"
+	{ global.set_verbose(true);            goto opt; }
+#line 2844 "src/options/parse_opts.cc"
+yy612:
+	++YYCURSOR;
+#line 142 "../src/options/parse_opts.re"
+	{ return version(); }
+#line 2849 "src/options/parse_opts.cc"
+yy613:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy657;
+	goto yy267;
+yy614:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy658;
+	goto yy267;
+yy615:
 	++YYCURSOR;
 #line 178 "../src/options/parse_opts.re"
 	{
@@ -2844,8 +2862,8 @@ yy611:
         opts.set_captures_array(true);
         goto opt;
     }
-#line 2848 "src/options/parse_opts.cc"
-yy612:
+#line 2866 "src/options/parse_opts.cc"
+yy616:
 	++YYCURSOR;
 #line 189 "../src/options/parse_opts.re"
 	{
@@ -2853,193 +2871,177 @@ yy612:
         opts.set_captures_array(false);
         goto opt;
     }
-#line 2857 "src/options/parse_opts.cc"
-yy613:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy655;
-	goto yy267;
-yy614:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy656;
-	goto yy267;
-yy615:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy657;
-	goto yy267;
-yy616:
-	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy658;
-	if (yych == 'g') goto yy659;
-	goto yy267;
+#line 2875 "src/options/parse_opts.cc"
 yy617:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy660;
+	if (yych == 'n') goto yy659;
 	goto yy267;
 yy618:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy661;
+	if (yych == 'r') goto yy660;
 	goto yy267;
 yy619:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy662;
+	if (yych == 'e') goto yy661;
 	goto yy267;
 yy620:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy663;
+	if (yych == 'c') goto yy662;
+	if (yych == 'g') goto yy663;
 	goto yy267;
 yy621:
-	++YYCURSOR;
-#line 235 "../src/options/parse_opts.re"
-	{ global.set_dump_cfg(true);           goto opt; }
-#line 2895 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy664;
+	goto yy267;
 yy622:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy664;
+	if (yych == 'p') goto yy665;
 	goto yy267;
 yy623:
 	yych = *++YYCURSOR;
-	switch (yych) {
-		case 'd': goto yy665;
-		case 'm': goto yy666;
-		case 'r': goto yy667;
-		case 't': goto yy668;
-		default: goto yy267;
-	}
+	if (yych == 'i') goto yy666;
+	goto yy267;
 yy624:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy669;
+	if (yych <= 0x00) goto yy667;
 	goto yy267;
 yy625:
 	++YYCURSOR;
-#line 228 "../src/options/parse_opts.re"
-	{ global.set_dump_nfa(true);           goto opt; }
-#line 2917 "src/options/parse_opts.cc"
+#line 236 "../src/options/parse_opts.re"
+	{ global.set_dump_cfg(true);           goto opt; }
+#line 2913 "src/options/parse_opts.cc"
 yy626:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy670;
+	if (yych == 'u') goto yy668;
 	goto yy267;
 yy627:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'd': goto yy669;
+		case 'm': goto yy670;
+		case 'r': goto yy671;
+		case 't': goto yy672;
+		default: goto yy267;
+	}
+yy628:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy673;
+	goto yy267;
+yy629:
+	++YYCURSOR;
+#line 229 "../src/options/parse_opts.re"
+	{ global.set_dump_nfa(true);           goto opt; }
+#line 2935 "src/options/parse_opts.cc"
+yy630:
+	yych = *++YYCURSOR;
+	if (yych == 'p') goto yy674;
+	goto yy267;
+yy631:
 	++YYCURSOR;
 #line 146 "../src/options/parse_opts.re"
 	{ global.set_target(Target::DOT);      goto opt; }
-#line 2926 "src/options/parse_opts.cc"
-yy628:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy671;
-	goto yy267;
-yy629:
-	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy672;
-	goto yy267;
-yy630:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy673;
-	goto yy267;
-yy631:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy674;
-	goto yy267;
+#line 2944 "src/options/parse_opts.cc"
 yy632:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy675;
+	if (yych == 's') goto yy675;
 	goto yy267;
 yy633:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy676;
+	if (yych == 'p') goto yy676;
 	goto yy267;
 yy634:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy677;
+	if (yych == 's') goto yy677;
 	goto yy267;
 yy635:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy678;
+	if (yych == 'a') goto yy678;
 	goto yy267;
 yy636:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy679;
+	if (yych == 'l') goto yy679;
 	goto yy267;
 yy637:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy680;
+	if (yych == 'o') goto yy680;
 	goto yy267;
 yy638:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy681;
+	if (yych == 'p') goto yy681;
 	goto yy267;
 yy639:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy682;
+	if (yych == 'c') goto yy682;
 	goto yy267;
 yy640:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy683;
+	if (yych == 'f') goto yy683;
 	goto yy267;
 yy641:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy684;
+	if (yych == 'c') goto yy684;
 	goto yy267;
 yy642:
 	yych = *++YYCURSOR;
-	if (yych == 'z') goto yy685;
+	if (yych == 's') goto yy685;
 	goto yy267;
 yy643:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy686;
+	if (yych == 'i') goto yy686;
 	goto yy267;
 yy644:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy687;
+	if (yych == 't') goto yy687;
 	goto yy267;
 yy645:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy688;
+	if (yych == 'e') goto yy688;
 	goto yy267;
 yy646:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy689;
+	if (yych == 'z') goto yy689;
 	goto yy267;
 yy647:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy690;
+	if (yych <= 0x00) goto yy690;
 	goto yy267;
 yy648:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy691;
+	if (yych == 'n') goto yy691;
 	goto yy267;
 yy649:
-	++YYCURSOR;
-#line 214 "../src/options/parse_opts.re"
-	{ goto opt; }
-#line 3015 "src/options/parse_opts.cc"
-yy650:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy692;
+	if (yych == 't') goto yy692;
 	goto yy267;
-yy651:
-	++YYCURSOR;
-#line 153 "../src/options/parse_opts.re"
-	{ global.set_target(Target::SKELETON); goto opt; }
-#line 3024 "src/options/parse_opts.cc"
-yy652:
+yy650:
 	yych = *++YYCURSOR;
 	if (yych == 's') goto yy693;
 	goto yy267;
+yy651:
+	yych = *++YYCURSOR;
+	if (yych == 'c') goto yy694;
+	goto yy267;
+yy652:
+	yych = *++YYCURSOR;
+	if (yych == '-') goto yy695;
+	goto yy267;
 yy653:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy694;
-	goto yy267;
+	++YYCURSOR;
+#line 215 "../src/options/parse_opts.re"
+	{ goto opt; }
+#line 3033 "src/options/parse_opts.cc"
 yy654:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy695;
-	goto yy267;
-yy655:
 	yych = *++YYCURSOR;
 	if (yych == 's') goto yy696;
 	goto yy267;
+yy655:
+	++YYCURSOR;
+#line 153 "../src/options/parse_opts.re"
+	{ global.set_target(Target::SKELETON); goto opt; }
+#line 3042 "src/options/parse_opts.cc"
 yy656:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy697;
+	if (yych == 's') goto yy697;
 	goto yy267;
 yy657:
 	yych = *++YYCURSOR;
@@ -3047,364 +3049,364 @@ yy657:
 	goto yy267;
 yy658:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy699;
+	if (yych == 's') goto yy699;
 	goto yy267;
 yy659:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy700;
+	if (yych == 's') goto yy700;
 	goto yy267;
 yy660:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy701;
+	if (yych == 't') goto yy701;
 	goto yy267;
 yy661:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy702;
+	if (yych == 's') goto yy702;
 	goto yy267;
 yy662:
 	yych = *++YYCURSOR;
-	if (yych == 'z') goto yy703;
+	if (yych == 'o') goto yy703;
 	goto yy267;
 yy663:
-	++YYCURSOR;
-#line 234 "../src/options/parse_opts.re"
-	{ global.set_dump_adfa(true);          goto opt; }
-#line 3073 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy704;
+	goto yy267;
 yy664:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy704;
+	if (yych <= 0x00) goto yy705;
 	goto yy267;
 yy665:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy705;
+	if (yych == 'u') goto yy706;
 	goto yy267;
 yy666:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy706;
+	if (yych == 'z') goto yy707;
 	goto yy267;
 yy667:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy707;
-	goto yy267;
+	++YYCURSOR;
+#line 235 "../src/options/parse_opts.re"
+	{ global.set_dump_adfa(true);          goto opt; }
+#line 3091 "src/options/parse_opts.cc"
 yy668:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy708;
-	if (yych == 'r') goto yy709;
+	if (yych == 'r') goto yy708;
 	goto yy267;
 yy669:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy710;
+	if (yych == 'e') goto yy709;
 	goto yy267;
 yy670:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy711;
+	if (yych == 'i') goto yy710;
 	goto yy267;
 yy671:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy712;
+	if (yych == 'a') goto yy711;
 	goto yy267;
 yy672:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy713;
+	if (yych == 'a') goto yy712;
+	if (yych == 'r') goto yy713;
 	goto yy267;
 yy673:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy714;
+	if (yych == 'f') goto yy714;
 	goto yy267;
 yy674:
 	yych = *++YYCURSOR;
-	if (yych == 'x') goto yy715;
+	if (yych <= 0x00) goto yy715;
 	goto yy267;
 yy675:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy716;
+	if (yych == 's') goto yy716;
 	goto yy267;
 yy676:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy717;
+	if (yych == 'o') goto yy717;
 	goto yy267;
 yy677:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy718;
+	if (yych <= 0x00) goto yy718;
 	goto yy267;
 yy678:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy719;
+	if (yych == 'x') goto yy719;
 	goto yy267;
 yy679:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy720;
+	if (yych <= 0x00) goto yy720;
 	goto yy267;
 yy680:
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy721;
+	if (yych == 'd') goto yy721;
 	goto yy267;
 yy681:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy722;
+	if (yych == 't') goto yy722;
 	goto yy267;
 yy682:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy723;
+	if (yych == 'a') goto yy723;
 	goto yy267;
 yy683:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy724;
+	if (yych == 'o') goto yy724;
 	goto yy267;
 yy684:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy725;
+	if (yych == 'h') goto yy725;
 	goto yy267;
 yy685:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy726;
+	if (yych <= 0x00) goto yy726;
 	goto yy267;
 yy686:
-	++YYCURSOR;
-#line 169 "../src/options/parse_opts.re"
-	{ opts.set_unsafe(false);                 goto opt; }
-#line 3167 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy727;
+	goto yy267;
 yy687:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy727;
+	if (yych == 'i') goto yy728;
 	goto yy267;
 yy688:
 	yych = *++YYCURSOR;
-	if (yych <= 't') goto yy267;
-	if (yych <= 'u') goto yy728;
-	if (yych <= 'v') goto yy729;
+	if (yych == 'a') goto yy729;
 	goto yy267;
 yy689:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy730;
+	if (yych == 'e') goto yy730;
 	goto yy267;
 yy690:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy731;
-	goto yy267;
+	++YYCURSOR;
+#line 169 "../src/options/parse_opts.re"
+	{ opts.set_unsafe(false);                 goto opt; }
+#line 3185 "src/options/parse_opts.cc"
 yy691:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy732;
+	if (yych <= 0x00) goto yy731;
 	goto yy267;
 yy692:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy733;
+	if (yych <= 't') goto yy267;
+	if (yych <= 'u') goto yy732;
+	if (yych <= 'v') goto yy733;
 	goto yy267;
 yy693:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy734;
+	if (yych == 'u') goto yy734;
 	goto yy267;
 yy694:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy393;
+	if (yych == 't') goto yy735;
 	goto yy267;
 yy695:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy735;
+	if (yych == 'f') goto yy736;
 	goto yy267;
 yy696:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy736;
+	if (yych == 's') goto yy737;
 	goto yy267;
 yy697:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy737;
+	if (yych == 't') goto yy738;
 	goto yy267;
 yy698:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy738;
+	if (yych <= 0x00) goto yy396;
 	goto yy267;
 yy699:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy739;
+	if (yych <= 0x00) goto yy739;
 	goto yy267;
 yy700:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy740;
+	if (yych == 'i') goto yy740;
 	goto yy267;
 yy701:
-	++YYCURSOR;
-#line 145 "../src/options/parse_opts.re"
-	{ global.set_start_conditions(true);   goto opt; }
-#line 3230 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy741;
+	goto yy267;
 yy702:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy741;
+	if (yych <= 0x00) goto yy742;
 	goto yy267;
 yy703:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy742;
+	if (yych == 'n') goto yy743;
 	goto yy267;
 yy704:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy743;
-	goto yy267;
-yy705:
-	yych = *++YYCURSOR;
 	if (yych == 't') goto yy744;
 	goto yy267;
+yy705:
+	++YYCURSOR;
+#line 145 "../src/options/parse_opts.re"
+	{ global.set_start_conditions(true);   goto opt; }
+#line 3248 "src/options/parse_opts.cc"
 yy706:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy745;
+	if (yych == 't') goto yy745;
 	goto yy267;
 yy707:
 	yych = *++YYCURSOR;
-	if (yych == 'w') goto yy746;
+	if (yych == 'a') goto yy746;
 	goto yy267;
 yy708:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy747;
+	if (yych == 'e') goto yy747;
 	goto yy267;
 yy709:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy748;
+	if (yych == 't') goto yy748;
 	goto yy267;
 yy710:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy749;
+	if (yych == 'n') goto yy749;
 	goto yy267;
 yy711:
-	++YYCURSOR;
-#line 154 "../src/options/parse_opts.re"
-	{ global.set_eager_skip(true);         goto opt; }
-#line 3271 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'w') goto yy750;
+	goto yy267;
 yy712:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy750;
+	if (yych == 'g') goto yy751;
 	goto yy267;
 yy713:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy751;
+	if (yych == 'e') goto yy752;
 	goto yy267;
 yy714:
-	++YYCURSOR;
-#line 219 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--fixed-tags",       opt_fixed_tags); }
-#line 3284 "src/options/parse_opts.cc"
-yy715:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy752;
+	if (yych <= 0x00) goto yy753;
 	goto yy267;
-yy716:
+yy715:
 	++YYCURSOR;
-#line 155 "../src/options/parse_opts.re"
-	{ global.set_code_model(CodeModel::GOTO_LABEL);  goto opt; }
-#line 3293 "src/options/parse_opts.cc"
+#line 154 "../src/options/parse_opts.re"
+	{ global.set_eager_skip(true);         goto opt; }
+#line 3289 "src/options/parse_opts.cc"
+yy716:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy754;
+	goto yy267;
 yy717:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy753;
+	if (yych == 'l') goto yy755;
 	goto yy267;
 yy718:
-	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy754;
-	goto yy267;
+	++YYCURSOR;
+#line 220 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--fixed-tags",       opt_fixed_tags); }
+#line 3302 "src/options/parse_opts.cc"
 yy719:
-	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy305;
-	goto yy267;
-yy720:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy755;
-	goto yy267;
-yy721:
 	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy756;
 	goto yy267;
-yy722:
+yy720:
 	++YYCURSOR;
-#line 165 "../src/options/parse_opts.re"
-	{ opts.set_nested_ifs(true);              goto opt; }
-#line 3318 "src/options/parse_opts.cc"
+#line 155 "../src/options/parse_opts.re"
+	{ global.set_code_model(CodeModel::GOTO_LABEL);  goto opt; }
+#line 3311 "src/options/parse_opts.cc"
+yy721:
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy757;
+	goto yy267;
+yy722:
+	yych = *++YYCURSOR;
+	if (yych == 'u') goto yy758;
+	goto yy267;
 yy723:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy757;
+	if (yych == 'p') goto yy307;
 	goto yy267;
 yy724:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy758;
+	if (yych == 'r') goto yy759;
 	goto yy267;
 yy725:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy759;
+	if (yych <= 0x00) goto yy760;
 	goto yy267;
 yy726:
-	yych = *++YYCURSOR;
-	if (yych == '-') goto yy760;
-	goto yy267;
-yy727:
 	++YYCURSOR;
-#line 152 "../src/options/parse_opts.re"
-	{ global.set_version(false);           goto opt; }
-#line 3339 "src/options/parse_opts.cc"
+#line 165 "../src/options/parse_opts.re"
+	{ opts.set_nested_ifs(true);              goto opt; }
+#line 3336 "src/options/parse_opts.cc"
+yy727:
+	yych = *++YYCURSOR;
+	if (yych == 'f') goto yy761;
+	goto yy267;
 yy728:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy761;
+	if (yych == 'o') goto yy762;
 	goto yy267;
 yy729:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy762;
+	if (yych == 'd') goto yy763;
 	goto yy267;
 yy730:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy763;
+	if (yych == '-') goto yy764;
 	goto yy267;
 yy731:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy764;
-	goto yy267;
+	++YYCURSOR;
+#line 152 "../src/options/parse_opts.re"
+	{ global.set_version(false);           goto opt; }
+#line 3357 "src/options/parse_opts.cc"
 yy732:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy765;
+	if (yych == 'r') goto yy765;
 	goto yy267;
 yy733:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy766;
+	if (yych == 'a') goto yy766;
 	goto yy267;
 yy734:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy767;
+	if (yych == 'r') goto yy767;
 	goto yy267;
 yy735:
-	++YYCURSOR;
-#line 160 "../src/options/parse_opts.re"
-	{ opts.set_bitmaps(true);                 goto opt; }
-#line 3372 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy768;
+	goto yy267;
 yy736:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy768;
+	if (yych == 'u') goto yy769;
 	goto yy267;
 yy737:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy769;
+	if (yych <= 0x00) goto yy770;
 	goto yy267;
 yy738:
-	++YYCURSOR;
-#line 162 "../src/options/parse_opts.re"
-	{ opts.set_case_ranges(true);             goto opt; }
-#line 3385 "src/options/parse_opts.cc"
-yy739:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy770;
+	if (yych == 'a') goto yy771;
 	goto yy267;
+yy739:
+	++YYCURSOR;
+#line 160 "../src/options/parse_opts.re"
+	{ opts.set_bitmaps(true);                 goto opt; }
+#line 3390 "src/options/parse_opts.cc"
 yy740:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy771;
+	if (yych == 't') goto yy772;
 	goto yy267;
 yy741:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy772;
+	if (yych == 'd') goto yy773;
 	goto yy267;
 yy742:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy773;
-	goto yy267;
+	++YYCURSOR;
+#line 162 "../src/options/parse_opts.re"
+	{ opts.set_case_ranges(true);             goto opt; }
+#line 3403 "src/options/parse_opts.cc"
 yy743:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy774;
+	if (yych == 't') goto yy774;
 	goto yy267;
 yy744:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy775;
+	if (yych == 'o') goto yy775;
 	goto yy267;
 yy745:
 	yych = *++YYCURSOR;
@@ -3412,350 +3414,366 @@ yy745:
 	goto yy267;
 yy746:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy777;
+	if (yych == 't') goto yy777;
 	goto yy267;
 yy747:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy778;
+	if (yych == '-') goto yy778;
 	goto yy267;
 yy748:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy779;
+	if (yych <= 0x00) goto yy779;
 	goto yy267;
 yy749:
-	++YYCURSOR;
-#line 236 "../src/options/parse_opts.re"
-	{ global.set_dump_interf(true);        goto opt; }
-#line 3430 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy780;
+	goto yy267;
 yy750:
-	++YYCURSOR;
-#line 208 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--empty-class",      opt_empty_class); }
-#line 3435 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy781;
+	goto yy267;
 yy751:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy780;
+	if (yych == 'o') goto yy782;
 	goto yy267;
 yy752:
-	++YYCURSOR;
-#line 148 "../src/options/parse_opts.re"
-	{ global.set_flex_syntax(true);        goto opt; }
-#line 3444 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy783;
+	goto yy267;
 yy753:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy781;
-	goto yy267;
+	++YYCURSOR;
+#line 237 "../src/options/parse_opts.re"
+	{ global.set_dump_interf(true);        goto opt; }
+#line 3448 "src/options/parse_opts.cc"
 yy754:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy782;
-	goto yy267;
+	++YYCURSOR;
+#line 209 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--empty-class",      opt_empty_class); }
+#line 3453 "src/options/parse_opts.cc"
 yy755:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy783;
+	if (yych == 'i') goto yy784;
 	goto yy267;
 yy756:
 	++YYCURSOR;
-#line 156 "../src/options/parse_opts.re"
-	{ global.set_code_model(CodeModel::LOOP_SWITCH); goto opt; }
-#line 3461 "src/options/parse_opts.cc"
+#line 148 "../src/options/parse_opts.re"
+	{ global.set_flex_syntax(true);        goto opt; }
+#line 3462 "src/options/parse_opts.cc"
 yy757:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy784;
-	goto yy267;
-yy758:
 	yych = *++YYCURSOR;
 	if (yych == 'n') goto yy785;
 	goto yy267;
+yy758:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy786;
+	goto yy267;
 yy759:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy786;
+	if (yych == 'm') goto yy787;
 	goto yy267;
 yy760:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy787;
-	goto yy267;
+	++YYCURSOR;
+#line 156 "../src/options/parse_opts.re"
+	{ global.set_code_model(CodeModel::LOOP_SWITCH); goto opt; }
+#line 3479 "src/options/parse_opts.cc"
 yy761:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy788;
+	if (yych == 'o') goto yy788;
 	goto yy267;
 yy762:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy789;
+	if (yych == 'n') goto yy789;
 	goto yy267;
 yy763:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy790;
+	if (yych <= 0x00) goto yy790;
 	goto yy267;
 yy764:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy791;
+	if (yych == 't') goto yy791;
 	goto yy267;
 yy765:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy792;
+	if (yych == 'e') goto yy792;
 	goto yy267;
 yy766:
-	++YYCURSOR;
-#line 213 "../src/options/parse_opts.re"
-	{ goto opt; }
-#line 3502 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy793;
+	goto yy267;
 yy767:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy793;
+	if (yych == 'e') goto yy794;
 	goto yy267;
 yy768:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy794;
+	if (yych == 'b') goto yy795;
 	goto yy267;
 yy769:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy795;
+	if (yych == 'n') goto yy796;
 	goto yy267;
 yy770:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy796;
-	goto yy267;
+	++YYCURSOR;
+#line 214 "../src/options/parse_opts.re"
+	{ goto opt; }
+#line 3520 "src/options/parse_opts.cc"
 yy771:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy797;
+	if (yych == 't') goto yy797;
 	goto yy267;
 yy772:
-	++YYCURSOR;
-#line 161 "../src/options/parse_opts.re"
-	{ opts.set_debug(true);                   goto opt; }
-#line 3527 "src/options/parse_opts.cc"
-yy773:
 	yych = *++YYCURSOR;
 	if (yych == 'i') goto yy798;
 	goto yy267;
+yy773:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy799;
+	goto yy267;
 yy774:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy799;
+	if (yych == 'i') goto yy800;
 	goto yy267;
 yy775:
-	++YYCURSOR;
-#line 231 "../src/options/parse_opts.re"
-	{ global.set_dump_dfa_det(true);       goto opt; }
-#line 3540 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy801;
+	goto yy267;
 yy776:
 	++YYCURSOR;
-#line 233 "../src/options/parse_opts.re"
-	{ global.set_dump_dfa_min(true);       goto opt; }
+#line 161 "../src/options/parse_opts.re"
+	{ opts.set_debug(true);                   goto opt; }
 #line 3545 "src/options/parse_opts.cc"
 yy777:
-	++YYCURSOR;
-#line 230 "../src/options/parse_opts.re"
-	{ global.set_dump_dfa_raw(true);       goto opt; }
-#line 3550 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy802;
+	goto yy267;
 yy778:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy800;
+	if (yych == 's') goto yy803;
 	goto yy267;
 yy779:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy801;
-	goto yy267;
+	++YYCURSOR;
+#line 232 "../src/options/parse_opts.re"
+	{ global.set_dump_dfa_det(true);       goto opt; }
+#line 3558 "src/options/parse_opts.cc"
 yy780:
-	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy802;
-	goto yy267;
+	++YYCURSOR;
+#line 234 "../src/options/parse_opts.re"
+	{ global.set_dump_dfa_min(true);       goto opt; }
+#line 3563 "src/options/parse_opts.cc"
 yy781:
-	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy803;
-	goto yy267;
+	++YYCURSOR;
+#line 231 "../src/options/parse_opts.re"
+	{ global.set_dump_dfa_raw(true);       goto opt; }
+#line 3568 "src/options/parse_opts.cc"
 yy782:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy804;
+	if (yych == 'p') goto yy804;
 	goto yy267;
 yy783:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy805;
+	if (yych <= 0x00) goto yy805;
 	goto yy267;
 yy784:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy806;
+	if (yych == 'c') goto yy806;
 	goto yy267;
 yy785:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy807;
+	if (yych == 'g') goto yy807;
 	goto yy267;
 yy786:
-	++YYCURSOR;
-#line 223 "../src/options/parse_opts.re"
-	{ RET_FAIL(error("TDFA(0) algorithm was deprecated and removed")); }
-#line 3587 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy808;
+	goto yy267;
 yy787:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy808;
+	if (yych == 'a') goto yy809;
 	goto yy267;
 yy788:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy809;
+	if (yych <= 0x00) goto yy810;
 	goto yy267;
 yy789:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy810;
+	if (yych == '-') goto yy811;
 	goto yy267;
 yy790:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy811;
-	goto yy267;
+	++YYCURSOR;
+#line 224 "../src/options/parse_opts.re"
+	{ RET_FAIL(error("TDFA(0) algorithm was deprecated and removed")); }
+#line 3605 "src/options/parse_opts.cc"
 yy791:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy812;
+	if (yych == 'a') goto yy812;
 	goto yy267;
 yy792:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy813;
+	if (yych == 's') goto yy813;
 	goto yy267;
 yy793:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy814;
+	if (yych == 's') goto yy814;
 	goto yy267;
 yy794:
 	yych = *++YYCURSOR;
-	if (yych == 'v') goto yy815;
+	if (yych <= 0x00) goto yy815;
 	goto yy267;
 yy795:
-	++YYCURSOR;
-#line 167 "../src/options/parse_opts.re"
-	{ opts.set_case_inverted(true);           goto opt; }
-#line 3624 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'l') goto yy816;
+	goto yy267;
 yy796:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy816;
+	if (yych == 'c') goto yy817;
 	goto yy267;
 yy797:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy817;
-	if (yych == '-') goto yy818;
+	if (yych == 'e') goto yy818;
 	goto yy267;
 yy798:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy819;
+	if (yych == 'v') goto yy819;
 	goto yy267;
 yy799:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy820;
-	goto yy267;
+	++YYCURSOR;
+#line 167 "../src/options/parse_opts.re"
+	{ opts.set_case_inverted(true);           goto opt; }
+#line 3642 "src/options/parse_opts.cc"
 yy800:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy821;
+	if (yych == 'n') goto yy820;
 	goto yy267;
 yy801:
-	++YYCURSOR;
-#line 229 "../src/options/parse_opts.re"
-	{ global.set_dump_dfa_tree(true);      goto opt; }
-#line 3650 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy821;
+	if (yych == '-') goto yy822;
+	goto yy267;
 yy802:
 	yych = *++YYCURSOR;
-	if (yych == 'y') goto yy822;
+	if (yych == 'o') goto yy823;
 	goto yy267;
 yy803:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy823;
+	if (yych == 't') goto yy824;
 	goto yy267;
 yy804:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy824;
-	goto yy267;
-yy805:
-	yych = *++YYCURSOR;
 	if (yych == 't') goto yy825;
 	goto yy267;
-yy806:
+yy805:
 	++YYCURSOR;
-#line 150 "../src/options/parse_opts.re"
-	{ global.set_line_dirs(false);         goto opt; }
-#line 3671 "src/options/parse_opts.cc"
+#line 230 "../src/options/parse_opts.re"
+	{ global.set_dump_dfa_tree(true);      goto opt; }
+#line 3668 "src/options/parse_opts.cc"
+yy806:
+	yych = *++YYCURSOR;
+	if (yych == 'y') goto yy826;
+	goto yy267;
 yy807:
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy826;
+	if (yych <= 0x00) goto yy827;
 	goto yy267;
 yy808:
 	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy827;
+	if (yych == 's') goto yy828;
 	goto yy267;
 yy809:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy828;
+	if (yych == 't') goto yy829;
 	goto yy267;
 yy810:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy829;
-	goto yy267;
-yy811:
 	++YYCURSOR;
-#line 224 "../src/options/parse_opts.re"
-	{ RET_FAIL(error("option --posix-closure was removed")); }
-#line 3692 "src/options/parse_opts.cc"
+#line 150 "../src/options/parse_opts.re"
+	{ global.set_line_dirs(false);         goto opt; }
+#line 3689 "src/options/parse_opts.cc"
+yy811:
+	yych = *++YYCURSOR;
+	if (yych == 'd') goto yy830;
+	goto yy267;
 yy812:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy830;
+	if (yych == 'g') goto yy831;
 	goto yy267;
 yy813:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy831;
+	if (yych <= 0x00) goto yy832;
 	goto yy267;
 yy814:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy832;
+	if (yych <= 0x00) goto yy833;
 	goto yy267;
 yy815:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy833;
-	goto yy267;
+	++YYCURSOR;
+#line 225 "../src/options/parse_opts.re"
+	{ RET_FAIL(error("option --posix-closure was removed")); }
+#line 3710 "src/options/parse_opts.cc"
 yy816:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy834;
+	if (yych == 'e') goto yy834;
 	goto yy267;
 yy817:
-	++YYCURSOR;
-#line 163 "../src/options/parse_opts.re"
-	{ opts.set_computed_gotos(true);          goto opt; }
-#line 3717 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy835;
+	goto yy267;
 yy818:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy835;
+	if (yych <= 0x00) goto yy836;
 	goto yy267;
 yy819:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy836;
+	if (yych == 'e') goto yy837;
 	goto yy267;
 yy820:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy837;
+	if (yych == 'u') goto yy838;
 	goto yy267;
 yy821:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy838;
-	goto yy267;
+	++YYCURSOR;
+#line 163 "../src/options/parse_opts.re"
+	{ opts.set_computed_gotos(true);          goto opt; }
+#line 3735 "src/options/parse_opts.cc"
 yy822:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy839;
+	if (yych == 'r') goto yy839;
 	goto yy267;
 yy823:
-	++YYCURSOR;
-#line 210 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--input-encoding",   opt_input_encoding); }
-#line 3742 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy840;
+	goto yy267;
 yy824:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy840;
+	if (yych == 'a') goto yy841;
 	goto yy267;
 yy825:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy841;
+	if (yych <= 0x00) goto yy842;
 	goto yy267;
 yy826:
 	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy842;
+	if (yych <= 0x00) goto yy843;
 	goto yy267;
 yy827:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy843;
-	goto yy267;
+	++YYCURSOR;
+#line 211 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--input-encoding",   opt_input_encoding); }
+#line 3760 "src/options/parse_opts.cc"
 yy828:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy844;
+	goto yy267;
+yy829:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy845;
+	goto yy267;
+yy830:
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy846;
+	goto yy267;
+yy831:
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy847;
+	goto yy267;
+yy832:
 	++YYCURSOR;
 #line 183 "../src/options/parse_opts.re"
 	{
@@ -3764,8 +3782,8 @@ yy828:
         opts.set_captures_array(true);
         goto opt;
     }
-#line 3768 "src/options/parse_opts.cc"
-yy829:
+#line 3786 "src/options/parse_opts.cc"
+yy833:
 	++YYCURSOR;
 #line 194 "../src/options/parse_opts.re"
 	{
@@ -3774,161 +3792,161 @@ yy829:
         opts.set_captures_array(false);
         goto opt;
     }
-#line 3778 "src/options/parse_opts.cc"
-yy830:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy844;
-	goto yy267;
-yy831:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy845;
-	goto yy267;
-yy832:
-	++YYCURSOR;
-#line 147 "../src/options/parse_opts.re"
-	{ global.set_storable_state(true);     goto opt; }
-#line 3791 "src/options/parse_opts.cc"
-yy833:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy846;
-	goto yy267;
+#line 3796 "src/options/parse_opts.cc"
 yy834:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy847;
+	if (yych <= 0x00) goto yy848;
 	goto yy267;
 yy835:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy848;
+	if (yych == 'i') goto yy849;
 	goto yy267;
 yy836:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy849;
-	goto yy267;
+	++YYCURSOR;
+#line 147 "../src/options/parse_opts.re"
+	{ global.set_storable_state(true);     goto opt; }
+#line 3809 "src/options/parse_opts.cc"
 yy837:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy850;
+	if (yych <= 0x00) goto yy850;
 	goto yy267;
 yy838:
-	++YYCURSOR;
-#line 232 "../src/options/parse_opts.re"
-	{ global.set_dump_dfa_tagopt(true);    goto opt; }
-#line 3816 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy851;
+	goto yy267;
 yy839:
-	++YYCURSOR;
-#line 206 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--encoding-policy",  opt_encoding_policy); }
-#line 3821 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy852;
+	goto yy267;
 yy840:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy853;
+	goto yy267;
+yy841:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy854;
+	goto yy267;
+yy842:
+	++YYCURSOR;
+#line 233 "../src/options/parse_opts.re"
+	{ global.set_dump_dfa_tagopt(true);    goto opt; }
+#line 3834 "src/options/parse_opts.cc"
+yy843:
+	++YYCURSOR;
+#line 207 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--encoding-policy",  opt_encoding_policy); }
+#line 3839 "src/options/parse_opts.cc"
+yy844:
 	++YYCURSOR;
 #line 170 "../src/options/parse_opts.re"
 	{ opts.set_captures_invert(true);         goto opt; }
-#line 3826 "src/options/parse_opts.cc"
-yy841:
-	++YYCURSOR;
-#line 209 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--location-format",  opt_location_format); }
-#line 3831 "src/options/parse_opts.cc"
-yy842:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy851;
-	goto yy267;
-yy843:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy852;
-	goto yy267;
-yy844:
-	++YYCURSOR;
-#line 218 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--posix-prectable",  opt_posix_prectable); }
 #line 3844 "src/options/parse_opts.cc"
 yy845:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy853;
-	goto yy267;
+	++YYCURSOR;
+#line 210 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--location-format",  opt_location_format); }
+#line 3849 "src/options/parse_opts.cc"
 yy846:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy855;
+	goto yy267;
+yy847:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy856;
+	goto yy267;
+yy848:
+	++YYCURSOR;
+#line 219 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--posix-prectable",  opt_posix_prectable); }
+#line 3862 "src/options/parse_opts.cc"
+yy849:
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy857;
+	goto yy267;
+yy850:
 	++YYCURSOR;
 #line 166 "../src/options/parse_opts.re"
 	{ opts.set_case_insensitive(true);        goto opt; }
-#line 3853 "src/options/parse_opts.cc"
-yy847:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy854;
-	goto yy267;
-yy848:
-	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy855;
-	goto yy267;
-yy849:
-	++YYCURSOR;
-#line 217 "../src/options/parse_opts.re"
-	{ NEXT_ARG("--dfa-minimization", opt_minimization); }
-#line 3866 "src/options/parse_opts.cc"
-yy850:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy856;
-	goto yy267;
+#line 3871 "src/options/parse_opts.cc"
 yy851:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy857;
+	if (yych <= 0x00) goto yy858;
 	goto yy267;
 yy852:
-	++YYCURSOR;
-#line 220 "../src/options/parse_opts.re"
-	{ global.set_optimize_tags(false); goto opt; }
-#line 3879 "src/options/parse_opts.cc"
-yy853:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy858;
+	if (yych == 'l') goto yy859;
 	goto yy267;
+yy853:
+	++YYCURSOR;
+#line 218 "../src/options/parse_opts.re"
+	{ NEXT_ARG("--dfa-minimization", opt_minimization); }
+#line 3884 "src/options/parse_opts.cc"
 yy854:
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy860;
+	goto yy267;
+yy855:
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy861;
+	goto yy267;
+yy856:
+	++YYCURSOR;
+#line 221 "../src/options/parse_opts.re"
+	{ global.set_optimize_tags(false); goto opt; }
+#line 3897 "src/options/parse_opts.cc"
+yy857:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy862;
+	goto yy267;
+yy858:
 	++YYCURSOR;
 #line 157 "../src/options/parse_opts.re"
 	{ global.set_computed_continue(true); goto opt; }
-#line 3888 "src/options/parse_opts.cc"
-yy855:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy859;
-	goto yy267;
-yy856:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy860;
-	goto yy267;
-yy857:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy861;
-	goto yy267;
-yy858:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy862;
-	goto yy267;
+#line 3906 "src/options/parse_opts.cc"
 yy859:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy863;
+	if (yych == 'a') goto yy863;
 	goto yy267;
 yy860:
-	++YYCURSOR;
-#line 237 "../src/options/parse_opts.re"
-	{ global.set_dump_closure_stats(true); goto opt; }
-#line 3913 "src/options/parse_opts.cc"
-yy861:
-	++YYCURSOR;
-#line 151 "../src/options/parse_opts.re"
-	{ global.set_date(false);              goto opt; }
-#line 3918 "src/options/parse_opts.cc"
-yy862:
 	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy864;
 	goto yy267;
+yy861:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy865;
+	goto yy267;
+yy862:
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy866;
+	goto yy267;
 yy863:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy865;
+	if (yych == 't') goto yy867;
 	goto yy267;
 yy864:
 	++YYCURSOR;
-#line 158 "../src/options/parse_opts.re"
-	{ global.set_code_model(CodeModel::REC_FUNC);    goto opt; }
+#line 238 "../src/options/parse_opts.re"
+	{ global.set_dump_closure_stats(true); goto opt; }
 #line 3931 "src/options/parse_opts.cc"
 yy865:
+	++YYCURSOR;
+#line 151 "../src/options/parse_opts.re"
+	{ global.set_date(false);              goto opt; }
+#line 3936 "src/options/parse_opts.cc"
+yy866:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy868;
+	goto yy267;
+yy867:
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy869;
+	goto yy267;
+yy868:
+	++YYCURSOR;
+#line 158 "../src/options/parse_opts.re"
+	{ global.set_code_model(CodeModel::REC_FUNC);    goto opt; }
+#line 3949 "src/options/parse_opts.cc"
+yy869:
 	yych = *++YYCURSOR;
 	if (yych != 'v') goto yy267;
 	yych = *++YYCURSOR;
@@ -3938,291 +3956,347 @@ yy865:
 	++YYCURSOR;
 #line 164 "../src/options/parse_opts.re"
 	{ opts.set_computed_gotos_relative(true); goto opt; }
-#line 3942 "src/options/parse_opts.cc"
+#line 3960 "src/options/parse_opts.cc"
 }
-#line 238 "../src/options/parse_opts.re"
+#line 239 "../src/options/parse_opts.re"
 
 
 opt_lang: 
-#line 3948 "src/options/parse_opts.cc"
+#line 3966 "src/options/parse_opts.cc"
 {
 	char yych;
 	yych = *YYCURSOR;
 	switch (yych) {
-		case 'c': goto yy869;
-		case 'd': goto yy870;
-		case 'g': goto yy871;
-		case 'h': goto yy872;
-		case 'j': goto yy873;
-		case 'n': goto yy874;
-		case 'o': goto yy875;
-		case 'p': goto yy876;
-		case 'r': goto yy877;
-		case 's': goto yy878;
-		case 'v': goto yy879;
-		case 'z': goto yy880;
-		default: goto yy867;
+		case 'c': goto yy873;
+		case 'd': goto yy874;
+		case 'g': goto yy875;
+		case 'h': goto yy876;
+		case 'j': goto yy877;
+		case 'n': goto yy878;
+		case 'o': goto yy879;
+		case 'p': goto yy880;
+		case 'r': goto yy881;
+		case 's': goto yy882;
+		case 'v': goto yy883;
+		case 'z': goto yy884;
+		default: goto yy871;
 	}
-yy867:
+yy871:
 	++YYCURSOR;
-yy868:
-#line 241 "../src/options/parse_opts.re"
+yy872:
+#line 242 "../src/options/parse_opts.re"
 	{
         ERRARG("--lang",
             "c | d | go | haskell | java | js | ocaml | python | rust | swift | v | zig | none",
             *argv);
     }
-#line 3976 "src/options/parse_opts.cc"
-yy869:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy881;
-	goto yy868;
-yy870:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy882;
-	goto yy868;
-yy871:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy883;
-	goto yy868;
-yy872:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy885;
-	goto yy868;
+#line 3994 "src/options/parse_opts.cc"
 yy873:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy886;
-	if (yych == 's') goto yy887;
-	goto yy868;
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy885;
+	goto yy872;
 yy874:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy888;
-	goto yy868;
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy886;
+	goto yy872;
 yy875:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'c') goto yy889;
-	goto yy868;
+	if (yych == 'o') goto yy887;
+	goto yy872;
 yy876:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'y') goto yy890;
-	goto yy868;
+	if (yych == 'a') goto yy889;
+	goto yy872;
 yy877:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'u') goto yy891;
-	goto yy868;
+	if (yych == 'a') goto yy890;
+	if (yych == 's') goto yy891;
+	goto yy872;
 yy878:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'w') goto yy892;
-	goto yy868;
+	if (yych == 'o') goto yy892;
+	goto yy872;
 yy879:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy893;
-	goto yy868;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'c') goto yy893;
+	goto yy872;
 yy880:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'i') goto yy894;
-	goto yy868;
+	if (yych == 'y') goto yy894;
+	goto yy872;
 yy881:
-	++YYCURSOR;
-#line 246 "../src/options/parse_opts.re"
-	{ *lang = Lang::C;       goto opt; }
-#line 4030 "src/options/parse_opts.cc"
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'u') goto yy895;
+	goto yy872;
 yy882:
-	++YYCURSOR;
-#line 247 "../src/options/parse_opts.re"
-	{ *lang = Lang::D;       goto opt; }
-#line 4035 "src/options/parse_opts.cc"
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'w') goto yy896;
+	goto yy872;
 yy883:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy895;
+	if (yych <= 0x00) goto yy897;
+	goto yy872;
 yy884:
-	YYCURSOR = YYMARKER;
-	goto yy868;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'i') goto yy898;
+	goto yy872;
 yy885:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy896;
-	goto yy884;
-yy886:
-	yych = *++YYCURSOR;
-	if (yych == 'v') goto yy897;
-	goto yy884;
-yy887:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy898;
-	goto yy884;
-yy888:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy899;
-	goto yy884;
-yy889:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy900;
-	goto yy884;
-yy890:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy901;
-	goto yy884;
-yy891:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy902;
-	goto yy884;
-yy892:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy903;
-	goto yy884;
-yy893:
 	++YYCURSOR;
-#line 256 "../src/options/parse_opts.re"
-	{ *lang = Lang::V;       goto opt; }
-#line 4078 "src/options/parse_opts.cc"
-yy894:
-	yych = *++YYCURSOR;
-	if (yych == 'g') goto yy904;
-	goto yy884;
-yy895:
+#line 247 "../src/options/parse_opts.re"
+	{ *lang = Lang::C;       goto opt; }
+#line 4048 "src/options/parse_opts.cc"
+yy886:
 	++YYCURSOR;
 #line 248 "../src/options/parse_opts.re"
-	{ *lang = Lang::GO;      goto opt; }
-#line 4087 "src/options/parse_opts.cc"
+	{ *lang = Lang::D;       goto opt; }
+#line 4053 "src/options/parse_opts.cc"
+yy887:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy899;
+yy888:
+	YYCURSOR = YYMARKER;
+	goto yy872;
+yy889:
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy900;
+	goto yy888;
+yy890:
+	yych = *++YYCURSOR;
+	if (yych == 'v') goto yy901;
+	goto yy888;
+yy891:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy902;
+	goto yy888;
+yy892:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy903;
+	goto yy888;
+yy893:
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy904;
+	goto yy888;
+yy894:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy905;
+	goto yy888;
+yy895:
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy906;
+	goto yy888;
 yy896:
 	yych = *++YYCURSOR;
-	if (yych == 'k') goto yy905;
-	goto yy884;
+	if (yych == 'i') goto yy907;
+	goto yy888;
 yy897:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy906;
-	goto yy884;
-yy898:
 	++YYCURSOR;
-#line 251 "../src/options/parse_opts.re"
-	{ *lang = Lang::JS;      goto opt; }
-#line 4100 "src/options/parse_opts.cc"
-yy899:
+#line 257 "../src/options/parse_opts.re"
+	{ *lang = Lang::V;       goto opt; }
+#line 4096 "src/options/parse_opts.cc"
+yy898:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy907;
-	goto yy884;
+	if (yych == 'g') goto yy908;
+	goto yy888;
+yy899:
+	++YYCURSOR;
+#line 249 "../src/options/parse_opts.re"
+	{ *lang = Lang::GO;      goto opt; }
+#line 4105 "src/options/parse_opts.cc"
 yy900:
 	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy908;
-	goto yy884;
+	if (yych == 'k') goto yy909;
+	goto yy888;
 yy901:
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy909;
-	goto yy884;
+	if (yych == 'a') goto yy910;
+	goto yy888;
 yy902:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy910;
-	goto yy884;
+	++YYCURSOR;
+#line 252 "../src/options/parse_opts.re"
+	{ *lang = Lang::JS;      goto opt; }
+#line 4118 "src/options/parse_opts.cc"
 yy903:
 	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy911;
-	goto yy884;
+	if (yych == 'e') goto yy911;
+	goto yy888;
 yy904:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy912;
-	goto yy884;
+	if (yych == 'm') goto yy912;
+	goto yy888;
 yy905:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy913;
-	goto yy884;
+	if (yych == 'h') goto yy913;
+	goto yy888;
 yy906:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy914;
-	goto yy884;
+	if (yych == 't') goto yy914;
+	goto yy888;
 yy907:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy915;
-	goto yy884;
+	if (yych == 'f') goto yy915;
+	goto yy888;
 yy908:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy916;
-	goto yy884;
+	if (yych <= 0x00) goto yy916;
+	goto yy888;
 yy909:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy917;
-	goto yy884;
+	if (yych == 'e') goto yy917;
+	goto yy888;
 yy910:
 	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy918;
-	goto yy884;
+	goto yy888;
 yy911:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy919;
-	goto yy884;
+	if (yych <= 0x00) goto yy919;
+	goto yy888;
 yy912:
-	++YYCURSOR;
-#line 257 "../src/options/parse_opts.re"
-	{ *lang = Lang::ZIG;     goto opt; }
-#line 4157 "src/options/parse_opts.cc"
-yy913:
 	yych = *++YYCURSOR;
 	if (yych == 'l') goto yy920;
-	goto yy884;
+	goto yy888;
+yy913:
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy921;
+	goto yy888;
 yy914:
-	++YYCURSOR;
-#line 250 "../src/options/parse_opts.re"
-	{ *lang = Lang::JAVA;    goto opt; }
-#line 4166 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy922;
+	goto yy888;
 yy915:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy923;
+	goto yy888;
+yy916:
 	++YYCURSOR;
 #line 258 "../src/options/parse_opts.re"
-	{ *lang = Lang::NONE;    goto opt; }
-#line 4171 "src/options/parse_opts.cc"
-yy916:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy921;
-	goto yy884;
+	{ *lang = Lang::ZIG;     goto opt; }
+#line 4175 "src/options/parse_opts.cc"
 yy917:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy922;
-	goto yy884;
+	if (yych == 'l') goto yy924;
+	goto yy888;
 yy918:
 	++YYCURSOR;
-#line 254 "../src/options/parse_opts.re"
-	{ *lang = Lang::RUST;    goto opt; }
+#line 251 "../src/options/parse_opts.re"
+	{ *lang = Lang::JAVA;    goto opt; }
 #line 4184 "src/options/parse_opts.cc"
 yy919:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy923;
-	goto yy884;
+	++YYCURSOR;
+#line 259 "../src/options/parse_opts.re"
+	{ *lang = Lang::NONE;    goto opt; }
+#line 4189 "src/options/parse_opts.cc"
 yy920:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy924;
-	goto yy884;
-yy921:
-	++YYCURSOR;
-#line 252 "../src/options/parse_opts.re"
-	{ *lang = Lang::OCAML;   goto opt; }
-#line 4197 "src/options/parse_opts.cc"
-yy922:
-	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy925;
-	goto yy884;
-yy923:
+	goto yy888;
+yy921:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy926;
+	goto yy888;
+yy922:
 	++YYCURSOR;
 #line 255 "../src/options/parse_opts.re"
-	{ *lang = Lang::SWIFT;   goto opt; }
-#line 4206 "src/options/parse_opts.cc"
+	{ *lang = Lang::RUST;    goto opt; }
+#line 4202 "src/options/parse_opts.cc"
+yy923:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy927;
+	goto yy888;
 yy924:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy926;
-	goto yy884;
+	if (yych == 'l') goto yy928;
+	goto yy888;
 yy925:
 	++YYCURSOR;
 #line 253 "../src/options/parse_opts.re"
-	{ *lang = Lang::PYTHON;  goto opt; }
+	{ *lang = Lang::OCAML;   goto opt; }
 #line 4215 "src/options/parse_opts.cc"
 yy926:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy929;
+	goto yy888;
+yy927:
 	++YYCURSOR;
-#line 249 "../src/options/parse_opts.re"
+#line 256 "../src/options/parse_opts.re"
+	{ *lang = Lang::SWIFT;   goto opt; }
+#line 4224 "src/options/parse_opts.cc"
+yy928:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy930;
+	goto yy888;
+yy929:
+	++YYCURSOR;
+#line 254 "../src/options/parse_opts.re"
+	{ *lang = Lang::PYTHON;  goto opt; }
+#line 4233 "src/options/parse_opts.cc"
+yy930:
+	++YYCURSOR;
+#line 250 "../src/options/parse_opts.re"
 	{ *lang = Lang::HASKELL; goto opt; }
-#line 4220 "src/options/parse_opts.cc"
+#line 4238 "src/options/parse_opts.cc"
 }
-#line 259 "../src/options/parse_opts.re"
+#line 260 "../src/options/parse_opts.re"
+
+
+opt_arch: 
+#line 4244 "src/options/parse_opts.cc"
+{
+	char yych;
+	yych = *YYCURSOR;
+	if (yych == 'n') goto yy933;
+	if (yych == 'x') goto yy934;
+	++YYCURSOR;
+yy932:
+#line 263 "../src/options/parse_opts.re"
+	{ ERRARG("--arch", "none | x86", *argv); }
+#line 4254 "src/options/parse_opts.cc"
+yy933:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'o') goto yy935;
+	goto yy932;
+yy934:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '8') goto yy937;
+	goto yy932;
+yy935:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy938;
+yy936:
+	YYCURSOR = YYMARKER;
+	goto yy932;
+yy937:
+	yych = *++YYCURSOR;
+	if (yych == '6') goto yy939;
+	goto yy936;
+yy938:
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy940;
+	goto yy936;
+yy939:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy941;
+	goto yy936;
+yy940:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy942;
+	goto yy936;
+yy941:
+	++YYCURSOR;
+#line 265 "../src/options/parse_opts.re"
+	{ opts.set_arch(Arch::X86);  goto opt; }
+#line 4289 "src/options/parse_opts.cc"
+yy942:
+	++YYCURSOR;
+#line 264 "../src/options/parse_opts.re"
+	{ opts.set_arch(Arch::NONE); goto opt; }
+#line 4294 "src/options/parse_opts.cc"
+}
+#line 266 "../src/options/parse_opts.re"
 
 
 opt_output: 
-#line 4226 "src/options/parse_opts.cc"
+#line 4300 "src/options/parse_opts.cc"
 {
 	char yych;
 	static const unsigned char yybm[256] = {
@@ -4260,26 +4334,26 @@ opt_output:
 		128, 128, 128, 128, 128, 128, 128, 128
 	};
 	yych = *YYCURSOR;
-	if (yych <= 0x00) goto yy928;
-	if (yych != '-') goto yy929;
-yy928:
+	if (yych <= 0x00) goto yy944;
+	if (yych != '-') goto yy945;
+yy944:
 	++YYCURSOR;
-#line 262 "../src/options/parse_opts.re"
+#line 269 "../src/options/parse_opts.re"
 	{ ERRARG("-o, --output", "filename", *argv); }
-#line 4270 "src/options/parse_opts.cc"
-yy929:
+#line 4344 "src/options/parse_opts.cc"
+yy945:
 	yych = *++YYCURSOR;
-	if (yybm[0+yych] & 128) goto yy929;
+	if (yybm[0+yych] & 128) goto yy945;
 	++YYCURSOR;
-#line 263 "../src/options/parse_opts.re"
+#line 270 "../src/options/parse_opts.re"
 	{ global.set_output_file(*argv); goto opt; }
-#line 4277 "src/options/parse_opts.cc"
+#line 4351 "src/options/parse_opts.cc"
 }
-#line 264 "../src/options/parse_opts.re"
+#line 271 "../src/options/parse_opts.re"
 
 
 opt_header: 
-#line 4283 "src/options/parse_opts.cc"
+#line 4357 "src/options/parse_opts.cc"
 {
 	char yych;
 	static const unsigned char yybm[256] = {
@@ -4317,26 +4391,26 @@ opt_header:
 		128, 128, 128, 128, 128, 128, 128, 128
 	};
 	yych = *YYCURSOR;
-	if (yych <= 0x00) goto yy931;
-	if (yych != '-') goto yy932;
-yy931:
+	if (yych <= 0x00) goto yy947;
+	if (yych != '-') goto yy948;
+yy947:
 	++YYCURSOR;
-#line 267 "../src/options/parse_opts.re"
+#line 274 "../src/options/parse_opts.re"
 	{ ERRARG("-t, --header, --type-header", "filename", *argv); }
-#line 4327 "src/options/parse_opts.cc"
-yy932:
+#line 4401 "src/options/parse_opts.cc"
+yy948:
 	yych = *++YYCURSOR;
-	if (yybm[0+yych] & 128) goto yy932;
+	if (yybm[0+yych] & 128) goto yy948;
 	++YYCURSOR;
-#line 268 "../src/options/parse_opts.re"
+#line 275 "../src/options/parse_opts.re"
 	{ opts.set_header_file(*argv); goto opt; }
-#line 4334 "src/options/parse_opts.cc"
+#line 4408 "src/options/parse_opts.cc"
 }
-#line 269 "../src/options/parse_opts.re"
+#line 276 "../src/options/parse_opts.re"
 
 
 opt_depfile: 
-#line 4340 "src/options/parse_opts.cc"
+#line 4414 "src/options/parse_opts.cc"
 {
 	char yych;
 	static const unsigned char yybm[256] = {
@@ -4374,26 +4448,26 @@ opt_depfile:
 		128, 128, 128, 128, 128, 128, 128, 128
 	};
 	yych = *YYCURSOR;
-	if (yych <= 0x00) goto yy934;
-	if (yych != '-') goto yy935;
-yy934:
+	if (yych <= 0x00) goto yy950;
+	if (yych != '-') goto yy951;
+yy950:
 	++YYCURSOR;
-#line 272 "../src/options/parse_opts.re"
+#line 279 "../src/options/parse_opts.re"
 	{ ERRARG("--depfile", "filename", *argv); }
-#line 4384 "src/options/parse_opts.cc"
-yy935:
+#line 4458 "src/options/parse_opts.cc"
+yy951:
 	yych = *++YYCURSOR;
-	if (yybm[0+yych] & 128) goto yy935;
+	if (yybm[0+yych] & 128) goto yy951;
 	++YYCURSOR;
-#line 273 "../src/options/parse_opts.re"
+#line 280 "../src/options/parse_opts.re"
 	{ global.set_dep_file(*argv); goto opt; }
-#line 4391 "src/options/parse_opts.cc"
+#line 4465 "src/options/parse_opts.cc"
 }
-#line 274 "../src/options/parse_opts.re"
+#line 281 "../src/options/parse_opts.re"
 
 
 opt_syntax: 
-#line 4397 "src/options/parse_opts.cc"
+#line 4471 "src/options/parse_opts.cc"
 {
 	char yych;
 	static const unsigned char yybm[256] = {
@@ -4431,26 +4505,26 @@ opt_syntax:
 		128, 128, 128, 128, 128, 128, 128, 128
 	};
 	yych = *YYCURSOR;
-	if (yych <= 0x00) goto yy937;
-	if (yych != '-') goto yy938;
-yy937:
+	if (yych <= 0x00) goto yy953;
+	if (yych != '-') goto yy954;
+yy953:
 	++YYCURSOR;
-#line 277 "../src/options/parse_opts.re"
+#line 284 "../src/options/parse_opts.re"
 	{ ERRARG("--syntax", "filename", *argv); }
-#line 4441 "src/options/parse_opts.cc"
-yy938:
+#line 4515 "src/options/parse_opts.cc"
+yy954:
 	yych = *++YYCURSOR;
-	if (yybm[0+yych] & 128) goto yy938;
+	if (yybm[0+yych] & 128) goto yy954;
 	++YYCURSOR;
-#line 278 "../src/options/parse_opts.re"
+#line 285 "../src/options/parse_opts.re"
 	{ global.set_syntax_file(*argv); goto opt; }
-#line 4448 "src/options/parse_opts.cc"
+#line 4522 "src/options/parse_opts.cc"
 }
-#line 279 "../src/options/parse_opts.re"
+#line 286 "../src/options/parse_opts.re"
 
 
 opt_incpath: 
-#line 4454 "src/options/parse_opts.cc"
+#line 4528 "src/options/parse_opts.cc"
 {
 	char yych;
 	static const unsigned char yybm[256] = {
@@ -4488,754 +4562,754 @@ opt_incpath:
 		128, 128, 128, 128, 128, 128, 128, 128
 	};
 	yych = *YYCURSOR;
-	if (yych <= 0x00) goto yy940;
-	if (yych != '-') goto yy941;
-yy940:
-	++YYCURSOR;
-#line 282 "../src/options/parse_opts.re"
-	{ ERRARG("-I", "filename", *argv); }
-#line 4498 "src/options/parse_opts.cc"
-yy941:
-	yych = *++YYCURSOR;
-	if (yybm[0+yych] & 128) goto yy941;
-	++YYCURSOR;
-#line 284 "../src/options/parse_opts.re"
-	{ const_cast<std::vector<std::string>&>(global.include_paths).push_back(*argv); goto opt; }
-#line 4505 "src/options/parse_opts.cc"
-}
-#line 285 "../src/options/parse_opts.re"
-
-
-opt_encoding_policy: 
-#line 4511 "src/options/parse_opts.cc"
-{
-	char yych;
-	yych = *YYCURSOR;
-	if (yych <= 'h') {
-		if (yych == 'f') goto yy944;
-	} else {
-		if (yych <= 'i') goto yy945;
-		if (yych == 's') goto yy946;
-	}
-	++YYCURSOR;
-yy943:
-#line 288 "../src/options/parse_opts.re"
-	{ ERRARG("--encoding-policy", "ignore | substitute | fail", *argv); }
-#line 4525 "src/options/parse_opts.cc"
-yy944:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy947;
-	goto yy943;
-yy945:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'g') goto yy949;
-	goto yy943;
-yy946:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'u') goto yy950;
-	goto yy943;
-yy947:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy951;
-yy948:
-	YYCURSOR = YYMARKER;
-	goto yy943;
-yy949:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy952;
-	goto yy948;
-yy950:
-	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy953;
-	goto yy948;
-yy951:
-	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy954;
-	goto yy948;
-yy952:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy955;
-	goto yy948;
-yy953:
-	yych = *++YYCURSOR;
-	if (yych == 's') goto yy956;
-	goto yy948;
-yy954:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy957;
-	goto yy948;
-yy955:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy958;
-	goto yy948;
+	if (yych <= 0x00) goto yy956;
+	if (yych != '-') goto yy957;
 yy956:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy959;
-	goto yy948;
-yy957:
-	++YYCURSOR;
-#line 291 "../src/options/parse_opts.re"
-	{ opts.set_encoding_policy(Enc::Policy::FAIL);       goto opt; }
-#line 4580 "src/options/parse_opts.cc"
-yy958:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy960;
-	goto yy948;
-yy959:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy961;
-	goto yy948;
-yy960:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy962;
-	goto yy948;
-yy961:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy963;
-	goto yy948;
-yy962:
 	++YYCURSOR;
 #line 289 "../src/options/parse_opts.re"
-	{ opts.set_encoding_policy(Enc::Policy::IGNORE);     goto opt; }
-#line 4601 "src/options/parse_opts.cc"
-yy963:
+	{ ERRARG("-I", "filename", *argv); }
+#line 4572 "src/options/parse_opts.cc"
+yy957:
 	yych = *++YYCURSOR;
-	if (yych != 'u') goto yy948;
-	yych = *++YYCURSOR;
-	if (yych != 't') goto yy948;
-	yych = *++YYCURSOR;
-	if (yych != 'e') goto yy948;
-	yych = *++YYCURSOR;
-	if (yych >= 0x01) goto yy948;
+	if (yybm[0+yych] & 128) goto yy957;
 	++YYCURSOR;
-#line 290 "../src/options/parse_opts.re"
-	{ opts.set_encoding_policy(Enc::Policy::SUBSTITUTE); goto opt; }
-#line 4614 "src/options/parse_opts.cc"
+#line 291 "../src/options/parse_opts.re"
+	{ const_cast<std::vector<std::string>&>(global.include_paths).push_back(*argv); goto opt; }
+#line 4579 "src/options/parse_opts.cc"
 }
 #line 292 "../src/options/parse_opts.re"
 
 
-opt_input: 
-#line 4620 "src/options/parse_opts.cc"
+opt_encoding_policy: 
+#line 4585 "src/options/parse_opts.cc"
 {
 	char yych;
 	yych = *YYCURSOR;
-	switch (yych) {
-		case 'c': goto yy967;
-		case 'd': goto yy968;
-		case 'g': goto yy969;
-		case 'r': goto yy970;
-		case 's': goto yy971;
-		default: goto yy965;
+	if (yych <= 'h') {
+		if (yych == 'f') goto yy960;
+	} else {
+		if (yych <= 'i') goto yy961;
+		if (yych == 's') goto yy962;
 	}
-yy965:
 	++YYCURSOR;
-yy966:
+yy959:
 #line 295 "../src/options/parse_opts.re"
-	{ ERRARG("--api, --input", "simple | generic | record", *argv); }
-#line 4637 "src/options/parse_opts.cc"
+	{ ERRARG("--encoding-policy", "ignore | substitute | fail", *argv); }
+#line 4599 "src/options/parse_opts.cc"
+yy960:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'a') goto yy963;
+	goto yy959;
+yy961:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'g') goto yy965;
+	goto yy959;
+yy962:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'u') goto yy966;
+	goto yy959;
+yy963:
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy967;
+yy964:
+	YYCURSOR = YYMARKER;
+	goto yy959;
+yy965:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy968;
+	goto yy964;
+yy966:
+	yych = *++YYCURSOR;
+	if (yych == 'b') goto yy969;
+	goto yy964;
 yy967:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'u') goto yy972;
-	goto yy966;
+	yych = *++YYCURSOR;
+	if (yych == 'l') goto yy970;
+	goto yy964;
 yy968:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy974;
-	goto yy966;
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy971;
+	goto yy964;
 yy969:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy975;
-	goto yy966;
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy972;
+	goto yy964;
 yy970:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'e') goto yy976;
-	goto yy966;
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy973;
+	goto yy964;
 yy971:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'i') goto yy977;
-	goto yy966;
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy974;
+	goto yy964;
 yy972:
 	yych = *++YYCURSOR;
-	if (yych == 's') goto yy978;
+	if (yych == 't') goto yy975;
+	goto yy964;
 yy973:
-	YYCURSOR = YYMARKER;
-	goto yy966;
-yy974:
-	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy979;
-	goto yy973;
-yy975:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy980;
-	goto yy973;
-yy976:
-	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy981;
-	goto yy973;
-yy977:
-	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy982;
-	goto yy973;
-yy978:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy983;
-	goto yy973;
-yy979:
-	yych = *++YYCURSOR;
-	if (yych == 'a') goto yy984;
-	goto yy973;
-yy980:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy985;
-	goto yy973;
-yy981:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy986;
-	goto yy973;
-yy982:
-	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy987;
-	goto yy973;
-yy983:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy988;
-	goto yy973;
-yy984:
-	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy989;
-	goto yy973;
-yy985:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy990;
-	goto yy973;
-yy986:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy991;
-	goto yy973;
-yy987:
-	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy992;
-	goto yy973;
-yy988:
-	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy993;
-	goto yy973;
-yy989:
-	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy994;
-	goto yy973;
-yy990:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy995;
-	goto yy973;
-yy991:
-	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy996;
-	goto yy973;
-yy992:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy997;
-	goto yy973;
-yy993:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy998;
-	goto yy973;
-yy994:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy997;
-	goto yy973;
-yy995:
-	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy993;
-	goto yy973;
-yy996:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy999;
-	goto yy973;
-yy997:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1000;
-	goto yy973;
-yy998:
-	++YYCURSOR;
-#line 297 "../src/options/parse_opts.re"
-	{ opts.set_api(Api::GENERIC); goto opt; }
-#line 4764 "src/options/parse_opts.cc"
-yy999:
 	++YYCURSOR;
 #line 298 "../src/options/parse_opts.re"
-	{ opts.set_api(Api::RECORD);  goto opt; }
-#line 4769 "src/options/parse_opts.cc"
-yy1000:
+	{ opts.set_encoding_policy(Enc::Policy::FAIL);       goto opt; }
+#line 4654 "src/options/parse_opts.cc"
+yy974:
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy976;
+	goto yy964;
+yy975:
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy977;
+	goto yy964;
+yy976:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy978;
+	goto yy964;
+yy977:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy979;
+	goto yy964;
+yy978:
 	++YYCURSOR;
 #line 296 "../src/options/parse_opts.re"
-	{ opts.set_api(Api::SIMPLE);  goto opt; }
-#line 4774 "src/options/parse_opts.cc"
+	{ opts.set_encoding_policy(Enc::Policy::IGNORE);     goto opt; }
+#line 4675 "src/options/parse_opts.cc"
+yy979:
+	yych = *++YYCURSOR;
+	if (yych != 'u') goto yy964;
+	yych = *++YYCURSOR;
+	if (yych != 't') goto yy964;
+	yych = *++YYCURSOR;
+	if (yych != 'e') goto yy964;
+	yych = *++YYCURSOR;
+	if (yych >= 0x01) goto yy964;
+	++YYCURSOR;
+#line 297 "../src/options/parse_opts.re"
+	{ opts.set_encoding_policy(Enc::Policy::SUBSTITUTE); goto opt; }
+#line 4688 "src/options/parse_opts.cc"
 }
 #line 299 "../src/options/parse_opts.re"
 
 
-opt_empty_class: 
-#line 4780 "src/options/parse_opts.cc"
+opt_input: 
+#line 4694 "src/options/parse_opts.cc"
 {
 	char yych;
 	yych = *YYCURSOR;
-	if (yych == 'e') goto yy1003;
-	if (yych == 'm') goto yy1004;
+	switch (yych) {
+		case 'c': goto yy983;
+		case 'd': goto yy984;
+		case 'g': goto yy985;
+		case 'r': goto yy986;
+		case 's': goto yy987;
+		default: goto yy981;
+	}
+yy981:
 	++YYCURSOR;
-yy1002:
+yy982:
 #line 302 "../src/options/parse_opts.re"
-	{ ERRARG("--empty-class", "match-empty | match-none | error", *argv); }
-#line 4790 "src/options/parse_opts.cc"
+	{ ERRARG("--api, --input", "simple | generic | record", *argv); }
+#line 4711 "src/options/parse_opts.cc"
+yy983:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'u') goto yy988;
+	goto yy982;
+yy984:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'e') goto yy990;
+	goto yy982;
+yy985:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'e') goto yy991;
+	goto yy982;
+yy986:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'e') goto yy992;
+	goto yy982;
+yy987:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'i') goto yy993;
+	goto yy982;
+yy988:
+	yych = *++YYCURSOR;
+	if (yych == 's') goto yy994;
+yy989:
+	YYCURSOR = YYMARKER;
+	goto yy982;
+yy990:
+	yych = *++YYCURSOR;
+	if (yych == 'f') goto yy995;
+	goto yy989;
+yy991:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy996;
+	goto yy989;
+yy992:
+	yych = *++YYCURSOR;
+	if (yych == 'c') goto yy997;
+	goto yy989;
+yy993:
+	yych = *++YYCURSOR;
+	if (yych == 'm') goto yy998;
+	goto yy989;
+yy994:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy999;
+	goto yy989;
+yy995:
+	yych = *++YYCURSOR;
+	if (yych == 'a') goto yy1000;
+	goto yy989;
+yy996:
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy1001;
+	goto yy989;
+yy997:
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy1002;
+	goto yy989;
+yy998:
+	yych = *++YYCURSOR;
+	if (yych == 'p') goto yy1003;
+	goto yy989;
+yy999:
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy1004;
+	goto yy989;
+yy1000:
+	yych = *++YYCURSOR;
+	if (yych == 'u') goto yy1005;
+	goto yy989;
+yy1001:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy1006;
+	goto yy989;
+yy1002:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy1007;
+	goto yy989;
 yy1003:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'r') goto yy1005;
-	goto yy1002;
+	yych = *++YYCURSOR;
+	if (yych == 'l') goto yy1008;
+	goto yy989;
 yy1004:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy1007;
-	goto yy1002;
+	yych = *++YYCURSOR;
+	if (yych == 'm') goto yy1009;
+	goto yy989;
 yy1005:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy1008;
+	if (yych == 'l') goto yy1010;
+	goto yy989;
 yy1006:
-	YYCURSOR = YYMARKER;
-	goto yy1002;
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy1011;
+	goto yy989;
 yy1007:
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy1009;
-	goto yy1006;
+	if (yych == 'd') goto yy1012;
+	goto yy989;
 yy1008:
 	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy1010;
-	goto yy1006;
+	if (yych == 'e') goto yy1013;
+	goto yy989;
 yy1009:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy1011;
-	goto yy1006;
+	if (yych <= 0x00) goto yy1014;
+	goto yy989;
 yy1010:
 	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy1012;
-	goto yy1006;
+	if (yych == 't') goto yy1013;
+	goto yy989;
 yy1011:
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy1013;
-	goto yy1006;
+	if (yych == 'c') goto yy1009;
+	goto yy989;
 yy1012:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1014;
-	goto yy1006;
+	if (yych <= 0x00) goto yy1015;
+	goto yy989;
 yy1013:
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy1015;
-	goto yy1006;
+	if (yych <= 0x00) goto yy1016;
+	goto yy989;
 yy1014:
 	++YYCURSOR;
-#line 305 "../src/options/parse_opts.re"
-	{ opts.set_empty_class(EmptyClass::ERROR);       goto opt; }
-#line 4837 "src/options/parse_opts.cc"
-yy1015:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy1016;
-	if (yych == 'n') goto yy1017;
-	goto yy1006;
-yy1016:
-	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy1018;
-	goto yy1006;
-yy1017:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy1019;
-	goto yy1006;
-yy1018:
-	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy1020;
-	goto yy1006;
-yy1019:
-	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy1021;
-	goto yy1006;
-yy1020:
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy1022;
-	goto yy1006;
-yy1021:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy1023;
-	goto yy1006;
-yy1022:
-	yych = *++YYCURSOR;
-	if (yych == 'y') goto yy1024;
-	goto yy1006;
-yy1023:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1025;
-	goto yy1006;
-yy1024:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1026;
-	goto yy1006;
-yy1025:
-	++YYCURSOR;
 #line 304 "../src/options/parse_opts.re"
-	{ opts.set_empty_class(EmptyClass::MATCH_NONE);  goto opt; }
-#line 4883 "src/options/parse_opts.cc"
-yy1026:
+	{ opts.set_api(Api::GENERIC); goto opt; }
+#line 4838 "src/options/parse_opts.cc"
+yy1015:
+	++YYCURSOR;
+#line 305 "../src/options/parse_opts.re"
+	{ opts.set_api(Api::RECORD);  goto opt; }
+#line 4843 "src/options/parse_opts.cc"
+yy1016:
 	++YYCURSOR;
 #line 303 "../src/options/parse_opts.re"
-	{ opts.set_empty_class(EmptyClass::MATCH_EMPTY); goto opt; }
-#line 4888 "src/options/parse_opts.cc"
+	{ opts.set_api(Api::SIMPLE);  goto opt; }
+#line 4848 "src/options/parse_opts.cc"
 }
 #line 306 "../src/options/parse_opts.re"
 
 
-opt_location_format: 
-#line 4894 "src/options/parse_opts.cc"
+opt_empty_class: 
+#line 4854 "src/options/parse_opts.cc"
 {
 	char yych;
 	yych = *YYCURSOR;
-	if (yych == 'g') goto yy1029;
-	if (yych == 'm') goto yy1030;
+	if (yych == 'e') goto yy1019;
+	if (yych == 'm') goto yy1020;
 	++YYCURSOR;
-yy1028:
+yy1018:
 #line 309 "../src/options/parse_opts.re"
-	{ ERRARG("--location-format", "gnu | msvc", *argv); }
-#line 4904 "src/options/parse_opts.cc"
+	{ ERRARG("--empty-class", "match-empty | match-none | error", *argv); }
+#line 4864 "src/options/parse_opts.cc"
+yy1019:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'r') goto yy1021;
+	goto yy1018;
+yy1020:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'a') goto yy1023;
+	goto yy1018;
+yy1021:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy1024;
+yy1022:
+	YYCURSOR = YYMARKER;
+	goto yy1018;
+yy1023:
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy1025;
+	goto yy1022;
+yy1024:
+	yych = *++YYCURSOR;
+	if (yych == 'o') goto yy1026;
+	goto yy1022;
+yy1025:
+	yych = *++YYCURSOR;
+	if (yych == 'c') goto yy1027;
+	goto yy1022;
+yy1026:
+	yych = *++YYCURSOR;
+	if (yych == 'r') goto yy1028;
+	goto yy1022;
+yy1027:
+	yych = *++YYCURSOR;
+	if (yych == 'h') goto yy1029;
+	goto yy1022;
+yy1028:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1030;
+	goto yy1022;
 yy1029:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'n') goto yy1031;
-	goto yy1028;
+	yych = *++YYCURSOR;
+	if (yych == '-') goto yy1031;
+	goto yy1022;
 yy1030:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 's') goto yy1033;
-	goto yy1028;
+	++YYCURSOR;
+#line 312 "../src/options/parse_opts.re"
+	{ opts.set_empty_class(EmptyClass::ERROR);       goto opt; }
+#line 4911 "src/options/parse_opts.cc"
 yy1031:
 	yych = *++YYCURSOR;
-	if (yych == 'u') goto yy1034;
+	if (yych == 'e') goto yy1032;
+	if (yych == 'n') goto yy1033;
+	goto yy1022;
 yy1032:
-	YYCURSOR = YYMARKER;
-	goto yy1028;
+	yych = *++YYCURSOR;
+	if (yych == 'm') goto yy1034;
+	goto yy1022;
 yy1033:
 	yych = *++YYCURSOR;
-	if (yych == 'v') goto yy1035;
-	goto yy1032;
+	if (yych == 'o') goto yy1035;
+	goto yy1022;
 yy1034:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1036;
-	goto yy1032;
+	if (yych == 'p') goto yy1036;
+	goto yy1022;
 yy1035:
 	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy1037;
-	goto yy1032;
+	if (yych == 'n') goto yy1037;
+	goto yy1022;
 yy1036:
-	++YYCURSOR;
-#line 310 "../src/options/parse_opts.re"
-	{ msg.locfmt = LOCFMT_GNU;  goto opt; }
-#line 4935 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych == 't') goto yy1038;
+	goto yy1022;
 yy1037:
 	yych = *++YYCURSOR;
-	if (yych >= 0x01) goto yy1032;
+	if (yych == 'e') goto yy1039;
+	goto yy1022;
+yy1038:
+	yych = *++YYCURSOR;
+	if (yych == 'y') goto yy1040;
+	goto yy1022;
+yy1039:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1041;
+	goto yy1022;
+yy1040:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1042;
+	goto yy1022;
+yy1041:
 	++YYCURSOR;
 #line 311 "../src/options/parse_opts.re"
-	{ msg.locfmt = LOCFMT_MSVC; goto opt; }
-#line 4942 "src/options/parse_opts.cc"
+	{ opts.set_empty_class(EmptyClass::MATCH_NONE);  goto opt; }
+#line 4957 "src/options/parse_opts.cc"
+yy1042:
+	++YYCURSOR;
+#line 310 "../src/options/parse_opts.re"
+	{ opts.set_empty_class(EmptyClass::MATCH_EMPTY); goto opt; }
+#line 4962 "src/options/parse_opts.cc"
 }
-#line 312 "../src/options/parse_opts.re"
+#line 313 "../src/options/parse_opts.re"
+
+
+opt_location_format: 
+#line 4968 "src/options/parse_opts.cc"
+{
+	char yych;
+	yych = *YYCURSOR;
+	if (yych == 'g') goto yy1045;
+	if (yych == 'm') goto yy1046;
+	++YYCURSOR;
+yy1044:
+#line 316 "../src/options/parse_opts.re"
+	{ ERRARG("--location-format", "gnu | msvc", *argv); }
+#line 4978 "src/options/parse_opts.cc"
+yy1045:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'n') goto yy1047;
+	goto yy1044;
+yy1046:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 's') goto yy1049;
+	goto yy1044;
+yy1047:
+	yych = *++YYCURSOR;
+	if (yych == 'u') goto yy1050;
+yy1048:
+	YYCURSOR = YYMARKER;
+	goto yy1044;
+yy1049:
+	yych = *++YYCURSOR;
+	if (yych == 'v') goto yy1051;
+	goto yy1048;
+yy1050:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1052;
+	goto yy1048;
+yy1051:
+	yych = *++YYCURSOR;
+	if (yych == 'c') goto yy1053;
+	goto yy1048;
+yy1052:
+	++YYCURSOR;
+#line 317 "../src/options/parse_opts.re"
+	{ msg.locfmt = LOCFMT_GNU;  goto opt; }
+#line 5009 "src/options/parse_opts.cc"
+yy1053:
+	yych = *++YYCURSOR;
+	if (yych >= 0x01) goto yy1048;
+	++YYCURSOR;
+#line 318 "../src/options/parse_opts.re"
+	{ msg.locfmt = LOCFMT_MSVC; goto opt; }
+#line 5016 "src/options/parse_opts.cc"
+}
+#line 319 "../src/options/parse_opts.re"
 
 
 opt_input_encoding: 
-#line 4948 "src/options/parse_opts.cc"
-{
-	char yych;
-	yych = *YYCURSOR;
-	if (yych == 'a') goto yy1040;
-	if (yych == 'u') goto yy1041;
-	++YYCURSOR;
-yy1039:
-#line 315 "../src/options/parse_opts.re"
-	{ ERRARG("--input-encoding", "ascii | utf8 ", *argv); }
-#line 4958 "src/options/parse_opts.cc"
-yy1040:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 's') goto yy1042;
-	goto yy1039;
-yy1041:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 't') goto yy1044;
-	goto yy1039;
-yy1042:
-	yych = *++YYCURSOR;
-	if (yych == 'c') goto yy1045;
-yy1043:
-	YYCURSOR = YYMARKER;
-	goto yy1039;
-yy1044:
-	yych = *++YYCURSOR;
-	if (yych == 'f') goto yy1046;
-	goto yy1043;
-yy1045:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy1047;
-	goto yy1043;
-yy1046:
-	yych = *++YYCURSOR;
-	if (yych == '8') goto yy1048;
-	goto yy1043;
-yy1047:
-	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy1049;
-	goto yy1043;
-yy1048:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1050;
-	goto yy1043;
-yy1049:
-	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1051;
-	goto yy1043;
-yy1050:
-	++YYCURSOR;
-#line 317 "../src/options/parse_opts.re"
-	{ global.set_input_encoding(Enc::Type::UTF8);  goto opt; }
-#line 5001 "src/options/parse_opts.cc"
-yy1051:
-	++YYCURSOR;
-#line 316 "../src/options/parse_opts.re"
-	{ global.set_input_encoding(Enc::Type::ASCII); goto opt; }
-#line 5006 "src/options/parse_opts.cc"
-}
-#line 318 "../src/options/parse_opts.re"
-
-
-opt_minimization: 
-#line 5012 "src/options/parse_opts.cc"
-{
-	char yych;
-	yych = *YYCURSOR;
-	if (yych == 'm') goto yy1054;
-	if (yych == 't') goto yy1055;
-	++YYCURSOR;
-yy1053:
-#line 321 "../src/options/parse_opts.re"
-	{ ERRARG("--dfa-minimization", "table | moore", *argv); }
 #line 5022 "src/options/parse_opts.cc"
-yy1054:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy1056;
-	goto yy1053;
+{
+	char yych;
+	yych = *YYCURSOR;
+	if (yych == 'a') goto yy1056;
+	if (yych == 'u') goto yy1057;
+	++YYCURSOR;
 yy1055:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy1058;
-	goto yy1053;
+#line 322 "../src/options/parse_opts.re"
+	{ ERRARG("--input-encoding", "ascii | utf8 ", *argv); }
+#line 5032 "src/options/parse_opts.cc"
 yy1056:
-	yych = *++YYCURSOR;
-	if (yych == 'o') goto yy1059;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 's') goto yy1058;
+	goto yy1055;
 yy1057:
-	YYCURSOR = YYMARKER;
-	goto yy1053;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 't') goto yy1060;
+	goto yy1055;
 yy1058:
 	yych = *++YYCURSOR;
-	if (yych == 'b') goto yy1060;
-	goto yy1057;
+	if (yych == 'c') goto yy1061;
 yy1059:
-	yych = *++YYCURSOR;
-	if (yych == 'r') goto yy1061;
-	goto yy1057;
+	YYCURSOR = YYMARKER;
+	goto yy1055;
 yy1060:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy1062;
-	goto yy1057;
+	if (yych == 'f') goto yy1062;
+	goto yy1059;
 yy1061:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy1063;
-	goto yy1057;
+	if (yych == 'i') goto yy1063;
+	goto yy1059;
 yy1062:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy1064;
-	goto yy1057;
+	if (yych == '8') goto yy1064;
+	goto yy1059;
 yy1063:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1065;
-	goto yy1057;
+	if (yych == 'i') goto yy1065;
+	goto yy1059;
 yy1064:
 	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy1066;
-	goto yy1057;
+	goto yy1059;
 yy1065:
-	++YYCURSOR;
-#line 323 "../src/options/parse_opts.re"
-	{ global.set_minimization(Minimization::MOORE); goto opt; }
-#line 5069 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1067;
+	goto yy1059;
 yy1066:
 	++YYCURSOR;
-#line 322 "../src/options/parse_opts.re"
-	{ global.set_minimization(Minimization::TABLE); goto opt; }
-#line 5074 "src/options/parse_opts.cc"
-}
 #line 324 "../src/options/parse_opts.re"
-
-
-opt_posix_prectable: 
+	{ global.set_input_encoding(Enc::Type::UTF8);  goto opt; }
+#line 5075 "src/options/parse_opts.cc"
+yy1067:
+	++YYCURSOR;
+#line 323 "../src/options/parse_opts.re"
+	{ global.set_input_encoding(Enc::Type::ASCII); goto opt; }
 #line 5080 "src/options/parse_opts.cc"
+}
+#line 325 "../src/options/parse_opts.re"
+
+
+opt_minimization: 
+#line 5086 "src/options/parse_opts.cc"
 {
 	char yych;
 	yych = *YYCURSOR;
-	if (yych == 'c') goto yy1069;
-	if (yych == 'n') goto yy1070;
+	if (yych == 'm') goto yy1070;
+	if (yych == 't') goto yy1071;
 	++YYCURSOR;
-yy1068:
-#line 327 "../src/options/parse_opts.re"
-	{ ERRARG("--posix-prectable", "naive | complex", *argv); }
-#line 5090 "src/options/parse_opts.cc"
 yy1069:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy1071;
-	goto yy1068;
+#line 328 "../src/options/parse_opts.re"
+	{ ERRARG("--dfa-minimization", "table | moore", *argv); }
+#line 5096 "src/options/parse_opts.cc"
 yy1070:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'a') goto yy1073;
-	goto yy1068;
+	if (yych == 'o') goto yy1072;
+	goto yy1069;
 yy1071:
-	yych = *++YYCURSOR;
-	if (yych == 'm') goto yy1074;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'a') goto yy1074;
+	goto yy1069;
 yy1072:
-	YYCURSOR = YYMARKER;
-	goto yy1068;
-yy1073:
 	yych = *++YYCURSOR;
-	if (yych == 'i') goto yy1075;
-	goto yy1072;
+	if (yych == 'o') goto yy1075;
+yy1073:
+	YYCURSOR = YYMARKER;
+	goto yy1069;
 yy1074:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy1076;
-	goto yy1072;
+	if (yych == 'b') goto yy1076;
+	goto yy1073;
 yy1075:
 	yych = *++YYCURSOR;
-	if (yych == 'v') goto yy1077;
-	goto yy1072;
+	if (yych == 'r') goto yy1077;
+	goto yy1073;
 yy1076:
 	yych = *++YYCURSOR;
 	if (yych == 'l') goto yy1078;
-	goto yy1072;
+	goto yy1073;
 yy1077:
 	yych = *++YYCURSOR;
 	if (yych == 'e') goto yy1079;
-	goto yy1072;
+	goto yy1073;
 yy1078:
 	yych = *++YYCURSOR;
 	if (yych == 'e') goto yy1080;
-	goto yy1072;
+	goto yy1073;
 yy1079:
 	yych = *++YYCURSOR;
 	if (yych <= 0x00) goto yy1081;
-	goto yy1072;
+	goto yy1073;
 yy1080:
 	yych = *++YYCURSOR;
-	if (yych == 'x') goto yy1082;
-	goto yy1072;
+	if (yych <= 0x00) goto yy1082;
+	goto yy1073;
 yy1081:
 	++YYCURSOR;
-#line 328 "../src/options/parse_opts.re"
-	{ global.set_posix_prectable(PosixPrectable::NAIVE);   goto opt; }
-#line 5141 "src/options/parse_opts.cc"
+#line 330 "../src/options/parse_opts.re"
+	{ global.set_minimization(Minimization::MOORE); goto opt; }
+#line 5143 "src/options/parse_opts.cc"
 yy1082:
-	yych = *++YYCURSOR;
-	if (yych >= 0x01) goto yy1072;
 	++YYCURSOR;
 #line 329 "../src/options/parse_opts.re"
-	{ global.set_posix_prectable(PosixPrectable::COMPLEX); goto opt; }
+	{ global.set_minimization(Minimization::TABLE); goto opt; }
 #line 5148 "src/options/parse_opts.cc"
 }
-#line 330 "../src/options/parse_opts.re"
+#line 331 "../src/options/parse_opts.re"
 
 
-opt_fixed_tags: 
+opt_posix_prectable: 
 #line 5154 "src/options/parse_opts.cc"
 {
 	char yych;
 	yych = *YYCURSOR;
-	if (yych <= 'm') {
-		if (yych == 'a') goto yy1085;
-	} else {
-		if (yych <= 'n') goto yy1086;
-		if (yych == 't') goto yy1087;
-	}
+	if (yych == 'c') goto yy1085;
+	if (yych == 'n') goto yy1086;
 	++YYCURSOR;
 yy1084:
-#line 333 "../src/options/parse_opts.re"
-	{ ERRARG("--fixed-tags", "none | toplevel | all", *argv); }
-#line 5168 "src/options/parse_opts.cc"
+#line 334 "../src/options/parse_opts.re"
+	{ ERRARG("--posix-prectable", "naive | complex", *argv); }
+#line 5164 "src/options/parse_opts.cc"
 yy1085:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'l') goto yy1088;
+	if (yych == 'o') goto yy1087;
 	goto yy1084;
 yy1086:
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy1090;
+	if (yych == 'a') goto yy1089;
 	goto yy1084;
 yy1087:
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'o') goto yy1091;
-	goto yy1084;
-yy1088:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy1092;
-yy1089:
+	if (yych == 'm') goto yy1090;
+yy1088:
 	YYCURSOR = YYMARKER;
 	goto yy1084;
+yy1089:
+	yych = *++YYCURSOR;
+	if (yych == 'i') goto yy1091;
+	goto yy1088;
 yy1090:
 	yych = *++YYCURSOR;
-	if (yych == 'n') goto yy1093;
-	goto yy1089;
+	if (yych == 'p') goto yy1092;
+	goto yy1088;
 yy1091:
 	yych = *++YYCURSOR;
-	if (yych == 'p') goto yy1094;
-	goto yy1089;
+	if (yych == 'v') goto yy1093;
+	goto yy1088;
 yy1092:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1095;
-	goto yy1089;
+	if (yych == 'l') goto yy1094;
+	goto yy1088;
 yy1093:
 	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy1096;
-	goto yy1089;
+	if (yych == 'e') goto yy1095;
+	goto yy1088;
 yy1094:
 	yych = *++YYCURSOR;
-	if (yych == 'l') goto yy1097;
-	goto yy1089;
+	if (yych == 'e') goto yy1096;
+	goto yy1088;
 yy1095:
-	++YYCURSOR;
-#line 336 "../src/options/parse_opts.re"
-	{ global.set_fixed_tags(FixedTags::ALL);      goto opt; }
-#line 5211 "src/options/parse_opts.cc"
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1097;
+	goto yy1088;
 yy1096:
 	yych = *++YYCURSOR;
-	if (yych <= 0x00) goto yy1098;
-	goto yy1089;
+	if (yych == 'x') goto yy1098;
+	goto yy1088;
 yy1097:
-	yych = *++YYCURSOR;
-	if (yych == 'e') goto yy1099;
-	goto yy1089;
-yy1098:
-	++YYCURSOR;
-#line 334 "../src/options/parse_opts.re"
-	{ global.set_fixed_tags(FixedTags::NONE);     goto opt; }
-#line 5224 "src/options/parse_opts.cc"
-yy1099:
-	yych = *++YYCURSOR;
-	if (yych != 'v') goto yy1089;
-	yych = *++YYCURSOR;
-	if (yych != 'e') goto yy1089;
-	yych = *++YYCURSOR;
-	if (yych != 'l') goto yy1089;
-	yych = *++YYCURSOR;
-	if (yych >= 0x01) goto yy1089;
 	++YYCURSOR;
 #line 335 "../src/options/parse_opts.re"
-	{ global.set_fixed_tags(FixedTags::TOPLEVEL); goto opt; }
-#line 5237 "src/options/parse_opts.cc"
+	{ global.set_posix_prectable(PosixPrectable::NAIVE);   goto opt; }
+#line 5215 "src/options/parse_opts.cc"
+yy1098:
+	yych = *++YYCURSOR;
+	if (yych >= 0x01) goto yy1088;
+	++YYCURSOR;
+#line 336 "../src/options/parse_opts.re"
+	{ global.set_posix_prectable(PosixPrectable::COMPLEX); goto opt; }
+#line 5222 "src/options/parse_opts.cc"
 }
 #line 337 "../src/options/parse_opts.re"
+
+
+opt_fixed_tags: 
+#line 5228 "src/options/parse_opts.cc"
+{
+	char yych;
+	yych = *YYCURSOR;
+	if (yych <= 'm') {
+		if (yych == 'a') goto yy1101;
+	} else {
+		if (yych <= 'n') goto yy1102;
+		if (yych == 't') goto yy1103;
+	}
+	++YYCURSOR;
+yy1100:
+#line 340 "../src/options/parse_opts.re"
+	{ ERRARG("--fixed-tags", "none | toplevel | all", *argv); }
+#line 5242 "src/options/parse_opts.cc"
+yy1101:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'l') goto yy1104;
+	goto yy1100;
+yy1102:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'o') goto yy1106;
+	goto yy1100;
+yy1103:
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'o') goto yy1107;
+	goto yy1100;
+yy1104:
+	yych = *++YYCURSOR;
+	if (yych == 'l') goto yy1108;
+yy1105:
+	YYCURSOR = YYMARKER;
+	goto yy1100;
+yy1106:
+	yych = *++YYCURSOR;
+	if (yych == 'n') goto yy1109;
+	goto yy1105;
+yy1107:
+	yych = *++YYCURSOR;
+	if (yych == 'p') goto yy1110;
+	goto yy1105;
+yy1108:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1111;
+	goto yy1105;
+yy1109:
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy1112;
+	goto yy1105;
+yy1110:
+	yych = *++YYCURSOR;
+	if (yych == 'l') goto yy1113;
+	goto yy1105;
+yy1111:
+	++YYCURSOR;
+#line 343 "../src/options/parse_opts.re"
+	{ global.set_fixed_tags(FixedTags::ALL);      goto opt; }
+#line 5285 "src/options/parse_opts.cc"
+yy1112:
+	yych = *++YYCURSOR;
+	if (yych <= 0x00) goto yy1114;
+	goto yy1105;
+yy1113:
+	yych = *++YYCURSOR;
+	if (yych == 'e') goto yy1115;
+	goto yy1105;
+yy1114:
+	++YYCURSOR;
+#line 341 "../src/options/parse_opts.re"
+	{ global.set_fixed_tags(FixedTags::NONE);     goto opt; }
+#line 5298 "src/options/parse_opts.cc"
+yy1115:
+	yych = *++YYCURSOR;
+	if (yych != 'v') goto yy1105;
+	yych = *++YYCURSOR;
+	if (yych != 'e') goto yy1105;
+	yych = *++YYCURSOR;
+	if (yych != 'l') goto yy1105;
+	yych = *++YYCURSOR;
+	if (yych >= 0x01) goto yy1105;
+	++YYCURSOR;
+#line 342 "../src/options/parse_opts.re"
+	{ global.set_fixed_tags(FixedTags::TOPLEVEL); goto opt; }
+#line 5311 "src/options/parse_opts.cc"
+}
+#line 344 "../src/options/parse_opts.re"
 
 
 end:

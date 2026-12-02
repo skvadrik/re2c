@@ -10,6 +10,13 @@
     Option ``generic`` should be used in complex cases when the other two APIs
     are not flexible enough.
 
+``--arch <none | x86>``
+    Specify the target hardware architecture. The default is ``none`` (no
+    target architecture selected). An architecture other than ``none`` must
+    be supported by the backend (currently C and Go support ``x86``). Code
+    templates in syntax files can be specialized for the selected
+    architecture.
+
 ``--bit-vectors -b``
     Optimize conditional jumps using bit masks.
     This option implies ``--nested-ifs``.

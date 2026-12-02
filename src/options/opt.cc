@@ -16,6 +16,15 @@ static const char* code_model_name(CodeModel model) {
     return nullptr;
 }
 
+static const char* arch_name(Arch arch) {
+    switch (arch) {
+        case Arch::NONE: return "none";
+        case Arch::X86: return "x86";
+    }
+    UNREACHABLE();
+    return nullptr;
+}
+
 // This function should only change global options.
 LOCAL_NODISCARD(Ret fix_conopt(conopt_t& glob)) {
     if (glob.target == Target::DOT) {
@@ -54,6 +63,14 @@ LOCAL_NODISCARD(Ret fix_conopt(conopt_t& glob)) {
         if (!glob.supported_features_contains("computed-continue")) {
             RET_FAIL(error("--computed-continue is not supported for this backend"));
         }
+    }
+
+    if (glob.arch_dependent_vectorization && glob.supported_archs.empty()) {
+        RET_FAIL(error("`arch_dependent_vectorization` requires nonempty `supported_archs`"));
+    }
+    if (!glob.arch_dependent_vectorization && !glob.supported_archs.empty()) {
+        RET_FAIL(error(
+                "`supported_archs` must be empty unless `arch_dependent_vectorization` is set"));
     }
 
     if (glob.target == Target::SKELETON) {
@@ -309,6 +326,10 @@ LOCAL_NODISCARD(Ret fix_mutopt(
     }
     if (!is_default.monadic && !glob.supported_features_contains("monadic")) {
         RET_FAIL(error("`monadic` feature is not supported for this backend"));
+    }
+    if (real.arch != Arch::NONE && !glob.supported_archs_contains(arch_name(real.arch))) {
+        RET_FAIL(error("`%s` architecture is not supported for this backend",
+                       arch_name(real.arch)));
     }
     if (!is_default.tags && !glob.supported_features_contains("tags")) {
         RET_FAIL(error("`tags` feature is not supported for this backend"));
@@ -879,6 +900,8 @@ static bool eval_cond(
             return !opts->fn_throw.empty();
         case StxGOpt::SHIFT_CONVERSION:
             return opts->shift_conversion;
+        case StxGOpt::ARCH_X86:
+            return opts->arch_dependent_vectorization && opts->arch == Arch::X86;
         }
     }
     UNREACHABLE();

@@ -199,6 +199,7 @@ opt_long: /*!local:re2c
     }
 
     "lang"                  end { NEXT_ARG("--lang",             opt_lang); }
+    "arch"                  end { NEXT_ARG("--arch",             opt_arch); }
     "output"                end { NEXT_ARG("-o, --output",       opt_output); }
     "type-"? "header"       end { NEXT_ARG("-t, --header, --type-header", opt_header); }
     "depfile"               end { NEXT_ARG("--depfile",          opt_depfile); }
@@ -256,6 +257,12 @@ opt_lang: /*!local:re2c
     "v"       end { *lang = Lang::V;       goto opt; }
     "zig"     end { *lang = Lang::ZIG;     goto opt; }
     "none"    end { *lang = Lang::NONE;    goto opt; }
+*/
+
+opt_arch: /*!local:re2c
+    * { ERRARG("--arch", "none | x86", *argv); }
+    "none" end { opts.set_arch(Arch::NONE); goto opt; }
+    "x86"  end { opts.set_arch(Arch::X86);  goto opt; }
 */
 
 opt_output: /*!local:re2c
