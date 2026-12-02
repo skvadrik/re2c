@@ -613,6 +613,9 @@ Defines generic API primitive \fBYYMTAGP\fP\&.
 .B \fBre2c:YYPEEK\fP, \fBre2c:define:YYPEEK\fP
 Defines generic API primitive \fBYYPEEK\fP\&.
 .TP
+.B \fBre2c:YYPTYPE\fP, \fBre2c:define:YYPTYPE\fP
+Defines API primitive \fBYYPTYPE\fP\&.
+.TP
 .B \fBre2c:YYRESTORE\fP, \fBre2c:define:YYRESTORE\fP
 Defines generic API primitive \fBYYRESTORE\fP\&.
 .TP
@@ -1014,6 +1017,13 @@ that the lexer won\(aqt read past the end of buffer.
 A generic API primitive with no variables.
 It should be defined as an r\-value of type \fBYYCTYPE\fP that is equal to the
 character at the current input position.
+.TP
+.B \fBYYPTYPE\fP
+The type of input positions (\fBYYCURSOR\fP, \fBYYMARKER\fP, \fBYYCTXMARKER\fP,
+\fBYYLIMIT\fP and tag variables). Usually an explicit \fBYYPTYPE\fP definition
+is not required; it is only needed in cases when the type system of the
+target language does not allow implicit conversion between the types used in
+position operations.
 .TP
 .B \fBYYSKIP\fP
 A generic API primitive that should advance the current input position by
