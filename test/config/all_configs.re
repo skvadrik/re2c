@@ -35,6 +35,7 @@
 
     re2c:yyfn:sep = ";";
     re2c:yyfn:throw = "";
+    re2c:yyshift:conversion = 0;
 
     re2c:YYBACKUP = "";
     re2c:define:YYBACKUP = "";

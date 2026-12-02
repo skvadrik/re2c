@@ -418,9 +418,9 @@ language configurations, inplace configurations and code templates.
 
   ``code:yyshift``
       ``YYSHIFT`` statement, possibly specialized for different APIs.
-      Supported variables: ``YYSHIFT``, ``YYCURSOR``, ``yyrecord`` (map to the
-      corresponding ``re2c:`` configurations), ``offset`` (the number of code
-      units to shift the current position).
+      Supported variables: ``YYSHIFT``, ``YYCURSOR``, ``YYPTYPE``, ``yyrecord``
+      (map to the corresponding ``re2c:`` configurations), ``offset`` (the
+      number of code units to shift the current position).
 
   ``code:yyshiftstag``
       ``YYSHIFTSTAG`` statement, possibly specialized for different APIs.
@@ -626,3 +626,6 @@ language configurations, inplace configurations and code templates.
 
   ``.yyfn.throw``
       True if ``re2c:yyfn:throw`` configuration is defined to a nonempty string.
+
+  ``.yyshift.conversion``
+      True if ``re2c:yyshift:conversion`` is set to non-zero.

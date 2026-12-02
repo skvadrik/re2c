@@ -453,3 +453,10 @@ Here is a full list of configurations supported by |re2c|:
 ``re2c:yyfn:throw``
     Specifies exceptions thrown by ``YYFN`` function (defaults to empty, which
     means no exceptions).
+
+``re2c:yyshift:conversion``
+    If set to non-zero, |re2c| automatically generates a conversion of the
+    shift offset to ``YYPTYPE`` in ``YYSHIFT`` operations (useful in languages
+    that have no implicit conversion between integer types). This is supported
+    by the syntax files of Go and Rust only, with APIs other than generic
+    (other backends ignore it). The default is zero (no conversion).
