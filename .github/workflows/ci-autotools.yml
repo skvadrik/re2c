@@ -140,6 +140,12 @@ jobs:
           find $GITHUB_WORKSPACE/src -name '*.re' | xargs touch
           make -j$(nproc)
 
+      # Build the test programs without the 256K stack limit, which is meant
+      # for running the tests (GCC itself may need more than 256K of stack).
+      - name: Build Test Programs
+        working-directory: ${{ steps.build-info.outputs.BUILD_DIR }}
+        run: make check -j$(nproc) TESTS=
+
       - name: Run Main Test Suite
         working-directory: ${{ steps.build-info.outputs.BUILD_DIR }}
         run: bash -c "ulimit -s 256; make check -j$(nproc)"
