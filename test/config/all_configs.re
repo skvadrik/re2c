@@ -35,6 +35,7 @@
 
     re2c:yyfn:sep = ";";
     re2c:yyfn:throw = "";
+    re2c:yyshift:conversion = 0;
 
     re2c:YYBACKUP = "";
     re2c:define:YYBACKUP = "";
@@ -79,6 +80,12 @@
     re2c:define:YYMTAGP = "";
     re2c:YYPEEK = "";
     re2c:define:YYPEEK = "";
+    re2c:YYPEEK16 = "";
+    re2c:define:YYPEEK16 = "";
+    re2c:YYPEEK32 = "";
+    re2c:define:YYPEEK32 = "";
+    re2c:YYPTYPE = "";
+    re2c:define:YYPTYPE = "";
     re2c:YYRESTORE = "";
     re2c:define:YYRESTORE = "";
     re2c:YYRESTORECTX = "";
@@ -174,6 +181,11 @@
     re2c:flags:case-inverted = 0;
     re2c:case-ranges = 0;
     re2c:flags:case-ranges = 0;
+    re2c:arch = x86;
+    re2c:arch = none;
+    re2c:vectorize:loops = 0;
+    re2c:vectorize:size = 16;
+    re2c:vectorize:size = 32;
     // re2c:unsafe = 0; // unsupported for C backend
     // re2c:monadic = 0; // unsupported for C backend
 

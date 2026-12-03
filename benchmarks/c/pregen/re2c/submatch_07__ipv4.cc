@@ -151,6 +151,12 @@ in->yyt4 = 0;
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -1057,6 +1063,277 @@ yy62:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    const char* p1;const char* p2;const char* p3;const char* p4;
+    
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 16) if (fill_buffered_scc(in, 16) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy64;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt1 = YYCURSOR;
+			goto yy67;
+		default: goto yy65;
+	}
+yy64:
+	++YYCURSOR;
+	{ return count; }
+yy65:
+	++YYCURSOR;
+yy66:
+	{ return -1; }
+yy67:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case '.': goto yy68;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy70;
+		default: goto yy66;
+	}
+yy68:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt2 = YYCURSOR;
+			goto yy71;
+		default: goto yy69;
+	}
+yy69:
+	YYCURSOR = YYMARKER;
+	goto yy66;
+yy70:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy68;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy72;
+		default: goto yy69;
+	}
+yy71:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy73;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy74;
+		default: goto yy69;
+	}
+yy72:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy68;
+		default: goto yy69;
+	}
+yy73:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt3 = YYCURSOR;
+			goto yy75;
+		default: goto yy69;
+	}
+yy74:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy73;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy76;
+		default: goto yy69;
+	}
+yy75:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy77;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy78;
+		default: goto yy69;
+	}
+yy76:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy73;
+		default: goto yy69;
+	}
+yy77:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9':
+			in->yyt4 = YYCURSOR;
+			goto yy79;
+		default: goto yy69;
+	}
+yy78:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy77;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy80;
+		default: goto yy69;
+	}
+yy79:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n': goto yy81;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy82;
+		default: goto yy69;
+	}
+yy80:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '.': goto yy77;
+		default: goto yy69;
+	}
+yy81:
+	++YYCURSOR;
+	p1 = in->yyt1;
+	p2 = in->yyt2;
+	p3 = in->yyt3;
+	p4 = in->yyt4;
+	{
+        OUTS(p1, p2 - 1);
+        OUTC(',');
+        OUTS(p2, p3 - 1);
+        OUTC(',');
+        OUTS(p3, p4 - 1);
+        OUTC(',');
+        OUTS(p4, YYCURSOR - 1);
+        OUTC('\n');
+        goto loop;
+    }
+yy82:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n': goto yy81;
+		case '0':
+		case '1':
+		case '2':
+		case '3':
+		case '4':
+		case '5':
+		case '6':
+		case '7':
+		case '8':
+		case '9': goto yy83;
+		default: goto yy69;
+	}
+yy83:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n': goto yy81;
+		default: goto yy69;
+	}
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -1078,6 +1355,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -1104,6 +1384,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 

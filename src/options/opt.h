@@ -39,6 +39,7 @@ class Msg;
 class Warn;
 class RenderCallback;
 class Scratchbuf;
+struct loc_t;
 struct StxCode;
 using StxCodes = list_t<StxCode>;
 
@@ -64,9 +65,11 @@ using StxCodes = list_t<StxCode>;
             ({"goto-label", "loop-switch", "recursive-functions"})) \
     CHECKED_LIST(supported_targets, \
             ({"code", "dot", "skeleton"})) \
+    CHECKED_LIST(supported_archs, \
+            ({"x86"})) \
     CHECKED_LIST(supported_features, \
             ({"nested-ifs", "bitmaps", "computed-gotos", "case-ranges", "unsafe", "monadic", \
-                "tags", "captures", "captvars", "computed-continue"}))
+                "tags", "captures", "captvars", "computed-continue", "vectorize-loops"}))
 
 #define RE2C_STX_OPTS \
     STX_OPT(bool, semicolons, false) \
@@ -74,14 +77,15 @@ using StxCodes = list_t<StxCode>;
     STX_OPT(bool, single_quoted_strings, false) \
     STX_OPT(bool, indentation_sensitive, false) \
     STX_OPT(bool, wrap_blocks_in_braces, false) \
+    STX_OPT(bool, arch_dependent_vectorization, false) \
     STX_OPT(std::string, special_escapes, "")
 
 #define RE2C_CODE_TEMPLATES \
     CODE_TEMPLATE(var_local, \
-        ({StxVarId::TYPE, StxVarId::NAME, StxVarId::INIT}), ({}), ({StxLOpt::INIT}) \
+        ({StxVarId::TYPE, StxVarId::NAME, StxVarId::INIT}), ({}), ({StxLOpt::INIT, StxLOpt::CONST}) \
     ) \
     CODE_TEMPLATE(var_global, \
-        ({StxVarId::TYPE, StxVarId::NAME, StxVarId::INIT}), ({}), ({StxLOpt::INIT}) \
+        ({StxVarId::TYPE, StxVarId::NAME, StxVarId::INIT}), ({}), ({StxLOpt::INIT, StxLOpt::CONST}) \
     ) \
     CODE_TEMPLATE(const_local, \
         ({StxVarId::TYPE, StxVarId::NAME, StxVarId::INIT}), ({}), ({}) \
@@ -113,6 +117,18 @@ using StxCodes = list_t<StxCode>;
         ({}), ({}), ({}) \
     ) \
     CODE_TEMPLATE(type_uint, \
+        ({}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(type_vec16, \
+        ({}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(type_vec32, \
+        ({}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(type_vec16_mask, \
+        ({}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(type_vec32_mask, \
         ({}), ({}), ({}) \
     ) \
     CODE_TEMPLATE(type_yybm, \
@@ -170,6 +186,9 @@ using StxCodes = list_t<StxCode>;
     CODE_TEMPLATE(continue, \
         ({StxVarId::LABEL, StxVarId::VAL, StxVarId::VAR}), \
         ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(break, \
+        ({}), ({}), ({}) \
     ) \
     CODE_TEMPLATE(goto, \
         ({StxVarId::LABEL}), ({}), ({}) \
@@ -261,7 +280,8 @@ using StxCodes = list_t<StxCode>;
         ({StxVarId::RESTORETAG, StxVarId::CURSOR, StxVarId::TAG, StxVarId::RECORD}), ({}), ({}) \
     ) \
     CODE_TEMPLATE(yyshift, \
-        ({StxVarId::SHIFT, StxVarId::CURSOR, StxVarId::OFFSET, StxVarId::RECORD}), ({}), ({}) \
+        ({StxVarId::SHIFT, StxVarId::CURSOR, StxVarId::OFFSET, StxVarId::PTYPE, \
+            StxVarId::RECORD}), ({}), ({StxLOpt::BACKWARD}) \
     ) \
     CODE_TEMPLATE(yyshiftstag, \
         ({StxVarId::SHIFTSTAG, StxVarId::TAG, StxVarId::NEG, StxVarId::OFFSET, StxVarId::RECORD}), \
@@ -321,10 +341,68 @@ using StxCodes = list_t<StxCode>;
     ) \
     CODE_TEMPLATE(yytarget_filter, \
         ({StxVarId::CHAR}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(yypeek16, \
+        ({StxVarId::PEEK16, StxVarId::INPUT, StxVarId::CURSOR, StxVarId::RECORD}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(yypeek32, \
+        ({StxVarId::PEEK32, StxVarId::INPUT, StxVarId::CURSOR, StxVarId::RECORD}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(bool_not, \
+        ({StxVarId::LHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_splat, \
+        ({StxVarId::VAL}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_splat, \
+        ({StxVarId::VAL}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_sub, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_sub, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_cmpeq, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_cmpeq, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_cmpgt, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_cmpgt, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_or, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_or, \
+        ({StxVarId::LHS, StxVarId::RHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_movemask, \
+        ({StxVarId::LHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_movemask, \
+        ({StxVarId::LHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_ctz, \
+        ({StxVarId::LHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_ctz, \
+        ({StxVarId::LHS}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec16_cleanup, \
+        ({}), ({}), ({}) \
+    ) \
+    CODE_TEMPLATE(vec32_cleanup, \
+        ({}), ({}), ({}) \
     )
 
 #define RE2C_ONELINE_CODES \
     ONELINE_CODE("code:abort", CodeKind::ABORT) \
+    ONELINE_CODE("code:break", CodeKind::BREAK) \
     ONELINE_CODE("code:fncall", CodeKind::FNCALL) \
     ONELINE_CODE("code:goto", CodeKind::GOTO) \
     ONELINE_CODE("code:tailcall", CodeKind::FNCALL)
@@ -391,6 +469,9 @@ using StxCodes = list_t<StxCode>;
     STX_LOCAL_VAR(MTAGN, "YYMTAGN") \
     STX_LOCAL_VAR(MTAGP, "YYMTAGP") \
     STX_LOCAL_VAR(PEEK, "YYPEEK") \
+    STX_LOCAL_VAR(PEEK16, "YYPEEK16") \
+    STX_LOCAL_VAR(PEEK32, "YYPEEK32") \
+    STX_LOCAL_VAR(PTYPE, "YYPTYPE") \
     STX_LOCAL_VAR(RECORD, "yyrecord") \
     STX_LOCAL_VAR(RESTORE, "YYRESTORE") \
     STX_LOCAL_VAR(RESTORECTX, "YYRESTORECTX") \
@@ -496,6 +577,10 @@ enum class StxVarId : uint32_t {
     MUTOPT(bool, nested_ifs, false) \
     MUTOPT(bool, unsafe, true) \
     MUTOPT(bool, monadic, false) \
+    MUTOPT(Arch, arch, Arch::NONE) \
+    MUTOPT(bool, vectorize_loops, false) \
+    MUTOPT(uint32_t, vectorize_size, 32) \
+    MUTOPT(bool, shift_conversion, false) \
     /* YYFILL */ \
     MUTOPT(uint32_t, fill_eof, NOEOF) \
     MUTOPT(uint32_t, fill_sentinel, NOEOF) \
@@ -556,6 +641,7 @@ enum class StxVarId : uint32_t {
 // allows one to set API defauls conditionally based on the chosen API, style, sigil etc.).
 #define RE2C_MUTCODES \
     MUTCODE(api_char_type) \
+    MUTCODE(api_pos_type) \
     MUTCODE(api_cond_type) \
     MUTCODE(api_input) \
     MUTCODE(api_cursor) \
@@ -565,6 +651,8 @@ enum class StxVarId : uint32_t {
     MUTCODE(api_maxfill) \
     MUTCODE(api_maxnmatch) \
     MUTCODE(api_peek) \
+    MUTCODE(api_peek16) \
+    MUTCODE(api_peek32) \
     MUTCODE(api_skip) \
     MUTCODE(api_backup) \
     MUTCODE(api_backup_ctx) \

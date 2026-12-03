@@ -8,6 +8,22 @@
 
 #include "common.h"
 
+// Vectorized lexers (`buffered_vectorized`) use AVX2 intrinsics, so they exist only on x86.
+#if defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || defined(_M_IX86)
+#define RE2C_BENCH_X86 1
+#include <immintrin.h>
+#endif
+
+// Benchmarks are compiled without -mavx2 (only vectorized lexers have the target attribute), so
+// AVX2 support (both by the CPU and the OS) is checked at run time. Always false on non-x86.
+static inline bool re2c_bench_have_avx2() {
+#ifdef RE2C_BENCH_X86
+    return __builtin_cpu_supports("avx2");
+#else
+    return false;
+#endif
+}
+
 struct taglist_t {
     struct taglist_t *pred;
     long dist;
@@ -62,9 +78,13 @@ namespace re2c_##name { \
     struct bench_buffered_scc { \
         void operator()(benchmark::State &state, const char* input, long expected) const; \
     }; \
+    struct bench_buffered_vectorized { \
+        void operator()(benchmark::State &state, const char* input, long expected) const; \
+    }; \
     bool test_simple(const char* input, long expected); \
     bool test_buffered_eof(const char* input, long expected); \
     bool test_buffered_scc(const char* input, long expected); \
+    bool test_buffered_vectorized(const char* input, long expected); \
 }
 
 BENCH(lex_00__numbers1)

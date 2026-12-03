@@ -127,6 +127,12 @@ static inline void init_input_buffered_scc(input_t *in, const char* fname) {
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -762,6 +768,178 @@ yy77:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    
+    
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 10) if (fill_buffered_scc(in, 10) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy79;
+		case 'F': goto yy82;
+		case 'M': goto yy83;
+		case 'S': goto yy84;
+		case 'T': goto yy85;
+		case 'W': goto yy86;
+		default: goto yy80;
+	}
+yy79:
+	++YYCURSOR;
+	{ return count; }
+yy80:
+	++YYCURSOR;
+yy81:
+	{ return -1; }
+yy82:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'r': goto yy87;
+		default: goto yy81;
+	}
+yy83:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'o': goto yy89;
+		default: goto yy81;
+	}
+yy84:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'a': goto yy90;
+		case 'u': goto yy89;
+		default: goto yy81;
+	}
+yy85:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'h': goto yy91;
+		case 'u': goto yy92;
+		default: goto yy81;
+	}
+yy86:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'e': goto yy93;
+		default: goto yy81;
+	}
+yy87:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'i': goto yy94;
+		default: goto yy88;
+	}
+yy88:
+	YYCURSOR = YYMARKER;
+	goto yy81;
+yy89:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'n': goto yy94;
+		default: goto yy88;
+	}
+yy90:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 't': goto yy95;
+		default: goto yy88;
+	}
+yy91:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'u': goto yy96;
+		default: goto yy88;
+	}
+yy92:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'e': goto yy97;
+		default: goto yy88;
+	}
+yy93:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'd': goto yy98;
+		default: goto yy88;
+	}
+yy94:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'd': goto yy99;
+		default: goto yy88;
+	}
+yy95:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'u': goto yy100;
+		default: goto yy88;
+	}
+yy96:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'r': goto yy97;
+		default: goto yy88;
+	}
+yy97:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 's': goto yy94;
+		default: goto yy88;
+	}
+yy98:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'n': goto yy92;
+		default: goto yy88;
+	}
+yy99:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy101;
+		default: goto yy88;
+	}
+yy100:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'r': goto yy94;
+		default: goto yy88;
+	}
+yy101:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'y': goto yy102;
+		default: goto yy88;
+	}
+yy102:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n': goto yy103;
+		default: goto yy88;
+	}
+yy103:
+	++YYCURSOR;
+	{
+        OUTS(YYTOKEN, YYCURSOR);
+        goto loop;
+    }
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -783,6 +961,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -809,6 +990,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 
