@@ -628,6 +628,9 @@ Defines generic API primitive \fBYYMTAGP\fP\&.
 .B \fBre2c:YYPEEK\fP, \fBre2c:define:YYPEEK\fP
 Defines generic API primitive \fBYYPEEK\fP\&.
 .TP
+.B \fBre2c:YYPTYPE\fP, \fBre2c:define:YYPTYPE\fP
+Defines API primitive \fBYYPTYPE\fP\&.
+.TP
 .B \fBre2c:YYRESTORE\fP, \fBre2c:define:YYRESTORE\fP
 Defines generic API primitive \fBYYRESTORE\fP\&.
 .TP
@@ -765,6 +768,13 @@ Specifies separator used in \fBYYFN\fP elements (defaults to semicolon).
 .B \fBre2c:yyfn:throw\fP
 Specifies exceptions thrown by \fBYYFN\fP function (defaults to empty, which
 means no exceptions).
+.TP
+.B \fBre2c:yyshift:conversion\fP
+If set to non\-zero, re2zig automatically generates a conversion of the
+shift offset to \fBYYPTYPE\fP in \fBYYSHIFT\fP operations (useful in languages
+that have no implicit conversion between integer types). This is supported
+by the syntax files of Go and Rust only, with APIs other than generic
+(other backends ignore it). The default is zero (no conversion).
 .UNINDENT
 .SS Regular expressions
 .sp
@@ -1029,6 +1039,12 @@ that the lexer won\(aqt read past the end of buffer.
 A generic API primitive with no variables.
 It should be defined as an r\-value of type \fBYYCTYPE\fP that is equal to the
 character at the current input position.
+.TP
+.B \fBYYPTYPE\fP
+The type of input positions (\fBYYCURSOR\fP, \fBYYMARKER\fP, \fBYYCTXMARKER\fP,
+\fBYYLIMIT\fP and tag variables) in APIs where positions are indices into the
+input rather than pointers. Usually an unsigned integer type; the generated
+code uses it when it needs to spell out the type of a position.
 .TP
 .B \fBYYSKIP\fP
 A generic API primitive that should advance the current input position by
@@ -2100,9 +2116,9 @@ variable used to restore position).
 .TP
 .B \fBcode:yyshift\fP
 \fBYYSHIFT\fP statement, possibly specialized for different APIs.
-Supported variables: \fBYYSHIFT\fP, \fBYYCURSOR\fP, \fByyrecord\fP (map to the
-corresponding \fBre2c:\fP configurations), \fBoffset\fP (the number of code
-units to shift the current position).
+Supported variables: \fBYYSHIFT\fP, \fBYYCURSOR\fP, \fBYYPTYPE\fP, \fByyrecord\fP
+(map to the corresponding \fBre2c:\fP configurations), \fBoffset\fP (the
+number of code units to shift the current position).
 .TP
 .B \fBcode:yyshiftstag\fP
 \fBYYSHIFTSTAG\fP statement, possibly specialized for different APIs.
@@ -2312,6 +2328,9 @@ True if \fBYYFILL\fP is enabled (\fBre2c:yyfill:enable = 1\fP).
 .TP
 .B \fB\&.yyfn.throw\fP
 True if \fBre2c:yyfn:throw\fP configuration is defined to a nonempty string.
+.TP
+.B \fB\&.yyshift.conversion\fP
+True if \fBre2c:yyshift:conversion\fP is set to non\-zero.
 .UNINDENT
 .UNINDENT
 .UNINDENT

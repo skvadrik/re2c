@@ -35,6 +35,7 @@
 
     re2c:yyfn:sep = ";";
     re2c:yyfn:throw = "";
+    re2c:yyshift:conversion = 0;
 
     re2c:YYBACKUP = "";
     re2c:define:YYBACKUP = "";
@@ -79,6 +80,8 @@
     re2c:define:YYMTAGP = "";
     re2c:YYPEEK = "";
     re2c:define:YYPEEK = "";
+    re2c:YYPTYPE = "";
+    re2c:define:YYPTYPE = "";
     re2c:YYRESTORE = "";
     re2c:define:YYRESTORE = "";
     re2c:YYRESTORECTX = "";

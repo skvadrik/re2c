@@ -90,6 +90,7 @@ LOCAL_NODISCARD(Ret fix_mutopt(
         real.api_style = defaults.api_style;
         real.api_sigil = defaults.api_sigil;
         real.api_char_type = defaults.api_char_type;
+        real.api_pos_type = defaults.api_pos_type;
         real.api_input = defaults.api_input;
         real.api_cursor = defaults.api_cursor;
         real.api_marker = defaults.api_marker;
@@ -158,6 +159,7 @@ LOCAL_NODISCARD(Ret fix_mutopt(
         real.tags_negative = defaults.tags_negative;
         real.char_emit = defaults.char_emit;
         real.char_conv = defaults.char_conv;
+        real.shift_conversion = defaults.shift_conversion;
         real.char_literals = defaults.char_literals;
         real.label_loop = defaults.label_loop;
         real.label_fill = defaults.label_fill;
@@ -875,6 +877,8 @@ static bool eval_cond(
             return opts->fill_enable;
         case StxGOpt::FN_THROW:
             return !opts->fn_throw.empty();
+        case StxGOpt::SHIFT_CONVERSION:
+            return opts->shift_conversion;
         }
     }
     UNREACHABLE();

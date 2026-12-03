@@ -154,6 +154,8 @@ Ret Input::lex_conf(Opt& opts) {
     "yyfn:sep"   { RET_CONF_STR(fn_sep); }
     "yyfn:throw" { RET_CONF_STR(fn_throw); }
 
+    "yyshift:conversion" { RET_CONF_BOOL(shift_conversion); }
+
     "flags:"? "tags" | "flags:T" {
         RET_CONF_BOOL(tags);
     }
@@ -215,6 +217,7 @@ Ret Input::lex_conf(Opt& opts) {
     "define:"? "YYMTAGN"                     { RET_CONF_CODE(api_mtag_neg); }
     "define:"? "YYMTAGP"                     { RET_CONF_CODE(api_mtag_pos); }
     "define:"? "YYPEEK"                      { RET_CONF_CODE(api_peek); }
+    "define:"? "YYPTYPE"                     { RET_CONF_CODE(api_pos_type); }
     "define:"? "YYRESTORE"                   { RET_CONF_CODE(api_restore); }
     "define:"? "YYRESTORECTX"                { RET_CONF_CODE(api_restore_ctx); }
     "define:"? "YYRESTORETAG"                { RET_CONF_CODE(api_restore_tag); }
@@ -729,6 +732,7 @@ start:
     "YYMTAGN"      { RET_VAR(StxVarId::MTAGN); }
     "YYMTAGP"      { RET_VAR(StxVarId::MTAGP); }
     "YYPEEK"       { RET_VAR(StxVarId::PEEK); }
+    "YYPTYPE"      { RET_VAR(StxVarId::PTYPE); }
     "yyrecord"     { RET_VAR(StxVarId::RECORD); }
     "YYRESTORE"    { RET_VAR(StxVarId::RESTORE); }
     "YYRESTORECTX" { RET_VAR(StxVarId::RESTORECTX); }
@@ -789,6 +793,7 @@ start:
     ".cgoto.relative"      { RET_GOPT(StxGOpt::CGOTO_RELATIVE); }
     ".yyfill.enable"       { RET_GOPT(StxGOpt::FILL_ENABLE); }
     ".yyfn.throw"          { RET_GOPT(StxGOpt::FN_THROW); }
+    ".yyshift.conversion"  { RET_GOPT(StxGOpt::SHIFT_CONVERSION); }
 
     // Local conditionals (specific to each code template in syntax file).
     //

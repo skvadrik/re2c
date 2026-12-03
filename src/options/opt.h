@@ -261,7 +261,8 @@ using StxCodes = list_t<StxCode>;
         ({StxVarId::RESTORETAG, StxVarId::CURSOR, StxVarId::TAG, StxVarId::RECORD}), ({}), ({}) \
     ) \
     CODE_TEMPLATE(yyshift, \
-        ({StxVarId::SHIFT, StxVarId::CURSOR, StxVarId::OFFSET, StxVarId::RECORD}), ({}), ({}) \
+        ({StxVarId::SHIFT, StxVarId::CURSOR, StxVarId::OFFSET, StxVarId::PTYPE, \
+            StxVarId::RECORD}), ({}), ({}) \
     ) \
     CODE_TEMPLATE(yyshiftstag, \
         ({StxVarId::SHIFTSTAG, StxVarId::TAG, StxVarId::NEG, StxVarId::OFFSET, StxVarId::RECORD}), \
@@ -391,6 +392,7 @@ using StxCodes = list_t<StxCode>;
     STX_LOCAL_VAR(MTAGN, "YYMTAGN") \
     STX_LOCAL_VAR(MTAGP, "YYMTAGP") \
     STX_LOCAL_VAR(PEEK, "YYPEEK") \
+    STX_LOCAL_VAR(PTYPE, "YYPTYPE") \
     STX_LOCAL_VAR(RECORD, "yyrecord") \
     STX_LOCAL_VAR(RESTORE, "YYRESTORE") \
     STX_LOCAL_VAR(RESTORECTX, "YYRESTORECTX") \
@@ -496,6 +498,7 @@ enum class StxVarId : uint32_t {
     MUTOPT(bool, nested_ifs, false) \
     MUTOPT(bool, unsafe, true) \
     MUTOPT(bool, monadic, false) \
+    MUTOPT(bool, shift_conversion, false) \
     /* YYFILL */ \
     MUTOPT(uint32_t, fill_eof, NOEOF) \
     MUTOPT(uint32_t, fill_sentinel, NOEOF) \
@@ -556,6 +559,7 @@ enum class StxVarId : uint32_t {
 // allows one to set API defauls conditionally based on the chosen API, style, sigil etc.).
 #define RE2C_MUTCODES \
     MUTCODE(api_char_type) \
+    MUTCODE(api_pos_type) \
     MUTCODE(api_cond_type) \
     MUTCODE(api_input) \
     MUTCODE(api_cursor) \
