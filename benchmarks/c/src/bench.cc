@@ -1,7 +1,20 @@
 #include <benchmark/benchmark.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #include "re2c/base.h"
 #include "ragel/base.h"
+
+#ifdef RE2C_BENCH_X86
+#define GROUP_VECTORIZED(qual, name, data, count2) \
+    if (have_avx2) { \
+        benchmark::RegisterBenchmark(name "-" CXX "_re2c-buffered-vectorized", \
+            re2c_##qual::bench_buffered_vectorized(), "data/" #data "/big", count2); \
+    }
+#else
+#define GROUP_VECTORIZED(qual, name, data, count2)
+#endif
 
 #define GROUP(qual, name, data, count1, count2) \
     benchmark::RegisterBenchmark(name "-" CXX "_re2c-simple", \
@@ -10,14 +23,33 @@
         re2c_##qual::bench_buffered_eof(), "data/" #data "/big", count2); \
     benchmark::RegisterBenchmark(name "-" CXX "_re2c-buffered-scc", \
         re2c_##qual::bench_buffered_scc(), "data/" #data "/big", count2); \
+    GROUP_VECTORIZED(qual, name, data, count2) \
     benchmark::RegisterBenchmark(name "-" CXX "_ragel-simple", \
         ragel_##qual::bench_simple(), "data/" #data "/big", count2); \
     benchmark::RegisterBenchmark(name "-" CXX "_ragel-buffered", \
         ragel_##qual::bench_buffered(), "data/" #data "/big", count2);
 
+// Benchmarks for `--vectorize-linear`: scalar and linear-vectorized lexers generated from the same rules.
+#define GROUP_LIN(qual, name, data, count2) \
+    benchmark::RegisterBenchmark(name "-" CXX "_re2c-sentinel-scalar", \
+        re2c_##qual::bench_sentinel_scalar(), "data/" #data "/big", count2); \
+    benchmark::RegisterBenchmark(name "-" CXX "_re2c-sentinel-linear", \
+        re2c_##qual::bench_sentinel_linear(), "data/" #data "/big", count2); \
+    benchmark::RegisterBenchmark(name "-" CXX "_re2c-bounded-scalar", \
+        re2c_##qual::bench_bounded_scalar(), "data/" #data "/big", count2); \
+    benchmark::RegisterBenchmark(name "-" CXX "_re2c-bounded-linear", \
+        re2c_##qual::bench_bounded_linear(), "data/" #data "/big", count2); \
+    benchmark::RegisterBenchmark(name "-" CXX "_re2c-buffered-scalar", \
+        re2c_##qual::bench_buffered_scalar(), "data/" #data "/big", count2); \
+    benchmark::RegisterBenchmark(name "-" CXX "_re2c-buffered-linear", \
+        re2c_##qual::bench_buffered_linear(), "data/" #data "/big", count2);
+
 int main(int argc, char** argv) {
     benchmark::Initialize(&argc, argv);
     benchmark::SetDefaultTimeUnit(benchmark::kMillisecond);
+#ifdef RE2C_BENCH_X86
+    const bool have_avx2 = re2c_bench_have_avx2();
+#endif
 
     GROUP(lex_00__numbers1, "numbers1", numbers1, 230, 16777350);
     GROUP(lex_01__numbers2, "numbers2", numbers2, 5237, 76669680);
@@ -63,6 +95,9 @@ int main(int argc, char** argv) {
     GROUP(submatch_36__rep_5_rep_3_rep_2, "rep-5-rep-3-rep-2", rep, 18290, 16790220);
     GROUP(submatch_37__rep_13_rep_11_rep_7, "rep-13-rep-11-rep-7", rep, 18290, 16790220);
     GROUP(submatch_38__rep_23_rep_19_rep_17, "rep-23-rep-19-rep-17", rep, 18290, 16790220);
+
+    re2c_lin_00__http::register_regimes(CXX);
+    GROUP_LIN(lin_00__http, "lin-http", http, 158455440);
 
     benchmark::RunSpecifiedBenchmarks();
 

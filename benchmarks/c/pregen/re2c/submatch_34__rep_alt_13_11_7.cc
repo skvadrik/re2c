@@ -169,6 +169,12 @@ in->yytm8 = 0;
     in->eof = 0;
 }
 
+#ifdef RE2C_BENCH_X86
+static inline void init_input_buffered_vectorized(input_t *in, const char* fname) {
+    init_input_buffered_scc(in, fname);
+}
+#endif
+
 #define YYCURSOR cur
 #define YYMARKER mar
 #define YYTOKEN tok
@@ -2356,6 +2362,640 @@ yy182:
 
 }
 
+#ifdef RE2C_BENCH_X86
+// Same as `lex_buffered_scc`, with vectorized loops. A vector loop is entered only if at least 33
+// bytes are left in the buffer (32 are loaded, one is kept for the scalar read that follows; the
+// bound is larger if the code after the loop needs more lookahead), otherwise the ordinary scalar
+// path runs. Buffer refill is the same as in `buffered_scc` (`YYFILL` with bounds checks):
+// vectorization adds no `YYFILL` calls. Only this function is compiled for AVX2 (target
+// attribute, objects are built without `-mavx2` or `-msse2`), and it must run only if AVX2 is
+// detected at run time.
+__attribute__((target("avx2")))
+int lex_buffered_vectorized(input_t *in) {
+    
+    taglist_t* t;
+    long count = 0;
+loop:
+    in->tok = in->cur;
+    
+{
+	char yych;
+	if ((YYLIMIT - YYCURSOR) < 43) if (fill_buffered_scc(in, 43) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case 0x00: goto yy184;
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYTOKEN - 1, &in->tlp);
+			goto yy187;
+		case 'a': goto yy188;
+		default: goto yy185;
+	}
+yy184:
+	++YYCURSOR;
+	{ return count; }
+yy185:
+	++YYCURSOR;
+yy186:
+	{ return -1; }
+yy187:
+	++YYCURSOR;
+	t = in->yytm1;
+	{
+        print(count, YYTOKEN, t);
+        OUTC('\n');
+        TLP_CLEAR();
+        goto loop;
+    }
+yy188:
+	yych = *(YYMARKER = ++YYCURSOR);
+	switch (yych) {
+		case 'a': goto yy189;
+		default: goto yy186;
+	}
+yy189:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy191;
+		default: goto yy190;
+	}
+yy190:
+	YYCURSOR = YYMARKER;
+	goto yy186;
+yy191:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy192;
+		default: goto yy190;
+	}
+yy192:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy193;
+		default: goto yy190;
+	}
+yy193:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy194;
+		default: goto yy190;
+	}
+yy194:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy195;
+		default: goto yy190;
+	}
+yy195:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm2 = in->yytm1;
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy196;
+		default: goto yy190;
+	}
+yy196:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy197;
+		default: goto yy190;
+	}
+yy197:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy198;
+		default: goto yy190;
+	}
+yy198:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy199;
+		default: goto yy190;
+	}
+yy199:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm3 = in->yytm1;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy200;
+		default: goto yy190;
+	}
+yy200:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy201;
+		default: goto yy190;
+	}
+yy201:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy202;
+		default: goto yy190;
+	}
+yy202:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm2;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy203;
+		default: goto yy190;
+	}
+yy203:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy204;
+		default: goto yy190;
+	}
+yy204:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy205;
+		default: goto yy190;
+	}
+yy205:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy206;
+		default: goto yy190;
+	}
+yy206:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm3;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm4 = in->yytm3;
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy207;
+		default: goto yy190;
+	}
+yy207:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy208;
+		default: goto yy190;
+	}
+yy208:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm5 = in->yytm1;
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy209;
+		default: goto yy190;
+	}
+yy209:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm2;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy210;
+		default: goto yy190;
+	}
+yy210:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm3;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy211;
+		default: goto yy190;
+	}
+yy211:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy212;
+		default: goto yy190;
+	}
+yy212:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm6 = in->yytm1;
+			taglist(&in->yytm6, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy213;
+		default: goto yy190;
+	}
+yy213:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm4;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy214;
+		default: goto yy190;
+	}
+yy214:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy215;
+		default: goto yy190;
+	}
+yy215:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm5;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy216;
+		default: goto yy190;
+	}
+yy216:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm2;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a': goto yy217;
+		default: goto yy190;
+	}
+yy217:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm3;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy218;
+		default: goto yy190;
+	}
+yy218:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case 'a': goto yy219;
+		default: goto yy190;
+	}
+yy219:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm6;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm7 = in->yytm6;
+			taglist(&in->yytm7, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy220;
+		default: goto yy190;
+	}
+yy220:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm4;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a': goto yy221;
+		default: goto yy190;
+	}
+yy221:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm4 = in->yytm1;
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy222;
+		default: goto yy190;
+	}
+yy222:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm5;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy223;
+		default: goto yy190;
+	}
+yy223:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm6;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm6, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy224;
+		default: goto yy190;
+	}
+yy224:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm3;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy225;
+		default: goto yy190;
+	}
+yy225:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm2 = in->yytm1;
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy226;
+		default: goto yy190;
+	}
+yy226:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm7;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm7, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy227;
+		default: goto yy190;
+	}
+yy227:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy228;
+		default: goto yy190;
+	}
+yy228:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm4;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy229;
+		default: goto yy190;
+	}
+yy229:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm5;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a': goto yy230;
+		default: goto yy190;
+	}
+yy230:
+	yych = *++YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm6;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm6, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy231;
+		default: goto yy190;
+	}
+yy231:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm3;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a': goto yy232;
+		default: goto yy190;
+	}
+yy232:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm2;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm3 = in->yytm2;
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy233;
+		default: goto yy190;
+	}
+yy233:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm7;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a': goto yy234;
+		default: goto yy190;
+	}
+yy234:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm5 = in->yytm1;
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy235;
+		default: goto yy190;
+	}
+yy235:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm4;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm4, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy236;
+		default: goto yy190;
+	}
+yy236:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm2;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm8 = in->yytm2;
+			taglist(&in->yytm8, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy237;
+		default: goto yy190;
+	}
+yy237:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm6;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm6, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy238;
+		default: goto yy190;
+	}
+yy238:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm2 = in->yytm1;
+			taglist(&in->yytm2, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy239;
+		default: goto yy190;
+	}
+yy239:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm3;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm3, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy240;
+		default: goto yy190;
+	}
+yy240:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy241;
+		default: goto yy190;
+	}
+yy241:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm5;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			taglist(&in->yytm5, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy242;
+		default: goto yy190;
+	}
+yy242:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm4;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a': goto yy243;
+		default: goto yy190;
+	}
+yy243:
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) if (fill_buffered_scc(in, 1) != 0) return -2;
+	yych = *YYCURSOR;
+	switch (yych) {
+		case '\n':
+			in->yytm1 = in->yytm8;
+			taglist(&in->yytm1, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy187;
+		case 'a':
+			in->yytm4 = in->yytm5;
+			in->yytm7 = in->yytm3;
+			in->yytm3 = in->yytm6;
+			in->yytm6 = in->yytm8;
+			taglist(&in->yytm6, YYTOKEN, YYCURSOR, &in->tlp);
+			goto yy231;
+		default: goto yy190;
+	}
+}
+
+}
+#endif
+
 #undef YYCURSOR
 #undef YYMARKER
 #undef YYLIMIT
@@ -2377,6 +3017,9 @@ void bench_##suffix::operator()( \
 FN_BENCH(simple)
 FN_BENCH(buffered_eof)
 FN_BENCH(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_BENCH(buffered_vectorized)
+#endif
 #undef FN_BENCH
 
 #define FN_TEST(suffix) \
@@ -2403,6 +3046,9 @@ bool test_##suffix(const char* input, long expected) { \
 FN_TEST(simple)
 FN_TEST(buffered_eof)
 FN_TEST(buffered_scc)
+#ifdef RE2C_BENCH_X86
+FN_TEST(buffered_vectorized)
+#endif
 #undef FN_TEST
 
 
